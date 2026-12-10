@@ -36,7 +36,7 @@
 @media(max-width:759px) {
     .public-top { padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left)); gap:8px 12px; }
     .public-top-actions { gap:2px 10px; }
-    .public-track { font-size:var(--text-13); }
+    .public-track { font-size:var(--text-12); }
     .public-track svg { display:none; }
 }
 @media(max-width:365px) {
