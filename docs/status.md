@@ -1,3 +1,25 @@
+## Rencana UI/UX P1 (cabang `ux-plan`) - 10 Desember 2026
+
+Atas permintaan pengguna, rencana peningkatan alur dan UI/UX dijalankan bertahap (Step 0, P1.1 tema, P1.2+P1.5 navigasi/Beranda, P1.3+P1.4 daftar/detail). Bukti tangkapan layar sebelum/sesudah: `docs/evidence/ux-plan-2026-12/` (1440×900 dan 390×844, terang/gelap, akun ADH QA).
+
+### Rollback
+
+Seluruh pekerjaan sebelum rencana ini di-commit sebagai baseline `d55c057` ("Baseline before UI/UX plan (prior uncommitted work)") dengan tag `pre-ux-plan` pada cabang `master`. Pekerjaan rencana ada di cabang `ux-plan`; setiap langkah punya commit dan tag sendiri (`ux-step0`, `ux-p1-theme`, `ux-p1-nav-home`, `ux-p1-lists-detail`). Tidak ada push.
+
+- Melihat keadaan lama: `git checkout pre-ux-plan` (atau tag langkah, misalnya `git checkout ux-p1-theme`).
+- Kembali ke cabang sebelum rencana: `git switch master`.
+- Kembali ke pekerjaan rencana: `git switch ux-plan`.
+- Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
+- Setelah berpindah cabang/tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
+
+### Step 0 - keandalan tes dan baseline
+
+- Playwright `globalSetup` (`tests/browser/global-setup.ts`) memulihkan database QA `ut_portal_browser_*` dari salinan beku `<db>_seed` (dibuat `scripts/browser-runtime.mjs` setelah fixture) beserta berkas privat sebelum setiap run, sehingga jumlah notifikasi tidak bergeser antar run. Hanya port 8090; `PORTAL_RESEED=false` melewatinya. Runtime QA lama tanpa `_seed` tetap jalan dengan peringatan.
+- `responsive-showcase` matriks reflow: retry sekali dengan jeda 30 detik untuk `ERR_NO_BUFFER_SPACE` (port Windows habis karena server PHP menutup setiap koneksi).
+- `scripts/windows-process.mjs`: bila `pwsh` tidak ada, skrip `start-hidden-process.ps1` dijalankan inline di Windows PowerShell 5.1 (ExecutionPolicy tidak diubah).
+- Tangkapan sebelum: `docs/evidence/ux-plan-2026-12/before/` + `heights.json` (`scripts/ux-screenshots.mjs`). Daftar Surat Tugas `/st/tasks` 403 untuk ADH di QA (DB QA tanpa master Surat Tugas), sehingga daftar/detail ST tidak tertangkap.
+- Bukti: `npm run check` lulus; `pilot-quality` "notification history" lulus dua kali berturut-turut setelah reseed; reflow 1366 lulus.
+
 ## Sidebar baru, teks merek, jarak dan garis, serta verifikasi browser - 9 Desember 2026
 
 Sesuai DEC-066 (lanjutan): sidebar memakai permukaan sendiri tanpa garis tepi, navigasi kerja di atas dan utilitas (Feedback & Bug, Notifikasi, Akun, Keluar) di bawah, item 44 px berjarak 4 px, menu aktif = latar lembut + ikon aksen. Footer merek di setiap halaman, eyebrow "UT Palembang" di Beranda, dan eyebrow login dihapus; nama cabang tampil sekali di bawah logo. Jarak 4/8/12/16/24/32 px dan garis pemisah hanya untuk baris tabel/checklist serta tepi area gulir. Intro hanya di `/`; carousel desktop menampilkan lima layanan berbeda; skeleton navigasi tidak menggulir dan "Kembali ke daftar" memulihkan posisi gulir (regresi skeleton diperbaiki: tinggi `main` dilepas setelah frame pemulihan gulir).

@@ -24,8 +24,11 @@ test('responsive shell: identity, sidebar persistence, drawer keyboard and resiz
  await page.goto('/cases/create?kind=it');await page.getByLabel('Judul',{exact:true}).fill('Catatan perangkat sebelum orientasi berubah');await page.setViewportSize({width:1180,height:820});await expect(page.getByLabel('Judul',{exact:true})).toHaveValue('Catatan perangkat sebelum orientasi berubah');await noOverflow(page);
 });
 
-for(const width of [320,390,768,820,1024,1180,1366,1920])test('all list modules reflow at '+width+'px across themes and languages',async({page})=>{
- test.setTimeout(150000);await login(page,'it_officer');
+// The PHP dev server closes every connection, so 8 widths x 28 pages can exhaust Windows ephemeral ports
+// (ERR_NO_BUFFER_SPACE, seen at 1366). Retry once after sockets leave TIME_WAIT.
+test.describe('reflow matrix',()=>{test.describe.configure({retries:1});
+for(const width of [320,390,768,820,1024,1180,1366,1920])test('all list modules reflow at '+width+'px across themes and languages',async({page},testInfo)=>{
+ test.setTimeout(150000);if(testInfo.retry)await page.waitForTimeout(30000);await login(page,'it_officer');
   await page.setViewportSize({width,height:width<768?844:1000});
   for(const language of ['id','en'] as const){await locale(page,language);for(const mode of ['light','dark']){
    await chooseTheme(page,mode as 'light'|'dark');
@@ -33,6 +36,7 @@ for(const width of [320,390,768,820,1024,1180,1366,1920])test('all list modules 
   }}
  await locale(page,'id');if(width===390){await page.goto('/cases?kind=it&scope=team');const card=page.locator('.record-card:visible').first();await expect(card.locator('dt')).toHaveText(['Pelapor','Tim penanganan','Penanggung jawab (PIC)','Status','Tahap','Dilaporkan','Umur laporan']);await page.screenshot({path:'work/responsive-ticket-390.png',fullPage:true});}
  if(width===390||width===1366){await page.goto('/home');await page.screenshot({path:'work/responsive-home-'+width+'.png',fullPage:true});}
+});
 });
 
 test('record cards follow content width when laptop sidebar opens and closes',async({page})=>{

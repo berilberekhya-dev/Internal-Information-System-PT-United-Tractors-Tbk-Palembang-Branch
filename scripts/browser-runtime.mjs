@@ -23,6 +23,9 @@ for(const args of [['migrate','--force'],['portal:demo'],['portal:showcase-examp
 await run(php,['scripts/prepilot-fixtures.php'],{cwd:root,env});
 await run(php,['scripts/browser-fixtures.php'],{cwd:root,env});
 await run(php,['scripts/apply-dec053.php'],{cwd:root,env});
+// Frozen copy of the seeded state; tests/browser/global-setup.ts restores it before every Playwright run.
+await run(pg('createdb'),['-h',env.DB_HOST,'-p',env.DB_PORT,'-U',env.DB_USERNAME,'-T',database,database+'_seed'],{env:{...env,PGPASSWORD:env.DB_PASSWORD}});
+await fs.cp(env.PORTAL_PRIVATE_STORAGE_ROOT,path.join(directory,'private-seed'),{recursive:true}).catch(error=>{if(error.code!=='ENOENT')throw error;});
 await fs.writeFile(path.join(directory,'environment.json'),JSON.stringify(env));
 await fs.writeFile('.runtime/browser-current.json',JSON.stringify({directory,database,baseURL:env.APP_URL}));
 if(windows){await launchHidden(php,await phpServerArguments('127.0.0.1:8090'),{env,directory,name:'qa-server',pidFile:path.join(directory,'server.pid')});}else{
