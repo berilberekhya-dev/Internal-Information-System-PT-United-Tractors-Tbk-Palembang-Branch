@@ -14,7 +14,7 @@ class PreserveInteractiveFlash
 
         // Polling and draft requests must not consume messages intended for a page visit.
         if ($request->hasSession() && $request->expectsJson() && ! $request->headers->has('X-Inertia')) {
-            $request->session()->keep(['success', 'warning', 'notice', 'errors', '_old_input', 'registered_letter']);
+            $request->session()->keep(['success', 'warning', 'notice', 'errors', '_old_input', 'registered_letter', 'submitted']);
         }
 
         return $response;

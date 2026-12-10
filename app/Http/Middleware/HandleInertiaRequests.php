@@ -18,7 +18,7 @@ class HandleInertiaRequests extends Middleware
         $u = $request->is('gate', 'gate/*', 'public/*') ? null : $request->user();
 
         return [...parent::share($request), 'auth' => ['user' => $u ? [...$u->toArray(), 'capabilities' => $u->effectiveCapabilities(), 'st_duty' => Schema::hasTable('st_people') ? Directory::staff($u)?->duty : null, 'can_manage_feedback' => $u->canManageFeedback(), 'can_approve_vehicles' => Vehicle::inPortal()->where('active', true)->where(fn ($q) => $q->where('approver_id', $u->id)->orWhere('backup_approver_id', $u->id))->exists(), 'role_name' => $u->role_name, 'is_head' => $u->isHead(), 'team_ids' => $u->teams()->pluck('teams.id'), 'team_codes' => $u->teams()->pluck('teams.code')] : null],
-            'flash' => ['success' => fn () => $request->session()->get('success'), 'warning' => fn () => $request->session()->get('warning'), 'notice' => fn () => $request->session()->get('notice')],
+            'flash' => ['success' => fn () => $request->session()->get('success'), 'warning' => fn () => $request->session()->get('warning'), 'notice' => fn () => $request->session()->get('notice'), 'submitted' => fn () => (bool) $request->session()->get('submitted')],
             'preferences' => $request->attributes->get('portal_preferences'), 'demo' => config('portal.demo'), 'notification_count' => fn () => $u ? PortalNotification::visibleTo($u)->whereNull('read_at')->count() : 0];
     }
 }

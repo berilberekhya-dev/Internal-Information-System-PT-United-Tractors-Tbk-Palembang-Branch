@@ -82,11 +82,11 @@ class CaseController extends Controller
                 return '/cases/'.$s->create($r->user(), $d, $photos)->id;
             });
 
-            return redirect($url)->with('success', UiText::translate('Laporan terkirim.'));
+            return redirect($url)->with('submitted', true)->with('success', UiText::translate('Laporan terkirim.'));
         }
         $c = $s->create($r->user(), $d, $r->file('photos', []));
 
-        return redirect('/cases/'.$c->id)->with('success', UiText::translate('Laporan terkirim.'));
+        return redirect('/cases/'.$c->id)->with('submitted', true)->with('success', UiText::translate('Laporan terkirim.'));
     }
 
     public function show(Request $r, CaseRecord $caseRecord)

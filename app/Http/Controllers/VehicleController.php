@@ -81,11 +81,11 @@ class VehicleController extends Controller
                 return '/vehicle-requests/'.$service->submit($r->user(), $data, $photos)->id;
             });
 
-            return redirect($url)->with('success', UiText::translate('Pengajuan tercatat.'));
+            return redirect($url)->with('submitted', true)->with('success', UiText::translate('Pengajuan tercatat.'));
         }
         $record = $service->submit($r->user(), $data, $r->file('photos', []));
 
-        return redirect('/vehicle-requests/'.$record->id)->with('success', $record->status === 'held' ? UiText::translate('Pengajuan ditahan untuk tindak lanjut.') : UiText::translate('Pengajuan tercatat.'));
+        return redirect('/vehicle-requests/'.$record->id)->with('submitted', true)->with('success', $record->status === 'held' ? UiText::translate('Pengajuan ditahan untuk tindak lanjut.') : UiText::translate('Pengajuan tercatat.'));
     }
 
     public function show(Request $r, VehicleRequest $vehicleRequest)

@@ -330,3 +330,14 @@ td .row-link-target{display:block;min-height:0}
  main:has(.summary-action){padding-bottom:calc(var(--bottom-nav-height,0px) + 96px)}
  :root[data-text-entry] .summary-action{position:static;padding:0;border:0;background:transparent}
 }
+/* DEC-068 submit confirmation inside the record summary: what happens next, who decides, where to follow it. */
+.summary-submitted{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--control-radius);background:var(--accent-soft);color:var(--ink)}
+.summary-submitted>svg{flex-shrink:0;color:var(--accent-ink);margin-top:2px}
+.summary-submitted div{display:flex;flex-direction:column;gap:4px}
+.summary-submitted a{color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* DEC-068 form progress: items done out of total, then the obvious next step (photo on phone). */
+.section-progress{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 16px;padding:0 25px;font-size:var(--text-14);color:var(--muted)}
+.section-progress>span:first-child{font-weight:600;color:var(--ink)}
+.section-progress .progress-bar{flex:1 1 160px;max-width:320px}
+.section-progress .section-next{flex-basis:100%;justify-content:center}
+@media(min-width:760px){.section-progress .section-next{flex-basis:auto}}

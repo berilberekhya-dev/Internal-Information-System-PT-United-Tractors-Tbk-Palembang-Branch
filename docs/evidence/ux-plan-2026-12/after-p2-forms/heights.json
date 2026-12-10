@@ -1,0 +1,18 @@
+{
+ "letter-detail-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "letter-detail-390-light.png": {
+  "status": 200,
+  "height": 1282
+ },
+ "letter-detail-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "letter-detail-390-dark.png": {
+  "status": 200,
+  "height": 1282
+ }
+}
