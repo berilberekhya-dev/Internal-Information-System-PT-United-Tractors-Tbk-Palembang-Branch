@@ -24,7 +24,7 @@ test('brand follows navigation at every breakpoint, theme and language',async({p
    await expect(page.locator('.sidebar')).toHaveClass(/open/);
    await expect(page.locator('.topbar .ut-logo')).toHaveCount(0);
    await expect(page.locator('.sidebar .ut-logo')).toHaveAttribute('src',theme==='dark'?'/branding/ut-white.png':'/branding/ut-logo.png');
-   await expect(page.locator('.sidebar .branch-caption')).toHaveCSS('font-size','13px');
+   await expect(page.locator('.sidebar .branch-caption')).toHaveCSS('font-size','12px');
    if(width>=1024)await expect(page.locator('.sidebar-brand-toggle')).toBeFocused();
    else expect(await page.evaluate(()=>document.body.style.overflow)).toBe('hidden');
    await noOverflow(page);await page.locator('.sidebar-brand-toggle').click();
@@ -62,7 +62,7 @@ test('login branding uses the same branch caption and has no quick preferences',
  for(const theme of ['light','dark'] as const){
   await page.emulateMedia({colorScheme:theme});await page.goto('/login');
   await expect(page.locator('.preference-controls')).toHaveCount(0);
-  await expect(page.locator('.login-brand .branch-caption')).toHaveCSS('font-size','13px');
+  await expect(page.locator('.login-brand .branch-caption')).toHaveCSS('font-size','12px');
   await expect(page.locator('.login-brand .ut-logo')).toHaveAttribute('src','/branding/ut-white.png');
   for(const width of [320,390,768,1366]){await page.setViewportSize({width,height:844});await noOverflow(page);}
   await page.screenshot({path:`.runtime/work/header16-login-${theme}.png`});

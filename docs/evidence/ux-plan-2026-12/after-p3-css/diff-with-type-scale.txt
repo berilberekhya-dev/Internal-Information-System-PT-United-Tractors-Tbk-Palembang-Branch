@@ -1,0 +1,68 @@
+size 1440x1718 -> 1440x1726 adm-dashboard-1440-dark.png
+size 1440x1718 -> 1440x1726 adm-dashboard-1440-light.png
+size 390x2418 -> 390x2433 adm-dashboard-390-dark.png
+size 390x2418 -> 390x2433 adm-dashboard-390-light.png
+size 1440x1172 -> 1440x1176 case-create-1440-dark.png
+size 1440x1172 -> 1440x1176 case-create-1440-light.png
+size 390x1264 -> 390x1263 case-create-390-dark.png
+size 390x1264 -> 390x1263 case-create-390-light.png
+size 1440x1846 -> 1440x1839 case-detail-1440-dark.png
+size 1440x1846 -> 1440x1839 case-detail-1440-light.png
+size 390x2279 -> 390x2260 case-detail-390-dark.png
+size 390x2279 -> 390x2260 case-detail-390-light.png
+size 1440x1005 -> 1440x999 cases-1440-dark.png
+size 1440x1005 -> 1440x999 cases-1440-light.png
+size 390x2156 -> 390x2128 cases-390-dark.png
+size 390x2156 -> 390x2128 cases-390-light.png
+      4.723% home-1440-dark.png
+      4.608% home-1440-light.png
+      5.231% home-390-dark.png
+      4.218% home-390-light.png
+      2.898% landing-1440-dark.png
+      2.898% landing-1440-light.png
+      2.866% landing-390-dark.png
+      2.866% landing-390-light.png
+      0.684% letter-detail-1440-dark.png
+      0.680% letter-detail-1440-light.png
+      5.058% letter-detail-390-dark.png
+      5.149% letter-detail-390-light.png
+      3.191% login-1440-dark.png
+      3.191% login-1440-light.png
+size 390x926 -> 390x925 login-390-dark.png
+size 390x926 -> 390x925 login-390-light.png
+      4.166% notification-center-1440-dark.png
+      5.097% notification-center-1440-light.png
+      0.000% notification-center-390-dark.png
+      0.000% notification-center-390-light.png
+      0.000% notifications-1440-dark.png
+      0.000% notifications-1440-light.png
+      0.000% notifications-390-dark.png
+      0.000% notifications-390-light.png
+      1.440% public-request-1440-dark.png
+      1.440% public-request-1440-light.png
+      4.763% public-request-390-dark.png
+      4.763% public-request-390-light.png
+      6.290% services-1440-dark.png
+      8.812% services-1440-light.png
+size 390x1858 -> 390x1878 services-390-dark.png
+size 390x1858 -> 390x1878 services-390-light.png
+      0.560% st-list-1440-dark.png
+      0.549% st-list-1440-light.png
+      2.255% st-list-390-dark.png
+      2.203% st-list-390-light.png
+size 1440x1240 -> 1440x1246 vehicle-form-1440-dark.png
+size 1440x1240 -> 1440x1246 vehicle-form-1440-light.png
+size 390x1598 -> 390x1589 vehicle-form-390-dark.png
+size 390x1598 -> 390x1589 vehicle-form-390-light.png
+size 1440x2555 -> 1440x2558 vehicle-request-1440-dark.png
+size 1440x2555 -> 1440x2558 vehicle-request-1440-light.png
+size 390x4956 -> 390x4913 vehicle-request-390-dark.png
+size 390x4956 -> 390x4913 vehicle-request-390-light.png
+size 1440x1842 -> 1440x1853 vehicle-request-pending-1440-dark.png
+size 1440x1842 -> 1440x1853 vehicle-request-pending-1440-light.png
+size 390x3628 -> 390x3609 vehicle-request-pending-390-dark.png
+size 390x3628 -> 390x3609 vehicle-request-pending-390-light.png
+size 1440x1560 -> 1440x1575 vehicles-1440-dark.png
+size 1440x1560 -> 1440x1575 vehicles-1440-light.png
+size 390x3284 -> 390x3310 vehicles-390-dark.png
+size 390x3284 -> 390x3310 vehicles-390-light.png

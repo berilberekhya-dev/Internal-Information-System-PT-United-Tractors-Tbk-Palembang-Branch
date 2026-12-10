@@ -569,3 +569,7 @@ P2.3 (DEC-068, mengubah DEC-061): judul dan daftar polos layanan di halaman depa
 P2.4 (DEC-068): notifikasi rapat dengan titik belum dibaca, kelompok Hari ini/Sebelumnya, tautan `#next` ke panel keputusan. Commit `ux-p2-notifications`.
 
 P2.5 (DEC-068): i18n halaman Surat Tugas, istilah dan huruf kapital, keadaan kosong dengan langkah berikutnya, selektor tes lama diperbarui. Commit `ux-p2-copy`. P2 selesai; P3 tidak dimulai.
+
+## 10 Desember 2026 - Rencana UI/UX P3
+
+P3.1 (DEC-069): CSS global digabung ke `tokens.css` + `app.css` dengan skrip (`work/` tidak di Git) yang memeriksa urutan token; selektor mati dan `!important` dihapus; skala tipe 12–32, tabular-nums, transisi 150–200 ms. Diff piksel lewat `scripts/ux-diff.mjs`. Chromium 6 berkas 38/38. Commit `ux-p3-css`.

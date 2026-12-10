@@ -138,7 +138,7 @@
     touch-action: pinch-zoom;
     user-select: none;
 }
-.honeycomb-board { position: absolute; inset: 50% auto auto 50%; transition: transform 260ms cubic-bezier(.2,.75,.25,1); }
+.honeycomb-board { position: absolute; inset: 50% auto auto 50%; transition: transform 200ms cubic-bezier(.2,.75,.25,1); }
 .honeycomb-tile {
     position: absolute;
     display: grid;
@@ -148,7 +148,7 @@
     background: var(--surface);
     color: var(--ink);
     cursor: grab;
-    transition: transform 260ms cubic-bezier(.2,.75,.25,1), background-color 160ms ease;
+    transition: transform 200ms cubic-bezier(.2,.75,.25,1), background-color 160ms ease;
 }
 .honeycomb-tile[data-centered=true] {
     z-index: 1;
@@ -161,7 +161,7 @@
 .honeycomb-viewport[data-dragging] :is(.honeycomb-board, .honeycomb-tile) { transition: none; cursor: grabbing; }
 .honeycomb-nav { flex: none; text-align: center; padding: 0 12px 12px; }
 .honeycomb-selection { font-size: var(--text-20); font-weight: 700; }
-.honeycomb-instruction { display: block; color: var(--muted); font-size: var(--text-13); }
+.honeycomb-instruction { display: block; color: var(--muted); font-size: var(--text-12); }
 
 .public-landing .landing-main {
     width: 100%;
@@ -237,7 +237,7 @@
     left: 8%;
     right: 5%;
     bottom: 9%;
-    font-size: clamp(var(--text-16), calc(1.9vw * var(--font-scale)), var(--text-28));
+    font-size: clamp(var(--text-16), calc(1.9vw * var(--font-scale)), var(--text-24));
     font-weight: 750;
     line-height: 1.16;
     text-wrap: balance;
@@ -351,7 +351,7 @@
 /* DEC-068 (amends DEC-061): visible headline + purpose and a plain service list next to the carousel/honeycomb. */
 .landing-intro { padding: 0 max(2.3vw, env(safe-area-inset-left)) 6px; }
 .landing-intro h1 { font-size: var(--text-24); line-height: 1.2; color: var(--ink); }
-.landing-intro p { margin-top: 4px; font-size: var(--text-15); color: var(--muted); }
+.landing-intro p { margin-top: 4px; font-size: var(--text-14); color: var(--muted); }
 .landing-service-list { padding: 8px max(2.3vw, env(safe-area-inset-left)) 12px; }
 .landing-service-list ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .landing-service-list a {
