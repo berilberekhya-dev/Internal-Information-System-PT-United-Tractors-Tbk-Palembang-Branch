@@ -77,7 +77,7 @@ Route::get('/health', function () {
     } catch (Throwable $e) {
         return response()->json(['status' => 'unavailable'], 503);
     }
-});
+})->withoutMiddleware('web'); // DEC-069 P3.3: a readiness probe needs the database, not a session, cookies or Inertia props.
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);

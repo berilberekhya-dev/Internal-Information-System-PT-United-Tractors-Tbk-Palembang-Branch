@@ -7,7 +7,7 @@ installAdaptiveViewport();
 import {installHistoryGuard} from './lib/history-guard';
 installHistoryGuard();
 import {createRoot} from 'react-dom/client';
-import {createInertiaApp,usePage} from '@inertiajs/react';
+import {createInertiaApp,router,usePage} from '@inertiajs/react';
 import {createElement,useLayoutEffect,type ReactNode,type ComponentType} from 'react';
 import Layout from './components/Layout';
 import PortalEntry,{shouldPlayIntro} from './components/PortalEntry';
@@ -28,6 +28,8 @@ const pages=import.meta.glob<{default:PageComponent}>('./pages/**/*.tsx');
 const resolvedPages=new Map<string,PageComponent>();
 let recovery:{component:string;url:string}|null=null;
 try{recovery=JSON.parse(document.getElementById('portal-recovery-module')?.textContent??'null');}catch{/* The regular loader remains available. */}
+// DEC-069 P3.3: navigation links prefetch on hover/press; any change drops the prefetch cache so no page shows stale data.
+router.on('finish',({detail:{visit}})=>{if(visit.method!=='get'&&visit.completed)router.flushAll();});
 createInertiaApp({title:title=>title+' · UT Palembang',resolve:async name=>{
  const cached=resolvedPages.get(name);if(cached){recordPageLoad(name,false);return cached;}
  let Original:PageComponent;let loadFailed=false;

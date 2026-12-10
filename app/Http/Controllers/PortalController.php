@@ -64,12 +64,12 @@ class PortalController extends Controller
         return Inertia::render('Home', ['actions' => $actions, 'mine' => $mine, 'departments' => array_map(fn ($d) => ['name' => $d, 'allowed' => $u->canEnterDepartment($d)], Organization::DEPARTMENTS),
             'canApprove' => Vehicle::inPortal()->where('active', true)->where(fn ($q) => $q->where('approver_id', $u->id)->orWhere('backup_approver_id', $u->id))->exists(),
             'drafts' => PortalDraft::where('user_id', $u->id)->where('state', 'active')->where('expires_at', '>', now())->latest()->get()->map(fn ($d) => app(DraftService::class)->present($d)),
-            'stats' => ['verification' => CaseRecord::where('reporter_id', $u->id)->where('status', 'open')->where('stage', 'awaiting_verification')->count(), 'it_tasks' => CaseRecord::where('kind', 'it')->where('status', 'open')->whereIn('team_id', $u->teams()->pluck('teams.id'))->count(),
-                'team_findings' => CaseRecord::where('kind', 'finding')->where('status', 'open')->whereIn('team_id', $u->teams()->pluck('teams.id'))->count(),
+            'stats' => ['verification' => CaseRecord::where('reporter_id', $u->id)->where('status', 'open')->where('stage', 'awaiting_verification')->count(), 'it_tasks' => CaseRecord::where('kind', 'it')->where('status', 'open')->whereIn('team_id', $teamIds)->count(),
+                'team_findings' => CaseRecord::where('kind', 'finding')->where('status', 'open')->whereIn('team_id', $teamIds)->count(),
                 'asset_claims' => $u->hasCapability('manage_assets') ? AssetClaim::where('status', 'pending')->count() : 0,
                 'requests_pending' => VehicleRequest::whereHas('vehicle', fn ($q) => $q->inPortal())->where('user_id', $u->id)->where('status', 'pending')->count(), 'requests_stale' => VehicleRequest::whereHas('vehicle', fn ($q) => $q->inPortal())->where('user_id', $u->id)->where('status', 'stale')->count(),
                 'requests' => VehicleRequest::whereHas('vehicle', fn ($q) => $q->inPortal())->where('user_id', $u->id)->whereIn('status', ['pending', 'stale'])->count(), 'cases' => CaseRecord::where('reporter_id', $u->id)->where('status', 'open')->count(),
-                'tasks' => CaseRecord::where('pic_id', $u->id)->where('status', 'open')->where('stage', 'in_progress')->whereIn('team_id', $u->teams()->pluck('teams.id'))->count(), 'approvals' => $pending],
+                'tasks' => CaseRecord::where('pic_id', $u->id)->where('status', 'open')->where('stage', 'in_progress')->whereIn('team_id', $teamIds)->count(), 'approvals' => $pending],
             'showcase' => EmployeeAchievement::forDisplay()->where('published', true)->orderByDesc('published_at')->orderByDesc('id')->limit(3)->get(),
             'information' => Information::where('published', true)->orderByDesc('starts_at')->limit(6)->get()]);
     }

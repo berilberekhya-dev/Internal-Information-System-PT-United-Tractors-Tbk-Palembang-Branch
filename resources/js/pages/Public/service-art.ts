@@ -4,6 +4,17 @@ const illustrations = import.meta.glob<string>('./art/*.png', {
     query: '?url',
 });
 
+const webp = import.meta.glob<string>('./art/*.webp', {
+    eager: true,
+    import: 'default',
+    query: '?url',
+});
+
+/** DEC-069 P3.3: WebP copy of the PNG (about 85% smaller); the PNG stays as the fallback. */
+export function serviceArtWebp(art: string) {
+    return webp[`./art/${art}.webp`];
+}
+
 export function serviceArt(art: string) {
     return illustrations[`./art/${art}.png`] ?? `/branding/services/${art}.webp`;
 }

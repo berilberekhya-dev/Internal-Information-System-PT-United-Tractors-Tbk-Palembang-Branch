@@ -4,7 +4,7 @@ import {t} from '../../lib/i18n';
 import ImageWithFallback from '../../components/ImageWithFallback';
 import type {Services} from './Landing';
 import {offset, paintCard, wrap} from './service-carousel';
-import {serviceArt, serviceIcon} from './service-art';
+import {serviceArt, serviceArtWebp, serviceIcon} from './service-art';
 import {PublicTrackingLink} from './PublicTrackingLink';
 
 const ringOrder = ['it', 'feedback', 'finding', 'vehicle'];
@@ -199,7 +199,7 @@ export default function ServiceCarousel({services}: {services: Services}) {
                         }
                     }}>
                     <span className="public-card-front">
-                        <ImageWithFallback src={serviceArt(art)} frameClassName="public-card-art"
+                        <ImageWithFallback src={serviceArt(art)} webp={serviceArtWebp(art)} frameClassName="public-card-art"
                             fallback={<span className="public-service-glyph"><Icon/></span>} draggable={false}/>
                         <span className="public-card-caption">{t(name)}</span>
                     </span>

@@ -16,6 +16,20 @@ Seluruh pekerjaan sebelum rencana ini di-commit sebagai baseline `d55c057` ("Bas
 
 Token `theme.css`/`public-palette.css` diganti ke abu hangat/arang, kuning UT hemat, radius 8/6 px, bayangan minimal, `--radius` dan sisa radius 12 px di `app.css`/`adaptive.css` mengikuti `--card-radius`. Tidak ada `#4318FF`/navy tersisa di `resources/`. Tangkapan: `docs/evidence/ux-plan-2026-12/after-p1-theme/`. Tes: `npm run check` lulus; Chromium `public-services`, `portal`, `ui-preferences`, `ux-visual`: 23 lulus, 4 gagal yang bukan dari tema (teks layanan Beranda kedaluwarsa "Butuh kendaraan untuk tugas?", grup Akun tertutup, satu batas waktu sesi browser, dan `ux-visual` yang bergantung pada notifikasi kasus hasil penumpukan data, kini memakai notifikasi rekaman apa pun). Spec `public-services` menyesuaikan warna latar publik `rgb(20, 20, 19)`.
 
+### P3.3 - kecepatan (DEC-069, mencabut DEC-050 untuk lingkup ini)
+
+| Skenario (median ms) | Sebelum | Sesudah | Sesudah, putaran 2 |
+|---|---|---|---|
+| Buka `/` sampai dapat dipakai | 1784 | 1781 | 1779 |
+| Sign In sampai formulir dapat diisi | 385 | 883 | 393 |
+| Login sampai Beranda | 1032 | 901 | 974 |
+| `GET /health` | 266 | 66 | 79 |
+| Byte unduhan landing | 2.29 MB | 1.01 MB | 1.01 MB |
+| Navigasi 13 rute, median (rentang) | 376 (336–970) | 400 (338–934) | 400 (328–832) |
+| Navigasi setelah 300 ms hover (prefetch) | tidak diukur (sebelum prefetch, hover tidak memuat apa pun) | 124 (87–536) | |
+
+Perubahan: WebP landing dengan cadangan PNG, pemecahan chunk (`vendor`/`messages`/`portal-shared`/`portal-ui`), prefetch Inertia pada navigasi dengan pengosongan cache setelah perubahan, `/health` tanpa middleware web, kueri ganda Beranda dihapus. Tes: `npm run check` lulus; PHPUnit 204/208 (4 kegagalan `StWorkflowTest` PDF: Python di mesin ini tidak punya `reportlab`, sudah ada sebelum rencana, berkas ST tidak diubah); `QueryCountTest` baru lulus; Chromium `public-services`, `portal`, `quality-drafts`, `phone-feedback` 41/41 setelah tes placeholder ikut menahan WebP. Bukti `docs/evidence/ux-plan-2026-12/p3-speed-before/`, `after-p3-speed*/`. Commit `ux-p3-speed`.
+
 ### P3.2 - aksesibilitas (DEC-069)
 
 Pemindaian `scripts/ux-a11y.mjs` (pengganti axe yang tidak terpasang): 42 → 4 temuan, keempatnya diperiksa dan bukan cacat (lihat DEC-069). Perbaikan kontras lencana gelap, cincin fokus baris 3 px, target 44 px di HP. Tes: `npm run check` lulus; Chromium `ui-preferences`, `mobile-actions`, `spacing-dashboard`, `public-services` (landing), `header-branding` 14/14 (satu batas waktu 45 s saat PHPUnit berjalan bersamaan lulus saat diulang sendiri). Bukti `docs/evidence/ux-plan-2026-12/p3-a11y-before/a11y.json`, `after-p3-a11y/`. Commit `ux-p3-a11y`.

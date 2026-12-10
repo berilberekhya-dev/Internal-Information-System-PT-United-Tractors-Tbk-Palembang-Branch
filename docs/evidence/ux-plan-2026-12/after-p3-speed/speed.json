@@ -1,0 +1,30 @@
+{
+ "runs": 5,
+ "medianMs": {
+  "open": 1781,
+  "signIn": 883,
+  "login": 901,
+  "health": 66,
+  "bytesOpen": 1011146
+ },
+ "navMedianMs": {
+  "Layanan": 934,
+  "Dashboard operasional": 621,
+  "Ringkasan laporan cabang": 442,
+  "Persetujuan kendaraan": 452,
+  "Register nomor surat keluar": 366,
+  "Pengajuan Surat Tugas": 362,
+  "Pinjam kendaraan": 620,
+  "Tiket saya": 401,
+  "Laporan saya": 370,
+  "Perangkat saya": 400,
+  "Konfirmasi perangkat": 338,
+  "Feedback & Bug": 370,
+  "Beranda": 374
+ },
+ "navRangeMs": [
+  338,
+  934
+ ],
+ "navMedianOfMedians": 400
+}

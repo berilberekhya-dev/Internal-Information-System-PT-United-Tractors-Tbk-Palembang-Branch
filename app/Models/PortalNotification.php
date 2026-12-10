@@ -13,7 +13,10 @@ class PortalNotification extends Model
     public static function visibleTo(User $user)
     {
         $query = self::where('user_id', $user->id);
-        if (! Schema::hasTable('st_people')) {
+        // The schema check costs a catalogue query; once the table exists it stays, so remember a positive answer.
+        static $hasStaffTable = false;
+        $hasStaffTable = $hasStaffTable || Schema::hasTable('st_people');
+        if (! $hasStaffTable) {
             return $query;
         }
         $staff = Directory::staff($user);

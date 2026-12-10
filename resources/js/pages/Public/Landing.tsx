@@ -8,7 +8,7 @@ import {t} from '../../lib/i18n';
 import ServiceCarousel from './ServiceCarousel';
 import ServiceHoneycomb from './ServiceHoneycomb';
 import {publicScene} from './scene';
-import {serviceArt, serviceIcon} from './service-art';
+import {serviceArt, serviceArtWebp, serviceIcon} from './service-art';
 import './landing.css';
 
 export type Services = Record<string, [string, string, string]>;
@@ -58,7 +58,7 @@ export default function Landing({services}: {services: Services}) {
                                 // WebKit can blur the search field before dispatching the result click.
                                 if (event.button === 0 && document.activeElement === searchInput.current) event.preventDefault();
                             }}>
-                                <ImageWithFallback src={serviceArt(art)} frameClassName="landing-search-art"
+                                <ImageWithFallback src={serviceArt(art)} webp={serviceArtWebp(art)} frameClassName="landing-search-art"
                                     fallback={<span className="public-service-glyph"><Icon/></span>}/>
                                 <strong>{t(name)}</strong><ArrowRight size={18} aria-hidden="true"/>
                             </Link>;

@@ -18,11 +18,11 @@ test('brand and service images keep their placeholders until decoded or when una
     await page.setViewportSize({width:1366, height:900});
     let releaseImages!: () => void;
     const held = new Promise<void>(resolve => { releaseImages = resolve; });
-    await page.route(/\/branding\/(ut-white|ut-icon)\.png$|\/build\/assets\/ticket-[\w-]+\.png$/, async route => {
+    await page.route(/\/branding\/(ut-white|ut-icon)\.png$|\/build\/assets\/ticket-[\w-]+\.(png|webp)$/, async route => {
         await held;
         await route.continue();
     });
-    await page.route(/\/build\/assets\/feedback-[\w-]+\.png$/, route => route.abort('failed'));
+    await page.route(/\/build\/assets\/feedback-[\w-]+\.(png|webp)$/, route => route.abort('failed'));
     try {
         await page.goto('/', {waitUntil:'domcontentloaded'});
         await expect(page.locator('.portal-entry-intro .ut-mark-frame')).toHaveAttribute('data-image-state','pending');
