@@ -125,7 +125,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 if (code === 'ADM') {
                     applicantPage = await auth(accounts.ADM);
                     const privateService = applicantPage.locator('.sidebar a[href="/st/mine"]').first();
-                    if (!await privateService.isVisible()) await applicantPage.getByText('Layanan Untuk Saya', {exact: true}).first().click();
+                    if (!await privateService.isVisible()) await applicantPage.getByText('Pengajuan saya', {exact: true}).first().click();
                     await privateService.click();
                     await expectPage(applicantPage, 'Riwayat Pengajuan Saya');
                 } else {

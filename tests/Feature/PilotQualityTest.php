@@ -83,6 +83,24 @@ class PilotQualityTest extends TestCase
         $this->get('/cases?kind=all&scope=team&assigned=me&actionable=1&sort=oldest')->assertInertia(fn (Assert $p) => $p->where('records.total', 1)->where('records.data.0.stage', 'in_progress'));
     }
 
+    public function test_home_lists_actual_action_items_oldest_first_and_my_requests_with_who_it_waits_on(): void
+    {
+        $u = User::factory()->create();
+        $reporter = User::factory()->create();
+        $team = Team::create(['code' => 'PQH', 'name' => 'PQ home']);
+        $team->users()->attach($u);
+        $newer = CaseRecord::create(['kind' => 'it', 'title' => 'Newer task', 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $reporter->id, 'pic_id' => $u->id, 'status' => 'open', 'stage' => 'in_progress']);
+        $older = CaseRecord::create(['kind' => 'finding', 'title' => 'Older unassigned', 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $reporter->id, 'status' => 'open', 'stage' => 'assigned']);
+        $older->forceFill(['created_at' => now()->subDays(5)])->save();
+        $mine = CaseRecord::create(['kind' => 'it', 'title' => 'My ticket', 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $u->id, 'pic_id' => $reporter->id, 'status' => 'open', 'stage' => 'in_progress']);
+        $this->actingAs($u)->get('/home')->assertInertia(fn (Assert $p) => $p
+            ->where('actions.0.key', 'ca'.$older->id)->where('actions.0.type', 'Temuan menunggu PIC')->where('actions.0.who', $reporter->name)
+            ->where('actions.1.key', 'ct'.$newer->id)->where('actions.1.href', '/cases/'.$newer->id)
+            ->where('mine.0.key', 'c'.$mine->id)->where('mine.0.step', 'in_progress')->where('mine.0.who', $reporter->name));
+        // Queues read oldest first by default; the reporter's own list stays newest first.
+        $this->get('/cases?kind=all&scope=team')->assertInertia(fn (Assert $p) => $p->where('records.data.0.id', $older->id));
+    }
+
     public function test_readiness_lists_only_capability_groups_and_never_changes_responsibility(): void
     {
         $ga = User::factory()->create(['capabilities' => ['manage_vehicles']]);

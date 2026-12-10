@@ -37,8 +37,31 @@ class PortalController extends Controller
     {
         $u = $r->user();
         $pending = VehicleRequest::whereHas('vehicle', fn ($q) => $q->inPortal())->where('status', 'pending')->whereHas('vehicle', fn ($q) => $q->where('approver_id', $u->id)->orWhere('backup_approver_id', $u->id))->count();
+        $teamIds = $u->teams()->pluck('teams.id');
+        $who = fn ($m) => $m->user?->name ?? $m->reporter?->name ?? $m->guestApplicant?->name;
+        $item = fn (string $key, string $type, string $title, ?string $who, string $href, $since) => compact('key', 'type', 'title', 'who', 'href') + ['since' => $since?->toIso8601String()];
+        // Perlu tindakan: actual items, oldest first; each source is bounded so Beranda stays cheap.
+        $actions = collect()
+            ->merge(VehicleRequest::with(['vehicle', 'user', 'guestApplicant'])->where('status', 'pending')->whereHas('vehicle', fn ($q) => $q->inPortal()->where(fn ($q) => $q->where('approver_id', $u->id)->orWhere('backup_approver_id', $u->id)))->oldest()->limit(5)->get()
+                ->map(fn ($v) => $item('vr'.$v->id, 'Persetujuan kendaraan', $v->vehicle->plate.' · '.$v->vehicle->name, $who($v), '/vehicle-requests/'.$v->id, $v->created_at)))
+            ->merge(CaseRecord::where('reporter_id', $u->id)->where('status', 'open')->where('stage', 'awaiting_verification')->oldest('updated_at')->limit(5)->get()
+                ->map(fn ($c) => $item('cv'.$c->id, 'Periksa hasil pekerjaan', $c->title, null, '/cases/'.$c->id, $c->updated_at)))
+            ->merge(CaseRecord::with(['reporter', 'guestApplicant'])->where('pic_id', $u->id)->where('status', 'open')->where('stage', 'in_progress')->whereIn('team_id', $teamIds)->oldest()->limit(5)->get()
+                ->map(fn ($c) => $item('ct'.$c->id, 'Tugas saya', $c->title, $who($c), '/cases/'.$c->id, $c->created_at)))
+            ->merge(CaseRecord::with(['reporter', 'guestApplicant'])->where('status', 'open')->where('stage', 'assigned')->whereIn('team_id', $teamIds)->oldest()->limit(5)->get()
+                ->map(fn ($c) => $item('ca'.$c->id, $c->kind === 'it' ? 'Tiket IT menunggu PIC' : 'Temuan menunggu PIC', $c->title, $who($c), '/cases/'.$c->id, $c->created_at)))
+            ->merge($u->hasCapability('manage_assets') ? AssetClaim::with(['asset', 'user'])->where('status', 'pending')->oldest()->limit(5)->get()
+                ->map(fn ($a) => $item('ac'.$a->id, 'Verifikasi alokasi aset', trim(($a->asset?->brand ?? '').' '.($a->asset?->material ?? '')) ?: ($a->asset_number ?? 'Aset'), $a->user?->name, '/assets?scope=manage&claim_status=pending', $a->created_at)) : [])
+            ->sortBy('since')->values()->take(8);
+        // Pengajuan saya: what I submitted that is still moving, with its step and who it waits on.
+        $mine = collect()
+            ->merge(VehicleRequest::with(['vehicle.approver'])->where('user_id', $u->id)->whereIn('status', ['pending', 'stale'])->whereHas('vehicle', fn ($q) => $q->inPortal())->oldest()->limit(5)->get()
+                ->map(fn ($v) => $item('vr'.$v->id, 'Pengajuan kendaraan', $v->vehicle->plate.' · '.$v->vehicle->name, $v->status === 'stale' ? $u->name : $v->vehicle->approver?->name, '/vehicle-requests/'.$v->id, $v->created_at) + ['step' => $v->status]))
+            ->merge(CaseRecord::with(['team', 'pic'])->where('reporter_id', $u->id)->where('status', 'open')->oldest()->limit(5)->get()
+                ->map(fn ($c) => $item('c'.$c->id, $c->kind === 'it' ? 'Tiket IT' : 'Temuan', $c->title, match ($c->stage) {'awaiting_verification' => $u->name, 'in_progress' => $c->pic?->name, default => $c->team?->name}, '/cases/'.$c->id, $c->created_at) + ['step' => $c->stage]))
+            ->sortBy('since')->values()->take(6);
 
-        return Inertia::render('Home', ['departments' => array_map(fn ($d) => ['name' => $d, 'allowed' => $u->canEnterDepartment($d)], Organization::DEPARTMENTS),
+        return Inertia::render('Home', ['actions' => $actions, 'mine' => $mine, 'departments' => array_map(fn ($d) => ['name' => $d, 'allowed' => $u->canEnterDepartment($d)], Organization::DEPARTMENTS),
             'canApprove' => Vehicle::inPortal()->where('active', true)->where(fn ($q) => $q->where('approver_id', $u->id)->orWhere('backup_approver_id', $u->id))->exists(),
             'drafts' => PortalDraft::where('user_id', $u->id)->where('state', 'active')->where('expires_at', '>', now())->latest()->get()->map(fn ($d) => app(DraftService::class)->present($d)),
             'stats' => ['verification' => CaseRecord::where('reporter_id', $u->id)->where('status', 'open')->where('stage', 'awaiting_verification')->count(), 'it_tasks' => CaseRecord::where('kind', 'it')->where('status', 'open')->whereIn('team_id', $u->teams()->pluck('teams.id'))->count(),
