@@ -12,6 +12,10 @@ Seluruh pekerjaan sebelum rencana ini di-commit sebagai baseline `d55c057` ("Bas
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah cabang/tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 
+### P1.1 - tema identitas UT (DEC-067)
+
+Token `theme.css`/`public-palette.css` diganti ke abu hangat/arang, kuning UT hemat, radius 8/6 px, bayangan minimal, `--radius` dan sisa radius 12 px di `app.css`/`adaptive.css` mengikuti `--card-radius`. Tidak ada `#4318FF`/navy tersisa di `resources/`. Tangkapan: `docs/evidence/ux-plan-2026-12/after-p1-theme/`. Tes: `npm run check` lulus; Chromium `public-services`, `portal`, `ui-preferences`, `ux-visual`: 23 lulus, 4 gagal yang bukan dari tema (teks layanan Beranda kedaluwarsa "Butuh kendaraan untuk tugas?", grup Akun tertutup, satu batas waktu sesi browser, dan `ux-visual` yang bergantung pada notifikasi kasus hasil penumpukan data, kini memakai notifikasi rekaman apa pun). Spec `public-services` menyesuaikan warna latar publik `rgb(20, 20, 19)`.
+
 ### Step 0 - keandalan tes dan baseline
 
 - Playwright `globalSetup` (`tests/browser/global-setup.ts`) memulihkan database QA `ut_portal_browser_*` dari salinan beku `<db>_seed` (dibuat `scripts/browser-runtime.mjs` setelah fixture) beserta berkas privat sebelum setiap run, sehingga jumlah notifikasi tidak bergeser antar run. Hanya port 8090; `PORTAL_RESEED=false` melewatinya. Runtime QA lama tanpa `_seed` tetap jalan dengan peringatan.

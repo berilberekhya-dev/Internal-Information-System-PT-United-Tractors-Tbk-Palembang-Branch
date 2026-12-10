@@ -1,0 +1,178 @@
+{
+ "login-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "landing-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "home-1440-light.png": {
+  "status": 200,
+  "height": 1934
+ },
+ "adm-dashboard-1440-light.png": {
+  "status": 200,
+  "height": 1555
+ },
+ "vehicles-1440-light.png": {
+  "status": 200,
+  "height": 1495
+ },
+ "vehicle-request-1440-light.png": {
+  "status": 200,
+  "height": 2854
+ },
+ "cases-1440-light.png": {
+  "status": 200,
+  "height": 947
+ },
+ "case-detail-1440-light.png": {
+  "status": 200,
+  "height": 1846
+ },
+ "st-list-1440-light.png": {
+  "status": 403,
+  "height": 900
+ },
+ "services-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "notifications-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "login-390-light.png": {
+  "status": 200,
+  "height": 926
+ },
+ "landing-390-light.png": {
+  "status": 200,
+  "height": 844
+ },
+ "home-390-light.png": {
+  "status": 200,
+  "height": 3619
+ },
+ "adm-dashboard-390-light.png": {
+  "status": 200,
+  "height": 2455
+ },
+ "vehicles-390-light.png": {
+  "status": 200,
+  "height": 3196
+ },
+ "vehicle-request-390-light.png": {
+  "status": 200,
+  "height": 4979
+ },
+ "cases-390-light.png": {
+  "status": 200,
+  "height": 2324
+ },
+ "case-detail-390-light.png": {
+  "status": 200,
+  "height": 2301
+ },
+ "st-list-390-light.png": {
+  "status": 403,
+  "height": 844
+ },
+ "services-390-light.png": {
+  "status": 200,
+  "height": 1858
+ },
+ "notifications-390-light.png": {
+  "status": 200,
+  "height": 844
+ },
+ "login-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "landing-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "home-1440-dark.png": {
+  "status": 200,
+  "height": 1934
+ },
+ "adm-dashboard-1440-dark.png": {
+  "status": 200,
+  "height": 1555
+ },
+ "vehicles-1440-dark.png": {
+  "status": 200,
+  "height": 1495
+ },
+ "vehicle-request-1440-dark.png": {
+  "status": 200,
+  "height": 2854
+ },
+ "cases-1440-dark.png": {
+  "status": 200,
+  "height": 947
+ },
+ "case-detail-1440-dark.png": {
+  "status": 200,
+  "height": 1846
+ },
+ "st-list-1440-dark.png": {
+  "status": 403,
+  "height": 900
+ },
+ "services-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "notifications-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "login-390-dark.png": {
+  "status": 200,
+  "height": 926
+ },
+ "landing-390-dark.png": {
+  "status": 200,
+  "height": 844
+ },
+ "home-390-dark.png": {
+  "status": 200,
+  "height": 3619
+ },
+ "adm-dashboard-390-dark.png": {
+  "status": 200,
+  "height": 2455
+ },
+ "vehicles-390-dark.png": {
+  "status": 200,
+  "height": 3196
+ },
+ "vehicle-request-390-dark.png": {
+  "status": 200,
+  "height": 4979
+ },
+ "cases-390-dark.png": {
+  "status": 200,
+  "height": 2324
+ },
+ "case-detail-390-dark.png": {
+  "status": 200,
+  "height": 2301
+ },
+ "st-list-390-dark.png": {
+  "status": 403,
+  "height": 844
+ },
+ "services-390-dark.png": {
+  "status": 200,
+  "height": 1858
+ },
+ "notifications-390-dark.png": {
+  "status": 200,
+  "height": 844
+ }
+}

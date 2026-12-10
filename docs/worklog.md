@@ -553,3 +553,5 @@ Lanjutan 9 Desember 2026: kegagalan Chromium sisa ditelusuri; tidak ada yang ber
 ## 10 Desember 2026 - Rencana UI/UX P1, Step 0
 
 Atas "make sure we can rollback ya": baseline commit `d55c057` + tag `pre-ux-plan` di `master` (repo belum pernah di-commit; `.env`, `.runtime`, `node_modules`, `vendor`, hasil tes mengikuti `.gitignore`; placeholder `.gitignore` di `storage/` ikut karena bagian kerangka Laravel). Cabang kerja `ux-plan`. Step 0: reseed QA per run (template `_seed`), retry reflow 1366, fallback launcher tanpa pwsh, QA baru `ut_portal_browser_1796866133262`, tangkapan sebelum. `npm run check` lulus; pilot-quality notifikasi 2/2 run lulus; reflow 1366 1/1 lulus.
+
+P1.1 tema (DEC-067): token abu hangat/arang, kuning UT hemat, radius 8/6, tanpa navy/indigo; kontras AA dihitung. Chromium 4 berkas: 23 lulus, 4 gagal non-tema (dicatat di status). Commit `ux-p1-theme`.

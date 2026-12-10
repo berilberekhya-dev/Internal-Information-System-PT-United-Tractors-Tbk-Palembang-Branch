@@ -322,7 +322,7 @@ test('public identity uses a fixed screen and supports email and NRP simulation'
     await page.goto('/');
     await expect(page.getByRole('heading',{name:'Layanan UT Palembang'})).toBeVisible();
     const backdrop = await page.locator('.public-scene').evaluate(node=>getComputedStyle(node).backgroundColor);
-    expect(backdrop).toBe('rgb(8, 16, 40)');
+    expect(backdrop).toBe('rgb(20, 20, 19)');
     const tile = page.locator('.honeycomb-tile[data-centered="true"]');
     await expect(tile).toHaveAttribute('data-service', 'it');
     await tile.click();
