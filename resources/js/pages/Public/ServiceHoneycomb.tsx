@@ -138,14 +138,15 @@ export default function ServiceHoneycomb({services}: {services: Services}) {
                     return <Link key={slot} href={'/public/services/'+key} className="honeycomb-tile"
                         style={{width: geometry.diameter, height: geometry.diameter, left: tile.x * geometry.pitch,
                             top: tile.y * geometry.pitch, transform: `translate(-50%, -50%) scale(${scale})`}}
-                        data-service={key} data-centered={slot === active ? 'true' : undefined}
+                        data-service={key} data-centered={slot === active ? 'true' : undefined} data-filler={repeated || undefined}
                         draggable={false} tabIndex={repeated ? -1 : undefined} aria-hidden={repeated || undefined}
                         aria-label={t(name)} title={t(name)}
                         onMouseDown={event => { if (repeated) event.preventDefault(); }}
                         onFocus={event => {
                             if (event.currentTarget.matches(':focus-visible')) setSelected(slot);
                         }}>
-                        <Icon aria-hidden="true" size={34} strokeWidth={1.7}/>
+                        {/* DEC-068: filler slots repeat a service; they stay blank unless centered so no icon appears twice. */}
+                        {(!repeated || slot === active) && <Icon aria-hidden="true" size={34} strokeWidth={1.7}/>}
                     </Link>;
                 })}
             </div>

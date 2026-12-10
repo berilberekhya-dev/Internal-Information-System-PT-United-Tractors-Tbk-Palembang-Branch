@@ -69,8 +69,13 @@ export default function Landing({services}: {services: Services}) {
             </div>
         </header>
         <main id="main-content" className="landing-main" tabIndex={-1}>
-            <h1 className="sr-only">{t('Layanan UT Palembang')}</h1>
+            {/* DEC-068 (amends DEC-061): a visible one-line purpose and a plain list of every service beside the carousel/honeycomb. */}
+            <div className="landing-intro"><h1>{t('Layanan UT Palembang')}</h1><p>{t('Ajukan layanan cabang tanpa masuk akun, lalu pantau statusnya.')}</p></div>
             {mobile ? <ServiceHoneycomb services={services}/> : <ServiceCarousel services={services}/>}
+            <nav className="landing-service-list" aria-label={t('Semua layanan')}><ul>{Object.entries(services).map(([key, [name]]) => {
+                const Icon = serviceIcon(key);
+                return <li key={key}><Link href={'/public/services/'+key}><Icon aria-hidden="true" size={18}/>{t(name)}</Link></li>;
+            })}</ul></nav>
         </main>
         <footer className="landing-footer">
             <span className="landing-footer-line" aria-hidden="true"/>

@@ -71,3 +71,12 @@
 .public-shell .public-content > .text-link { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 14px; margin-bottom:12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:var(--text-14); }
 .public-shell .public-content > .text-link:hover { color:var(--ink); border-color:var(--control-border); }
 .public-shell .journey-form .panel + .panel { margin-top:16px; }
+
+/* DEC-068 request progress: Terkirim → Ditinjau → Selesai. */
+.request-progress { display:flex; gap:0; margin:0; padding:0; list-style:none; counter-reset:step; }
+.request-progress li { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:8px; font-size:var(--text-14); color:var(--muted); position:relative; }
+.request-progress li span { width:14px; height:14px; border-radius:50%; border:2px solid var(--control-border, var(--line)); background:var(--surface); position:relative; z-index:1; }
+.request-progress li:not(:last-child)::after { content:""; position:absolute; top:6px; left:14px; right:0; height:2px; background:var(--line); }
+.request-progress li[data-state=done] span, .request-progress li[data-state=current] span { background:var(--yellow); border-color:var(--yellow); }
+.request-progress li[data-state=done]::after { background:var(--yellow); }
+.request-progress li[data-state=current] { color:var(--ink); font-weight:650; }

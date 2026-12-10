@@ -16,6 +16,10 @@ Seluruh pekerjaan sebelum rencana ini di-commit sebagai baseline `d55c057` ("Bas
 
 Token `theme.css`/`public-palette.css` diganti ke abu hangat/arang, kuning UT hemat, radius 8/6 px, bayangan minimal, `--radius` dan sisa radius 12 px di `app.css`/`adaptive.css` mengikuti `--card-radius`. Tidak ada `#4318FF`/navy tersisa di `resources/`. Tangkapan: `docs/evidence/ux-plan-2026-12/after-p1-theme/`. Tes: `npm run check` lulus; Chromium `public-services`, `portal`, `ui-preferences`, `ux-visual`: 23 lulus, 4 gagal yang bukan dari tema (teks layanan Beranda kedaluwarsa "Butuh kendaraan untuk tugas?", grup Akun tertutup, satu batas waktu sesi browser, dan `ux-visual` yang bergantung pada notifikasi kasus hasil penumpukan data, kini memakai notifikasi rekaman apa pun). Spec `public-services` menyesuaikan warna latar publik `rgb(20, 20, 19)`.
 
+### P2.3 - perjalanan publik (DEC-068, mengubah DEC-061)
+
+Judul dan tujuan satu baris, daftar polos lima layanan, ikon pengisi honeycomb tidak duplikat, garis kemajuan Terkirim/Ditinjau/Selesai di pelacakan. HP boleh menggulir halaman depan; spes `public-services` disesuaikan untuk lebar <760px. Chromium `public-services` lulus. Tangkapan `docs/evidence/ux-plan-2026-12/after-p2-public/`. Commit `ux-p2-public`.
+
 ### P2.2 - formulir (DEC-068)
 
 Kendaraan: kemajuan item pemeriksaan dengan bilah dan tombol "Lanjut: ambil foto kondisi" setelah semua item terisi; validasi blur per isian; ringkasan kesalahan tetap saat Lanjut. Temuan/tiket IT: validasi per isian dan ringkasan saat kirim. Setelah kirim, ringkasan detail menampilkan konfirmasi (siapa berikutnya, notifikasi, tautan pantau). Detail surat: "Koreksi surat" menjadi aksi utama ringkasan. Tes: `npm run check` lulus; Chromium `portal`, `quality-drafts`, `phone-feedback`, `outgoing-letters`, `ux-enhancement` 37/37. Tangkapan `docs/evidence/ux-plan-2026-12/after-p2-forms/` (termasuk `vehicle-form-390-step-blur.png` dan `-progress.png`). Commit `ux-p2-forms`.

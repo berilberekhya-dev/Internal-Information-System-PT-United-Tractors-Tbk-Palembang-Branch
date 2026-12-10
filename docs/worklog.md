@@ -563,3 +563,5 @@ P1.2+P1.5 dan P1.3+P1.4 (DEC-067): navigasi satu tautan per peran, Beranda "Perl
 Atas "start priority 2". P2.1 (DEC-068): dashboard kepala dimulai dengan "Perlu keputusan" terlama dulu, KPI kesehatan cabang dengan tren temuan 7 hari dari data nyata, Broadcast sekunder. `spacing-dashboard` membuat surat sendiri. Commit `ux-p2-dashboard`.
 
 P2.2 (DEC-068): kemajuan item P2H dan langkah foto berikutnya, validasi blur di formulir kendaraan dan temuan/tiket IT, konfirmasi setelah kirim di ringkasan detail, aksi utama "Koreksi surat". Chromium 5 berkas 37/37. Commit `ux-p2-forms`.
+
+P2.3 (DEC-068, mengubah DEC-061): judul dan daftar polos layanan di halaman depan, ikon honeycomb tidak duplikat, kemajuan pelacakan publik. Halaman depan HP kini boleh digulir. Commit `ux-p2-public`.

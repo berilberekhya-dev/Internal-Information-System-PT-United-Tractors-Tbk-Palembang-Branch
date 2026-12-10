@@ -1,0 +1,18 @@
+{
+ "public-request-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "public-request-390-light.png": {
+  "status": 200,
+  "height": 844
+ },
+ "public-request-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "public-request-390-dark.png": {
+  "status": 200,
+  "height": 844
+ }
+}

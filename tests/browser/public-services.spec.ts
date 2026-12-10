@@ -91,7 +91,9 @@ test('public home exposes five services with assets, keyboard controls and adapt
             await expect.poll(async () => Math.round((await page.locator('.public-slides').boundingBox())!.width)).toBe(width);
         }
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
-        await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(1);
+        // DEC-068 amends DEC-061: phones scroll to reach the plain service list; wider screens stay one screen.
+        if (width >= 760) await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(1);
+        else await expect(page.locator('.landing-service-list').getByRole('link')).toHaveCount(5);
         if (width >= 760) {
             await page.keyboard.press('ArrowRight');
             await expect(activeCard).toHaveAttribute('href', '/public/services/feedback');

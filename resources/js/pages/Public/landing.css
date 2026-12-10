@@ -347,3 +347,26 @@
 @media (prefers-reduced-motion: reduce) {
     .public-carousel-dot span, .honeycomb-board, .honeycomb-tile { transition: none; }
 }
+
+/* DEC-068 (amends DEC-061): visible headline + purpose and a plain service list next to the carousel/honeycomb. */
+.landing-intro { padding: 0 max(2.3vw, env(safe-area-inset-left)) 6px; }
+.landing-intro h1 { font-size: var(--text-24); line-height: 1.2; color: var(--ink); }
+.landing-intro p { margin-top: 4px; font-size: var(--text-15); color: var(--muted); }
+.landing-service-list { padding: 8px max(2.3vw, env(safe-area-inset-left)) 12px; }
+.landing-service-list ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.landing-service-list a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--public-control-border); border-radius: 100vmax; background: var(--surface);
+    color: var(--ink); font-size: var(--text-14); font-weight: 600;
+}
+.landing-service-list a:hover { border-color: var(--yellow); }
+.honeycomb-tile[data-filler]:not([data-centered]) { background: transparent; border-style: dashed; }
+@media (max-width: 759px) {
+    .landing-intro h1 { font-size: var(--text-20); }
+    .landing-service-list ul { justify-content: flex-start; }
+}
+/* On phones the intro and plain list need room: the landing scrolls instead of shrinking the honeycomb. */
+@media (max-width: 759px) {
+    .public-landing { block-size: auto; min-block-size: 100dvh; overflow: visible; }
+    .public-landing .honeycomb-viewport { flex: none; block-size: min(340px, 58svh); }
+}

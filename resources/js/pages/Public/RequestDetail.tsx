@@ -6,6 +6,7 @@ import FeedbackPhotos from '../../components/FeedbackPhotos';
 import {Badge, Errors, Evidence, Field, PageHeading, Panel} from '../../components/UI';
 import {caseStage, date} from '../../lib/display';
 import {uuid} from '../../lib/uuid';
+import {t} from '../../lib/i18n';
 import type {Attachment, SharedProps} from '../../types';
 import {reference, type Service} from './request-labels';
 import PublicShell from './Shell';
@@ -17,6 +18,13 @@ type RecordDetail = {
     plate?: string; vehicleName?: string; inspection_on?: string; decision_reason?: string; permit_revocation_reason?: string;
     refreshable?: boolean; cancellable?: boolean; permitted?: boolean;
 };
+
+// DEC-068: the guest sees where the request is (Terkirim → Ditinjau → Selesai), not only a badge.
+function progressStep(kind: Service, record: RecordDetail) {
+    if (kind === 'vehicle') return ['pending', 'stale', 'held'].includes(record.status) ? 0 : 2;
+    if (kind === 'feedback') return record.status === 'closed' ? 2 : record.status === 'backlog' ? 0 : 1;
+    return record.status === 'close' ? 2 : record.stage === 'assigned' ? 0 : 1;
+}
 
 export default function RequestDetail({kind, service, record}: {kind: Service; service: string; record: RecordDetail}) {
     const ref = reference(kind, record.id);
@@ -53,6 +61,10 @@ export default function RequestDetail({kind, service, record}: {kind: Service; s
         <PageHeading title={record.plate ? record.plate+' · '+record.vehicleName : record.title} description={ref+' · '+service} action={<Badge value={record.status}/>}/>
         <div className="public-form stack">
             {flash?.success && <p role="status" className="public-success">{flash.success} <strong>{ref}</strong></p>}
+            <ol className="request-progress" aria-label={t('Kemajuan pengajuan')}>{['Terkirim', 'Ditinjau', 'Selesai'].map((label, index) => {
+                const step = progressStep(kind, record);
+                return <li key={label} data-state={index < step ? 'done' : index === step ? 'current' : 'next'} aria-current={index === step ? 'step' : undefined}><span aria-hidden="true"/>{t(label)}</li>;
+            })}</ol>
             <Errors errors={action.errors}/>
             <Panel title="Rincian pengajuan"><div className="panel-body stack">
                 {record.stage && <strong>{caseStage(record.stage)}</strong>}
