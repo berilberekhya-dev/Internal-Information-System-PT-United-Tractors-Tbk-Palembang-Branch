@@ -567,3 +567,5 @@ P2.2 (DEC-068): kemajuan item P2H dan langkah foto berikutnya, validasi blur di 
 P2.3 (DEC-068, mengubah DEC-061): judul dan daftar polos layanan di halaman depan, ikon honeycomb tidak duplikat, kemajuan pelacakan publik. Halaman depan HP kini boleh digulir. Commit `ux-p2-public`.
 
 P2.4 (DEC-068): notifikasi rapat dengan titik belum dibaca, kelompok Hari ini/Sebelumnya, tautan `#next` ke panel keputusan. Commit `ux-p2-notifications`.
+
+P2.5 (DEC-068): i18n halaman Surat Tugas, istilah dan huruf kapital, keadaan kosong dengan langkah berikutnya, selektor tes lama diperbarui. Commit `ux-p2-copy`. P2 selesai; P3 tidak dimulai.

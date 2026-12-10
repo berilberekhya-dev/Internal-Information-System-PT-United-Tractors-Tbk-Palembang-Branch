@@ -16,6 +16,10 @@ Seluruh pekerjaan sebelum rencana ini di-commit sebagai baseline `d55c057` ("Bas
 
 Token `theme.css`/`public-palette.css` diganti ke abu hangat/arang, kuning UT hemat, radius 8/6 px, bayangan minimal, `--radius` dan sisa radius 12 px di `app.css`/`adaptive.css` mengikuti `--card-radius`. Tidak ada `#4318FF`/navy tersisa di `resources/`. Tangkapan: `docs/evidence/ux-plan-2026-12/after-p1-theme/`. Tes: `npm run check` lulus; Chromium `public-services`, `portal`, `ui-preferences`, `ux-visual`: 23 lulus, 4 gagal yang bukan dari tema (teks layanan Beranda kedaluwarsa "Butuh kendaraan untuk tugas?", grup Akun tertutup, satu batas waktu sesi browser, dan `ux-visual` yang bergantung pada notifikasi kasus hasil penumpukan data, kini memakai notifikasi rekaman apa pun). Spec `public-services` menyesuaikan warna latar publik `rgb(20, 20, 19)`.
 
+### P2.5 - bahasa (DEC-068)
+
+Halaman Surat Tugas sepenuhnya melalui `t()` dengan 121 terjemahan Inggris baru; istilah dan huruf kapital diseragamkan; keadaan kosong menyebut langkah berikutnya; selektor `it-device-type`, `mobile-actions`, `st-local` diperbarui. Chromium `it-device-type` dan `mobile-actions` lulus. `st-local` tidak dapat dijalankan di QA (tanpa master ST) dan halaman ST mengembalikan 403 untuk akun tangkapan layar, sehingga tangkapan ST tidak dibuat. Tangkapan `docs/evidence/ux-plan-2026-12/after-p2-copy/`. Commit `ux-p2-copy`.
+
 ### P2.4 - notifikasi (DEC-068)
 
 Baris rapat, titik belum dibaca, judul tebal, kelompok Hari ini/Sebelumnya, tautan langsung ke panel keputusan (`#next`). Tes: `PortalTest::test_dashboard_totals` lulus; Chromium `ux-visual`, `portal`, `quality-drafts` notifikasi, `header-branding` lulus. Tangkapan `docs/evidence/ux-plan-2026-12/after-p2-notifications/`. Commit `ux-p2-notifications`.

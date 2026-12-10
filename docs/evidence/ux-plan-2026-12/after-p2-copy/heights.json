@@ -1,0 +1,18 @@
+{
+ "cases-1440-light.png": {
+  "status": 200,
+  "height": 1005
+ },
+ "cases-390-light.png": {
+  "status": 200,
+  "height": 2156
+ },
+ "cases-1440-dark.png": {
+  "status": 200,
+  "height": 1005
+ },
+ "cases-390-dark.png": {
+  "status": 200,
+  "height": 2156
+ }
+}

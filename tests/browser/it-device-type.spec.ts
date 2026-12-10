@@ -19,7 +19,7 @@ test('IT ticket uses device type and preserves Other in a resumed phone draft',a
  await page.getByLabel('Deskripsi',{exact:true}).fill('Pengujian alur tiket perangkat PC.');
  await type.selectOption('PC');
  await expect(page.getByLabel('Tulis jenis perangkat')).toHaveCount(0);
- await page.getByRole('button',{name:'Kirim laporan'}).click();
+ await page.getByRole('button',{name:'Kirim tiket IT'}).click();
  await page.waitForURL(/\/cases\/\d+$/);
  await expect(page.locator('.detail-list').first()).toContainText('Jenis Perangkat');
  await expect(page.locator('.detail-list').first()).toContainText('PC');
@@ -40,7 +40,7 @@ test('IT ticket uses device type and preserves Other in a resumed phone draft',a
  await page.goto(items.find(item=>item.payload.title===title)!.resume_url);
  await expect(page.getByLabel('Jenis Perangkat',{exact:true})).toHaveValue('other');
  await expect(page.getByLabel('Tulis jenis perangkat')).toHaveValue('Scanner label');
- await page.getByRole('button',{name:'Kirim laporan'}).click();
+ await page.getByRole('button',{name:'Kirim tiket IT'}).click();
  await page.waitForURL(/\/cases\/\d+$/);
  await expect(page.locator('.detail-list').first()).toContainText('Scanner label');
  await chooseLocale(page,'en');

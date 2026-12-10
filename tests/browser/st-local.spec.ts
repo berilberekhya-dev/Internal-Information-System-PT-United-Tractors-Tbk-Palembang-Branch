@@ -127,7 +127,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                     const privateService = applicantPage.locator('.sidebar a[href="/st/mine"]').first();
                     if (!await privateService.isVisible()) await applicantPage.getByText('Pengajuan saya', {exact: true}).first().click();
                     await privateService.click();
-                    await expectPage(applicantPage, 'Riwayat Pengajuan Saya');
+                    await expectPage(applicantPage, 'Riwayat pengajuan saya');
                 } else {
                     const mobile = code === 'MEK-A' && browserName === 'webkit';
                     applicantPage = await newPage(mobile);
@@ -195,7 +195,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 expect(pdf.headers()['content-type']).toContain('application/pdf');
                 expect(pdf.headers()['content-disposition']).toContain('attachment');
                 expect(pdf.headers()['cache-control']).toContain('no-store');
-                const print = await cashier.request.get((await cashier.getByRole('link', {name: 'Cetak Formulir ST'}).getAttribute('href'))!);
+                const print = await cashier.request.get((await cashier.getByRole('link', {name: 'Cetak formulir ST'}).getAttribute('href'))!);
                 expect(print.ok()).toBe(true);
                 expect(print.headers()['content-disposition']).toMatch(/^inline/);
                 const bytes = await pdf.body();
@@ -219,7 +219,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                     await tracking.goto('/public/services/surat-tugas');
                     await tracking.getByRole('link', {name: 'Lacak Pengajuan'}).click();
                     await verifyIdentity(tracking, employee, false);
-                    await expectPage(tracking, 'Riwayat Pengajuan Saya');
+                    await expectPage(tracking, 'Riwayat pengajuan saya');
                     await tracking.locator(`a[href="/public/st/history/${record.id}"]`).first().click();
                     await expect(tracking.getByText('Administrasi selesai', {exact: true})).toBeVisible();
                     const other = results['MEK-A'] as {id: string};

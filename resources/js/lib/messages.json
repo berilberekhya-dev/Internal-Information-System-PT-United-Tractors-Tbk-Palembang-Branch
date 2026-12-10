@@ -1515,5 +1515,20 @@
   "Usia pengajuan :n jam": "Request age :n hours",
   "Verifikasi kembali di tab baru, lalu kirim ulang isian ini": "Verify again in a new tab, then resubmit these entries",
   "Ya, sudah dilaksanakan": "Yes, it is done",
-  "sesuai rincian yang diisi.": "based on the items entered."
+  "sesuai rincian yang diisi.": "based on the items entered.",
+  "Ubah kata kunci atau hapus filter.": "Change the keywords or clear the filters.",
+  "Hubungi tim IT bila perangkat yang Anda pakai belum tercatat.": "Contact the IT team if a device you use is not listed.",
+  "Permintaan alokasi dari pegawai akan muncul di sini untuk diverifikasi.": "Allocation requests from employees appear here for verification.",
+  "Surat yang didaftarkan di Register nomor surat keluar akan muncul di sini.": "Letters registered in the outgoing letter register appear here.",
+  "Buat kampanye dari halaman Stock taking.": "Create a campaign from the Stock taking page.",
+  "Laporan baru akan muncul di sini, terlama dulu.": "New reports appear here, oldest first.",
+  "Informasi cabang yang diterbitkan akan muncul di sini.": "Published branch information appears here.",
+  "Daftarkan surat baru dengan tombol Tambah register.": "Register a new letter with the Add register button.",
+  "Pemberitahuan tentang pengajuan dan tugas Anda akan muncul di sini.": "Notifications about your requests and tasks appear here.",
+  "Belum ada pengajuan untuk layanan ini": "No requests for this service yet",
+  "Ajukan layanan dari halaman depan, lalu pantau statusnya di sini.": "Request a service from the front page, then track its status here.",
+  "Belum ada kendaraan tersedia": "No vehicles available yet",
+  "Coba lagi nanti atau hubungi General Affairs.": "Try again later or contact General Affairs.",
+  "Periksa nomor polisi atau hapus pencarian.": "Check the plate number or clear the search.",
+  "Kampanye yang dibuat pengelola aset akan muncul di sini.": "Campaigns created by the asset manager appear here."
 }

@@ -1,3 +1,4 @@
+import {t,formatLocale} from './i18n';
 export const labels:Record<string,string>={
     pending:'Menunggu persetujuan',approved:'Disetujui',rejected:'Ditolak',waiting:'Belum mencapai tahap ini',not_reached:'Tahap dihentikan',
     not_ready:'Menunggu persetujuan akhir',not_applicable:'Tidak berlaku',ready:'Siap diproses Cashier',awaiting_cashout:'ST telah diproses · Menunggu kas keluar',
@@ -6,12 +7,11 @@ export const labels:Record<string,string>={
     test_transport:'Transport email uji',accepted:'Diterima penyedia email',unavailable:'Email belum aktif',unknown:'Perlu pemeriksaan',obsolete:'Sudah tidak relevan',
     sending:'Sedang dikirim',failed:'Pengiriman gagal',simulation:'Simulasi',in_app_only:'Hanya notifikasi portal',
 };
-export const label=(value:string)=>labels[value]??value;
+export const label=(value:string)=>labels[value]?t(labels[value]):value;
 export const role=(value:string)=>value==='SUPERVISOR'?'SPV':value;
-export const money=(value:number|null)=>value===null?'Belum dirinci':'Rp'+value.toLocaleString('id-ID');
-const dateFormatter = new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'2-digit',year:'numeric'});
-export const date=(value:string)=>dateFormatter.format(new Date(value.length===10?value+'T00:00:00+07:00':value));
-export const time=(value:string|null)=>value?new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'}).format(new Date(value))+' WIB':'—';
+export const money=(value:number|null)=>value===null?t('Belum dirinci'):'Rp'+value.toLocaleString('id-ID');
+export const date=(value:string)=>new Intl.DateTimeFormat(formatLocale(),{timeZone:'Asia/Jakarta',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(value.length===10?value+'T00:00:00+07:00':value));
+export const time=(value:string|null)=>value?new Intl.DateTimeFormat(formatLocale(),{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'}).format(new Date(value))+' WIB':'—';
 export const hours=(value:string,until?:string|null)=>Math.max(0, Math.floor(((until?Date.parse(until):Date.now())-Date.parse(value))/3600000));
 export function today(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 export const days=(departure:string)=>Math.round((Date.parse(departure)-Date.parse(today()))/86400000);

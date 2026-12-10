@@ -6,7 +6,7 @@ test('mobile submit stays under the pointer when input blur restores bottom navi
  await page.goto('/login');await chooseLocale(page,'id');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('ga_maintenance.demo');await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/home');await chooseLocale(page,'id');
  for(const attach of [false,true]){
   await page.goto('/feedback/create');await page.getByLabel('Jenis',{exact:true}).focus();await page.getByLabel('Jenis',{exact:true}).selectOption('idea');await expect(page.getByLabel('Langkah reproduksi')).toHaveCount(0);
-  await page.getByLabel('Judul',{exact:true}).fill('QA mobile action '+Date.now());await page.getByLabel('Halaman / modul',{exact:true}).fill('/services');await page.getByLabel('Uraian',{exact:true}).fill('Isian fiktif untuk regresi tombol HP.');await page.getByLabel('Kode skenario (opsional)').fill('PP-BUG-005');
+  await page.getByLabel('Judul',{exact:true}).fill('QA mobile action '+Date.now());await page.getByLabel('Halaman / modul',{exact:true}).selectOption('/services');await page.getByLabel('Uraian',{exact:true}).fill('Isian fiktif untuk regresi tombol HP.');
   if(attach)await page.getByLabel('Screenshot (opsional)').setInputFiles('storage/app/demo-evidence.jpg');
   await expect(page.locator('html')).toHaveAttribute('data-text-entry','');
   const button=page.getByRole('button',{name:'Kirim feedback',exact:true});await button.scrollIntoViewIfNeeded();const initial=(await button.boundingBox())!;expect(initial.height).toBeGreaterThanOrEqual(44);

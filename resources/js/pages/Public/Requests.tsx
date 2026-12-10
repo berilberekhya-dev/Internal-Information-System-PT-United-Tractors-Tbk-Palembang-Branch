@@ -1,3 +1,4 @@
+import {t} from '../../lib/i18n';
 import {Head, Link} from '@inertiajs/react';
 import {ArrowRight} from 'lucide-react';
 import {Badge, Empty, PageHeading, PaginationLinks, Panel} from '../../components/UI';
@@ -21,7 +22,7 @@ export default function Requests({services, kind, records, drafts}: {services: S
             {records.data.length ? <div className="panel-body stack"><ul className="public-records">{records.data.map(record => <li key={record.id}>
                 <Link href={'/public/requests/'+kind+'/'+record.id}><small>{reference(kind, record.id)} · {date(record.date)}</small>
                     <strong>{record.title}</strong><Badge value={record.status}/><ArrowRight aria-hidden="true" size={18}/></Link>
-            </li>)}</ul><PaginationLinks page={records}/></div> : <Empty title="Belum ada pengajuan untuk layanan ini"/>}
+            </li>)}</ul><PaginationLinks page={records}/></div> : <Empty title={t("Belum ada pengajuan untuk layanan ini")} body={t("Ajukan layanan dari halaman depan, lalu pantau statusnya di sini.")}/>}
         </Panel>
         {drafts.length > 0 && <Panel title="Lanjutkan draft"><ul className="public-records panel-body">{drafts.map(draft => <li key={draft.id}>
             <Link href={draft.url}><strong>{draft.title || services[draft.type==='vehicle_refresh'?'vehicle':draft.type]?.[0] || 'Lanjutkan draft'}</strong><ArrowRight size={18}/></Link>
