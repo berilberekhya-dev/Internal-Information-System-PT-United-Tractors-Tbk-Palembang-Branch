@@ -16,6 +16,10 @@ Seluruh pekerjaan sebelum rencana ini di-commit sebagai baseline `d55c057` ("Bas
 
 Token `theme.css`/`public-palette.css` diganti ke abu hangat/arang, kuning UT hemat, radius 8/6 px, bayangan minimal, `--radius` dan sisa radius 12 px di `app.css`/`adaptive.css` mengikuti `--card-radius`. Tidak ada `#4318FF`/navy tersisa di `resources/`. Tangkapan: `docs/evidence/ux-plan-2026-12/after-p1-theme/`. Tes: `npm run check` lulus; Chromium `public-services`, `portal`, `ui-preferences`, `ux-visual`: 23 lulus, 4 gagal yang bukan dari tema (teks layanan Beranda kedaluwarsa "Butuh kendaraan untuk tugas?", grup Akun tertutup, satu batas waktu sesi browser, dan `ux-visual` yang bergantung pada notifikasi kasus hasil penumpukan data, kini memakai notifikasi rekaman apa pun). Spec `public-services` menyesuaikan warna latar publik `rgb(20, 20, 19)`.
 
+### P2.4 - notifikasi (DEC-068)
+
+Baris rapat, titik belum dibaca, judul tebal, kelompok Hari ini/Sebelumnya, tautan langsung ke panel keputusan (`#next`). Tes: `PortalTest::test_dashboard_totals` lulus; Chromium `ux-visual`, `portal`, `quality-drafts` notifikasi, `header-branding` lulus. Tangkapan `docs/evidence/ux-plan-2026-12/after-p2-notifications/`. Commit `ux-p2-notifications`.
+
 ### P2.3 - perjalanan publik (DEC-068, mengubah DEC-061)
 
 Judul dan tujuan satu baris, daftar polos lima layanan, ikon pengisi honeycomb tidak duplikat, garis kemajuan Terkirim/Ditinjau/Selesai di pelacakan. HP boleh menggulir halaman depan; spes `public-services` disesuaikan untuk lebar <760px. Chromium `public-services` lulus. Tangkapan `docs/evidence/ux-plan-2026-12/after-p2-public/`. Commit `ux-p2-public`.

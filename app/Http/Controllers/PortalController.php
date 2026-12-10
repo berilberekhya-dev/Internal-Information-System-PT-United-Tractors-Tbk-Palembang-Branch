@@ -95,9 +95,9 @@ class PortalController extends Controller
         // DEC-068: "needs a decision" leads the dashboard; branch-wide, oldest first, with who it waits on.
         $decisions = collect()
             ->merge(VehicleRequest::with(['vehicle.approver', 'user', 'guestApplicant'])->whereHas('vehicle', fn ($q) => $q->inPortal())->where('status', 'pending')->oldest()->limit(6)->get()
-                ->map(fn ($v) => ['key' => 'vr'.$v->id, 'type' => 'Persetujuan kendaraan', 'title' => $v->vehicle->plate.' · '.($v->user?->name ?? $v->guestApplicant?->name ?? '—'), 'who' => $v->vehicle->approver?->name, 'href' => '/vehicle-requests/'.$v->id.'#decision', 'since' => $v->created_at?->toIso8601String()]))
+                ->map(fn ($v) => ['key' => 'vr'.$v->id, 'type' => 'Persetujuan kendaraan', 'title' => $v->vehicle->plate.' · '.($v->user?->name ?? $v->guestApplicant?->name ?? '—'), 'who' => $v->vehicle->approver?->name, 'href' => '/vehicle-requests/'.$v->id.'#next', 'since' => $v->created_at?->toIso8601String()]))
             ->merge(CaseRecord::with('reporter')->where('status', 'open')->where('stage', 'awaiting_verification')->oldest('updated_at')->limit(6)->get()
-                ->map(fn ($c) => ['key' => 'cv'.$c->id, 'type' => 'Hasil menunggu verifikasi', 'title' => $c->title, 'who' => $c->reporter?->name, 'href' => '/cases/'.$c->id.'#case-verify', 'since' => $c->updated_at?->toIso8601String()]))
+                ->map(fn ($c) => ['key' => 'cv'.$c->id, 'type' => 'Hasil menunggu verifikasi', 'title' => $c->title, 'who' => $c->reporter?->name, 'href' => '/cases/'.$c->id.'#next', 'since' => $c->updated_at?->toIso8601String()]))
             ->sortBy('since')->values()->take(6);
         $week = now()->subDays(7);
 
