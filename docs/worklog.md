@@ -557,3 +557,7 @@ Atas "make sure we can rollback ya": baseline commit `d55c057` + tag `pre-ux-pla
 P1.1 tema (DEC-067): token abu hangat/arang, kuning UT hemat, radius 8/6, tanpa navy/indigo; kontras AA dihitung. Chromium 4 berkas: 23 lulus, 4 gagal non-tema (dicatat di status). Commit `ux-p1-theme`.
 
 P1.2+P1.5 dan P1.3+P1.4 (DEC-067): navigasi satu tautan per peran, Beranda "Perlu tindakan" terlama dulu, daftar dengan baris dapat diklik dan antrean terlama dulu, ringkasan detail dengan satu aksi utama (disematkan di HP). Chromium penuh 92/120; 11 regresi diperbaiki; run ulang 50 lulus, 7 gagal pada jalur kode tak berubah sejak `pre-ux-plan` (rincian di status). WebKit tidak terpasang. Tangkapan `after-p1-nav-lists` diambil ulang dengan ukuran huruf sedang. Commit `ux-p1-nav-home` dan `ux-p1-lists-detail`.
+
+## 10 Desember 2026 - Rencana UI/UX P2
+
+Atas "start priority 2". P2.1 (DEC-068): dashboard kepala dimulai dengan "Perlu keputusan" terlama dulu, KPI kesehatan cabang dengan tren temuan 7 hari dari data nyata, Broadcast sekunder. `spacing-dashboard` membuat surat sendiri. Commit `ux-p2-dashboard`.

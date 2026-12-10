@@ -533,7 +533,10 @@ class PortalTest extends TestCase
         $pic = $this->user();
         $team = $this->team($pic);
         $this->finding($this->user(), $team);
-        $this->actingAs($this->approver)->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p->component('Dashboard')->where('metrics.vehicles', 2)->where('metrics.finding_open', 1)->where('metrics.finding_close', 0));
+        $request = $this->submit($this->user(), $this->vehicle());
+        $this->actingAs($this->approver)->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p->component('Dashboard')->where('metrics.vehicles', 3)->where('metrics.finding_open', 1)->where('metrics.finding_close', 0)
+            ->where('metrics.finding_new_7d', 1)->where('metrics.finding_new_prev_7d', 0)
+            ->where('decisions.0.key', 'vr'.$request->id)->where('decisions.0.href', '/vehicle-requests/'.$request->id.'#decision'));
     }
 
     public function test_master_edit_invalidates_p2h_without_removing_last_borrower(): void

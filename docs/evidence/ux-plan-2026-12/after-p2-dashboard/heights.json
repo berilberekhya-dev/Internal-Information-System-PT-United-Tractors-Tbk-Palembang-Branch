@@ -1,0 +1,18 @@
+{
+ "adm-dashboard-1440-light.png": {
+  "status": 200,
+  "height": 1647
+ },
+ "adm-dashboard-390-light.png": {
+  "status": 200,
+  "height": 2317
+ },
+ "adm-dashboard-1440-dark.png": {
+  "status": 200,
+  "height": 1647
+ },
+ "adm-dashboard-390-dark.png": {
+  "status": 200,
+  "height": 2317
+ }
+}

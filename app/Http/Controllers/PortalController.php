@@ -92,14 +92,23 @@ class PortalController extends Controller
             ? ['letters' => Letter::select(['id', 'number', 'applicant_name', 'subject', 'on', 'voided_at'])->orderByDesc('created_at')->orderByDesc('id')->limit(5)->get()]
             : [];
 
-        return Inertia::render('Dashboard', [...$letters, 'metrics' => [
+        // DEC-068: "needs a decision" leads the dashboard; branch-wide, oldest first, with who it waits on.
+        $decisions = collect()
+            ->merge(VehicleRequest::with(['vehicle.approver', 'user', 'guestApplicant'])->whereHas('vehicle', fn ($q) => $q->inPortal())->where('status', 'pending')->oldest()->limit(6)->get()
+                ->map(fn ($v) => ['key' => 'vr'.$v->id, 'type' => 'Persetujuan kendaraan', 'title' => $v->vehicle->plate.' · '.($v->user?->name ?? $v->guestApplicant?->name ?? '—'), 'who' => $v->vehicle->approver?->name, 'href' => '/vehicle-requests/'.$v->id.'#decision', 'since' => $v->created_at?->toIso8601String()]))
+            ->merge(CaseRecord::with('reporter')->where('status', 'open')->where('stage', 'awaiting_verification')->oldest('updated_at')->limit(6)->get()
+                ->map(fn ($c) => ['key' => 'cv'.$c->id, 'type' => 'Hasil menunggu verifikasi', 'title' => $c->title, 'who' => $c->reporter?->name, 'href' => '/cases/'.$c->id.'#case-verify', 'since' => $c->updated_at?->toIso8601String()]))
+            ->sortBy('since')->values()->take(6);
+        $week = now()->subDays(7);
+
+        return Inertia::render('Dashboard', [...$letters, 'decisions' => $decisions, 'metrics' => [
+            'finding_new_7d' => CaseRecord::where('kind', 'finding')->where('created_at', '>=', $week)->count(), 'finding_new_prev_7d' => CaseRecord::where('kind', 'finding')->whereBetween('created_at', [now()->subDays(14), $week])->count(),
             'vehicles' => Vehicle::inPortal()->where('active', true)->count(), 'normal' => Vehicle::inPortal()->where('active', true)->where('condition', 'normal')->count(),
             'problem' => Vehicle::inPortal()->where('active', true)->where('condition', 'problem')->count(), 'maintenance' => Vehicle::inPortal()->where('active', true)->where('condition', 'maintenance')->count(),
             'pending' => VehicleRequest::whereHas('vehicle', fn ($q) => $q->inPortal())->where('status', 'pending')->count(), 'finding_open' => CaseRecord::where('kind', 'finding')->where('status', 'open')->count(),
             'finding_close' => CaseRecord::where('kind', 'finding')->where('status', 'close')->count(), 'verification' => CaseRecord::where('stage', 'awaiting_verification')->count(),
             'it_open' => CaseRecord::where('kind', 'it')->where('status', 'open')->count(), 'assets' => Asset::count(), 'asset_normal' => Asset::where('condition', 'normal')->count()],
             'campaigns' => Stocktake::withCount(['targets', 'targets as confirmed_count' => fn ($q) => $q->whereNotNull('confirmed_at')])->latest()->limit(4)->get(),
-            'requests' => VehicleRequest::with(['vehicle', 'user', 'guestApplicant'])->whereHas('vehicle', fn ($q) => $q->inPortal())->where('status', 'pending')->oldest()->limit(6)->get(),
             'cases' => CaseRecord::with(['team', 'pic'])->where('status', 'open')->oldest()->limit(6)->get()]);
     }
 

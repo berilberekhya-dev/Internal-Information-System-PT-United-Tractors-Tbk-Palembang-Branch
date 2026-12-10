@@ -1373,5 +1373,10 @@
   "Umur": "Age",
   "lebih dari 3 hari": "more than 3 days",
   "Periksa dan putuskan": "Review and decide",
-  "Catat tindak lanjut": "Record follow-up"
+  "Catat tindak lanjut": "Record follow-up",
+  "Perlu keputusan": "Needs a decision",
+  "Kesehatan cabang": "Branch health",
+  "Tidak ada yang menunggu keputusan": "Nothing is waiting for a decision",
+  "Pengajuan dan hasil pekerjaan baru akan muncul di sini, terlama dulu.": "New requests and work results appear here, oldest first.",
+  ":n baru dalam 7 hari (sebelumnya :p)": ":n new in 7 days (previous 7 days: :p)"
 }
