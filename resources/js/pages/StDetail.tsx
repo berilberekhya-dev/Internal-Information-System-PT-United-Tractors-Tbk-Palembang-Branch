@@ -1,6 +1,7 @@
 import {Head,Link,useForm,usePoll} from '@inertiajs/react';
 import {askAction} from '../components/ActionDialogs';
 import {Badge,Errors,Field,Panel,PageHeading} from '../components/UI';
+import RecordSummary from '../components/RecordSummary';
 import {date,hours,label,money,role,scope,time,days,type Mode,type StRecord} from '../lib/st';
 
 type Event={kind:string;actor_name:string|null;note:string|null;external_reference:string|null;created_at:string};
@@ -31,7 +32,11 @@ export default function StDetail({record:r,mode,actorId,events,deliveries,monito
     const note=<Field label={cashier?'Catatan (opsional)':'Catatan keputusan'}><textarea maxLength={500} value={form.data.note} onChange={e=>form.setData('note',e.target.value)}/></Field>;
     return <div className="stack st-detail"><Head title={'Pengajuan '+r.reference}/><Link className="text-link" href={base}>Kembali ke daftar pengajuan</Link>
         <PageHeading title="Detail pengajuan Surat Tugas" description={r.reference}/>
-        <div><Badge value={r.approval}>{label(r.approval)}</Badge> <strong>{label(r.execution)}</strong></div>
+        <RecordSummary next={r.approval==='rejected'?(mine?'Buat pengajuan perbaikan bila perjalanan tetap diperlukan.':'Pengajuan ditolak; tidak ada tindakan lanjutan.'):active?(active.user_id===actorId&&mode==='approver'?'Periksa rincian perjalanan lalu setujui atau tolak dengan alasan.':'Menunggu keputusan '+role(active.role)+'.'):r.execution==='completed'?'Administrasi selesai.':cashier?'Konfirmasi pemrosesan dan kas keluar setelah dilaksanakan.':'Menunggu pemrosesan Cashier.'}
+            waitsOn={active?(active.user_id===actorId?'Anda':role(active.role)+' · '+(active.assigned_name??'—')):r.approval==='approved'&&r.execution!=='completed'?'Cashier':null}
+            since={active?.activated_at??null} open={!!active}
+            action={!mine&&active?.user_id===actorId&&mode==='approver'?{label:'Periksa dan putuskan',target:'st-decision'}:cashier&&r.approval==='approved'&&r.execution!=='completed'?{label:'Ke tindakan Cashier',target:'st-cashier'}:null}>
+            <Badge value={r.approval}>{label(r.approval)}</Badge><strong>{label(r.execution)}</strong></RecordSummary>
         {days(r.departure)<0&&<p className="inline-warning">Tanggal keberangkatan telah lewat.</p>}
         <Panel title="Perjalanan dinas"><dl className="panel-body form-grid">{Object.entries({'Pegawai':r.name+' · '+r.nrp,'Unit kerja':r.branch+' · '+r.department+' · '+r.classification,
             'Berangkat':date(r.departure),'Kembali':date(r.return_date),'Tujuan':r.destination,'Customer':r.customer,'SR. Nomor':r.sr_number,'Beban':r.allocation,'Keperluan':r.purpose,
@@ -47,10 +52,10 @@ export default function StDetail({record:r,mode,actorId,events,deliveries,monito
         {monitor&&<Panel title="Pemantauan pengingat"><div className="panel-body stack"><p>Usia pengajuan {hours(r.submitted_at)} jam · {monitor.days<0?'Keberangkatan terlewat '+Math.abs(monitor.days)+' hari':'Keberangkatan dalam '+monitor.days+' hari'}</p>
             <p>Jendela pengiriman {monitor.window.open}–{monitor.window.close} WIB · {monitor.tier===3?'Setiap '+monitor.interval+' jam':monitor.tier+' kali sehari'}</p>
             <p>Pengingat berikutnya · {time(monitor.next)}</p></div></Panel>}
-        {!mine&&active?.user_id===actorId&&mode==='approver'&&<Panel title="Keputusan Anda"><div className="panel-body stack"><Errors errors={form.errors}/>{note}
+        {!mine&&active?.user_id===actorId&&mode==='approver'&&<Panel title="Keputusan Anda"><div className="panel-body stack" id="st-decision"><Errors errors={form.errors}/>{note}
             <p>Untuk menolak, jelaskan hal yang perlu diperbaiki dalam 30–500 karakter. Contoh. Mohon lengkapi tujuan kunjungan dengan lokasi dan nama pelanggan.</p><div className="actions"><button className="button primary" disabled={form.processing} onClick={()=>decide('approved')}>Setujui pengajuan</button>
             <button className="button" disabled={form.processing} onClick={()=>decide('rejected')}>Tolak pengajuan</button></div></div></Panel>}
-        {cashier&&r.approval==='approved'&&<Panel title="Tindakan Cashier"><div className="panel-body stack"><div className="actions"><a className="button" href={task+'/pdf/download'}>Unduh PDF</a>
+        {cashier&&r.approval==='approved'&&<Panel title="Tindakan Cashier"><div className="panel-body stack" id="st-cashier"><div className="actions"><a className="button" href={task+'/pdf/download'}>Unduh PDF</a>
             <a className="button" target="_blank" rel="noreferrer" href={task+'/pdf/print'}>Cetak Formulir ST</a></div>
             {r.execution!=='completed'&&<><Errors errors={form.errors}/><Field label="Referensi eksternal (opsional)"><input maxLength={160} value={form.data.external_reference} onChange={e=>form.setData('external_reference',e.target.value)}/></Field>{note}
             <button className="button primary" disabled={form.processing} onClick={checkpoint}>{processing?'Konfirmasi ST telah diproses':'Konfirmasi kas keluar selesai'}</button></>}</div></Panel>}

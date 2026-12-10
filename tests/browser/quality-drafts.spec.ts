@@ -56,7 +56,8 @@ test('initial app code failure provides a server-rendered retry without a blank 
    await expect(fresh.locator('#portal-boot-recovery')).toBeVisible({timeout:12000});expect(failed).toBeGreaterThan(0);
    await fresh.unroute(pattern);await fresh.getByRole('button',{name:'Coba lagi',exact:true}).click();
    await expect(fresh.getByRole('heading',{level:1})).toBeVisible();await expect(fresh.locator('#portal-boot-status')).toHaveCount(0);await expect(fresh).toHaveURL(/_portal_retry=/);
-   const notifications=await(await fresh.request.get('/notifications')).json();await expect(fresh.locator('.home-kpis a[href="/notification-center"] .stat-number')).toHaveText(String(notifications.count));expect(rootErrors).toEqual([]);
+   const notifications=await(await fresh.request.get('/notifications')).json();// DEC-067: unread count lives in the header bell (desktop) / bottom nav (phone), not on Beranda.
+   if(notifications.count>0)await expect(fresh.locator('.notification-toggle>span,.mobile-unread').filter({visible:true}).first()).toHaveText(new RegExp('^('+notifications.count+'|9\\+)$'));expect(rootErrors).toEqual([]);
   }finally{await context.close();}
  }
 });
@@ -86,7 +87,7 @@ test('information editing uses a full page and only warns after actual changes',
 test('returning from a case restores filters and scroll after a failed-navigation retry',async({page})=>{
  await login(page);await page.setViewportSize({width:390,height:844});
  const list='/cases?kind=finding&scope=mine&status=close&q='+encodeURIComponent('Demo E2E');await page.goto(list);
- const link=page.locator('.record-card:visible').first().getByRole('link',{name:'Buka detail',exact:true});await expect(link).toBeVisible();
+ const link=page.locator('.record-card:visible').first().locator('a.row-link-target');await expect(link).toBeVisible();
  await link.scrollIntoViewIfNeeded();const scroll=await page.evaluate(()=>scrollY);await page.route('**/cases/*?kind=finding&scope=mine',r=>r.abort());
  await link.click();await expect(page.locator('.navigation-error')).toContainText('Halaman belum terbuka');
  await expect(page.getByLabel('Cari laporan')).toHaveValue('Demo E2E');

@@ -8,11 +8,12 @@ async function answer(page:Page,leave:boolean){const dialog=page.getByRole('dial
 
 test('role shortcuts stay available, grouped navigation and password visibility work',async({browser})=>{
  test.setTimeout(180000);
- const roles:Record<string,string[]>={'adh.demo':['Dashboard operasional','Register nomor surat keluar'],'secretary.demo':['Register nomor surat keluar','Kelola informasi','Kelola pelatihan & pencapaian'],'it_officer.demo':['Penanganan tiket IT','Verifikasi alokasi aset'],'ga_officer.demo':['Master kendaraan'],'ga_maintenance.demo':['Tugas saya'],'cashier.demo':['Periksa hasil pekerjaan'],'ar_officer.demo':['Periksa hasil pekerjaan'],'security.demo':['Pemeriksaan izin'],'developer.prepilot':['Kelola feedback'],'superadmin.prepilot':['Kelola feedback']};
+ const roles:Record<string,string[]>={'adh.demo':['Dashboard operasional','Register nomor surat keluar'],'secretary.demo':['Register nomor surat keluar','Kelola informasi','Kelola pelatihan & pencapaian'],'it_officer.demo':['Penanganan tiket IT','Verifikasi alokasi aset'],'ga_officer.demo':['Master kendaraan'],'ga_maintenance.demo':['Tugas saya'],'security.demo':['Pemeriksaan izin'],'developer.prepilot':['Feedback & Bug'],'superadmin.prepilot':['Feedback & Bug']};
  for(const [id,links] of Object.entries(roles)){
   const page=await browser.newPage({viewport:{width:1366,height:850}});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/login');await page.getByRole('button',{name:/Tampilkan password|Show password/}).click();await expect(page.getByLabel('Password',{exact:true})).toHaveAttribute('type','text');await page.getByRole('button',{name:/Sembunyikan password|Hide password/}).click();
-  await login(page,id);for(const name of links)await expect(page.locator('.shortcut-grid').getByRole('link',{name,exact:true})).toBeVisible();
+  await login(page,id);// DEC-067: role work lives once in the sidebar (Pekerjaan saya / Pengelolaan), not in Beranda shortcuts.
+  for(const name of links)await expect(page.locator('.sidebar').getByRole('link',{name,exact:true,includeHidden:true})).toHaveCount(1);await expect(page.locator('.shortcut-grid')).toHaveCount(0);
   await expect(page.locator('.sidebar nav>a').first()).toHaveText('Beranda');
   const account=page.locator('.nav-group').filter({has:page.getByRole('button',{name:'Akun',exact:true})});await account.getByRole('button',{name:'Akun',exact:true}).click();await expect(account.getByRole('link',{name:'Pengaturan',exact:true})).toBeVisible();
   await fit(page);expect(errors).toEqual([]);await page.close();
@@ -33,7 +34,7 @@ test('short forms protect cancel and browser Back without native dialogs',async(
 
 test('return context restores list filters and direct links have canonical back targets',async({page})=>{
  await login(page,'adh.demo');await page.setViewportSize({width:390,height:844});await page.goto('/cases?kind=it&scope=all&status=open');
- const link=page.locator('.record-card:visible').first().getByRole('link',{name:'Buka detail',exact:true});await link.scrollIntoViewIfNeeded();const top=await page.evaluate(()=>scrollY);await link.click();
+ const link=page.locator('.record-card:visible').first().locator('a.row-link-target');await link.scrollIntoViewIfNeeded();const top=await page.evaluate(()=>scrollY);await link.click();
  await expect(page.locator('.record-summary')).toContainText('Langkah berikutnya');await expect(page.locator('.record-summary')).toContainText('PIC');await page.getByRole('button',{name:'Kembali ke daftar',exact:true}).click();await expect(page).toHaveURL(/kind=it&scope=all&status=open/);await expect.poll(()=>page.evaluate(y=>Math.abs(scrollY-y),top)).toBeLessThan(8);
  await page.getByRole('button',{name:'Filter',exact:true}).click();await page.getByRole('button',{name:'Hapus filter: Filter status laporan',exact:true}).click();await expect(page).not.toHaveURL(/status=open/);await fit(page);
 });

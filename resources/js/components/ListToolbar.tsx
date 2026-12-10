@@ -1,5 +1,5 @@
-import {router,useRemember} from '@inertiajs/react';
-import {useState,useEffect} from 'react';import {Search,SlidersHorizontal} from 'lucide-react';import {t} from '../lib/i18n';
+import {Link,router,useRemember} from '@inertiajs/react';
+import {useState,useEffect} from 'react';import {Search,SlidersHorizontal,CircleHelp} from 'lucide-react';import {t} from '../lib/i18n';
 type Filter={name:string;label:string;options:{value:string;label:string}[]};
 export default function ListToolbar({href,filters:rawFilters={},controls=[],total,label='Cari',placeholder='Cari',preserveKeys=[]}:{href:string;filters?:Record<string,string|undefined>;controls?:Filter[];total:number;label?:string;placeholder?:string;preserveKeys?:string[]}){
  const filters=Object.fromEntries(Object.entries(rawFilters));
@@ -13,4 +13,16 @@ export default function ListToolbar({href,filters:rawFilters={},controls=[],tota
  {(selected.length>0||filters.q)&&<div className="active-filter-summary filter-chips" aria-label={t('Filter aktif')}>{filters.q&&<button type="button" className="button small" disabled={busy} onClick={()=>{setQ('');apply({q:''});}}>{t('Pencarian')}: {filters.q} ×</button>}{selected.map(c=><button type="button" className="button small" key={c.name} disabled={busy} aria-label={t('Hapus filter')+': '+t(c.label)} onClick={()=>apply({[c.name]:''})}>{t(c.label)}: {t(c.options.find(o=>o.value===filters[c.name])?.label??filters[c.name]!)} ×</button>)}</div>}
  <p className="result-count" role="status">{busy?t('Memuat…'):t(':count hasil ditemukan',{count:total})}</p></section>;
 }
-export function ContextHelp({children}:{children:React.ReactNode}){return <details className="context-help"><summary>{t('Panduan singkat')}</summary><div>{children}</div></details>;}
+// DEC-067: help is open on the first visit of a page, then stays a small toggle (remembered per page in this browser).
+export function ContextHelp({children}:{children:React.ReactNode}){
+ const key='ut-help-seen:'+location.pathname,session='ut-help-open:'+location.pathname;
+ // Open on the first visit and keep that state for the rest of the browser session, so returning to the list does not shift its scroll position.
+ const [open]=useState(()=>{try{const first=!localStorage.getItem(key);if(first)sessionStorage.setItem(session,'1');return first||sessionStorage.getItem(session)==='1';}catch{return false;}});
+ useEffect(()=>{try{localStorage.setItem(key,'1');}catch{/* optional */}},[key]);
+ const toggle=(e:React.SyntheticEvent<HTMLDetailsElement>)=>{try{sessionStorage.setItem(session,e.currentTarget.open?'1':'0');}catch{/* optional */}};
+ return <details className="context-help" open={open||undefined} onToggle={toggle}><summary><CircleHelp size={16} aria-hidden="true"/>{t('Panduan singkat')}</summary><div>{children}</div></details>;
+}
+/** One segmented control for the list scope (mine/team/all), optionally followed by a kind filter. */
+export function SegmentedNav({label,items,children}:{label:string;items:{href:string;label:string;active:boolean}[];children?:React.ReactNode}){
+ return <div className="list-scope"><nav className="segmented" aria-label={t(label)}>{items.map(i=><Link key={i.href} href={i.href} aria-current={i.active?'page':undefined} className={i.active?'active':undefined}>{t(i.label)}</Link>)}</nav>{children}</div>;
+}

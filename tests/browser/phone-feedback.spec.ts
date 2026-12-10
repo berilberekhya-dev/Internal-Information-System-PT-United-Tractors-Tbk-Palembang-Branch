@@ -24,7 +24,7 @@ async function pageData(page:Page){
 }
 async function assignSelf(page:Page){
  const data=await pageData(page);await page.getByLabel('Tentukan PIC').selectOption(String(data.props.auth.user.id));
- await page.getByRole('button',{name:'Tetapkan PIC',exact:true}).click();
+ await page.locator('#case-handling').getByRole('button',{name:'Tetapkan PIC',exact:true}).click();
  await expect(page.getByLabel('Pekerjaan yang diselesaikan')).toBeVisible();
 }
 

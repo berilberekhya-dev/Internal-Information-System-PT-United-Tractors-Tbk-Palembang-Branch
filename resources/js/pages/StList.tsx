@@ -46,7 +46,7 @@ export default function StList({mode,records,filters,counts,guest=false,errors={
                 {label:'Persetujuan dan pemrosesan',render:r=><>{who(r)}<p>{label(r.execution)}</p>{active(r)?.activated_at&&'Tahap sejak '+time(active(r)!.activated_at)}</>},
                 {label:'Waktu',render:r=><>{time(r.submitted_at)}<p>Usia {hours(r.submitted_at)} jam · {days(r.departure)<0?'Keberangkatan terlewat':'H-'+days(r.departure)}</p></>},
                 {label:'Biaya',render:r=><>Uang muka {money(r.advance)}<p>Estimasi kasar {r.rough?money(r.advance):'—'}</p>Rincian {money(r.subtotal)}</>},
-            ]} actions={r=><><Link className="text-link" href={base+'/'+r.id}>Lihat pengajuan</Link>{pdf(r)}</>}/>
+            ]} href={r=>base+'/'+r.id} actions={cashier?r=>pdf(r):undefined}/>
             <PaginationLinks page={records}/></>:<Empty title="Belum ada pengajuan yang sesuai"/>}</Panel>
     </div>;
 }

@@ -292,3 +292,41 @@ a.home-strip-item:hover{background:var(--line)}
  .home-row>svg{grid-column:2;grid-row:1}
 }
 
+/* DEC-067 lists: one segmented scope control + kind filter, small help toggle, whole row opens the record,
+   status sits with its waiting time; waiting longer than the cue threshold is highlighted (not an SLA). */
+.list-scope{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 16px}
+.segmented{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:calc(var(--control-radius) + 4px);background:var(--surface-soft)}
+.segmented a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--control-radius);color:var(--muted);font-size:var(--text-14);font-weight:600;text-decoration:none}
+.segmented a:hover{color:var(--ink)}
+.segmented a.active{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--card-border),inset 0 -2px 0 var(--yellow)}
+.list-scope select.input{width:auto;min-width:160px}
+.context-help{margin:0 0 12px}
+.context-help summary{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--muted);font-size:var(--text-13);cursor:pointer;list-style:none}
+.context-help summary::-webkit-details-marker{display:none}
+.context-help summary:hover{color:var(--ink)}
+.context-help>div{max-width:760px;margin-top:4px;color:var(--muted);font-size:var(--text-14);line-height:1.5}
+tr.row-link,article.row-link{position:relative;cursor:pointer}
+.row-link-target{color:inherit;text-decoration:none}
+.row-link-target::after{content:'';position:absolute;inset:0;z-index:0}
+.row-link .row-link-target:focus-visible{outline:none}
+.row-link:has(.row-link-target:focus-visible){outline:2px solid var(--yellow);outline-offset:-2px}
+tr.row-link :is(a:not(.row-link-target),button),article.row-link :is(a:not(.row-link-target),button,summary){position:relative;z-index:1}
+.row-link:hover .row-link-target strong,.row-link:hover h3 .row-link-target{text-decoration:underline;text-underline-offset:3px}
+td .row-link-target{display:block;min-height:0}
+.wait{display:block;color:var(--muted);font-size:var(--text-13)}
+.wait.overdue{color:var(--bad-ink);font-weight:600}
+
+/* DEC-067 detail summary: one block with status, step, who it waits on, age and the single primary action.
+   Phones pin the action above the bottom nav; while typing (data-text-entry) the nav is static, so is the action. */
+.record-summary{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.record-summary>.summary-facts,.record-summary>p{grid-column:1}
+.summary-action{grid-column:2;grid-row:1 / span 2}
+.summary-facts .wait{display:inline}
+@media(max-width:1023.98px){:root{--bottom-nav-height:calc(68px + env(safe-area-inset-bottom,0px))}:root[data-text-entry]{--bottom-nav-height:0px}}
+@media(max-width:759.98px){
+ .record-summary{grid-template-columns:minmax(0,1fr)}
+ .summary-action{grid-column:1;grid-row:auto;position:fixed;left:0;right:0;bottom:var(--bottom-nav-height,0px);z-index:21;padding:12px calc(16px + var(--safe-right,0px)) 12px calc(16px + var(--safe-left,0px));background:var(--surface);border-top:1px solid var(--line)}
+ .summary-action .button{width:100%}
+ main:has(.summary-action){padding-bottom:calc(var(--bottom-nav-height,0px) + 96px)}
+ :root[data-text-entry] .summary-action{position:static;padding:0;border:0;background:transparent}
+}

@@ -10,3 +10,7 @@ export function permitState(v:Vehicle,today:string){if(v.kind==='official'||v.po
 export function initials(name:string){return name.split(' ').filter(w=>w!=='·').slice(0,2).map(w=>w[0]).join('').toUpperCase();}
 
 export function age(value:string){const minutes=Math.max(0,Math.floor((Date.now()-new Date(value).getTime())/60000));return minutes<60?t(':n menit',{n:minutes}):minutes<1440?t(':n jam',{n:Math.floor(minutes/60)}):t(':n hari',{n:Math.floor(minutes/1440)});}
+
+// DEC-067 visual cue only (no SLA): an open item waiting longer than this many days is highlighted in lists and summaries.
+export const WAIT_CUE_DAYS=3;
+export const overdue=(value:string|null|undefined,days=WAIT_CUE_DAYS)=>!!value&&Date.now()-new Date(value).getTime()>days*864e5;

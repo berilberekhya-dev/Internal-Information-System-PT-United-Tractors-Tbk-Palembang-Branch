@@ -17,8 +17,8 @@ export default function CaseDetail({record:c,teams,canWork,canVerify,draft}:{rec
  useEffect(()=>{assign.setData('pic_id',String(c.pic_id??''));},[c.pic_id]);
  const submitVerification=()=>{verification.transform(data=>({...data,accepted:verify===true}));verification.post('/cases/'+c.id+'/verify',{onSuccess:()=>{setVerify(null);verification.reset();}});};
  return <><BackToList/><Head title={c.title}/>
-  <PageHeading eyebrow={t(c.kind==='it'?'Tiket IT #':'Temuan #')+c.id} title={c.title} action={<Badge value={c.status}/>}/>
-  <RecordSummary next={t(c.status==='close'?'Baca riwayat dan bukti penyelesaian bila diperlukan.':c.stage==='awaiting_verification'?'Pelapor perlu memeriksa hasil dan menerima atau meminta perbaikan.':!c.pic_id?'Tim penanganan perlu menetapkan PIC.':c.pic_id===u.id?'Kirim hasil pekerjaan untuk diverifikasi oleh pelapor.':'PIC sedang menangani laporan.')}><Badge value={c.status}/><Badge value={c.stage}>{caseStage(c.stage)}</Badge><span>{t('Tim tujuan')}: <strong>{c.team.name}</strong></span><span>{t('PIC saat ini')}: <strong>{c.pic?.name??t('Belum ditugaskan')}</strong></span></RecordSummary><p className="record-age">{t('Umur laporan')}: {age(c.created_at)} · {t('Aktivitas terakhir')}: {date(c.updated_at??c.created_at)}</p>
+  <PageHeading eyebrow={t(c.kind==='it'?'Tiket IT #':'Temuan #')+c.id} title={c.title}/>
+  <RecordSummary next={t(c.status==='close'?'Baca riwayat dan bukti penyelesaian bila diperlukan.':c.stage==='awaiting_verification'?'Pelapor perlu memeriksa hasil dan menerima atau meminta perbaikan.':!c.pic_id?'Tim penanganan perlu menetapkan PIC.':c.pic_id===u.id?'Kirim hasil pekerjaan untuk diverifikasi oleh pelapor.':'PIC sedang menangani laporan.')} waitsOn={c.status==='close'?null:c.stage==='awaiting_verification'?(c.reporter_id===u.id?t('Anda'):c.reporter?.name??c.guest_applicant?.name??null):c.pic_id?(c.pic_id===u.id?t('Anda'):c.pic?.name??null):c.team.name} since={c.status==='close'?null:c.created_at} action={canVerify&&c.stage==='awaiting_verification'?{label:'Periksa dan putuskan',target:'case-verify'}:canWork&&c.pic_id===u.id&&c.stage==='in_progress'?{label:'Kirim hasil pekerjaan',target:'case-resolution'}:canWork&&c.status==='open'&&!c.pic_id&&c.stage!=='awaiting_verification'?{label:'Tetapkan PIC',target:'case-handling'}:null}><Badge value={c.status}/><Badge value={c.stage}>{caseStage(c.stage)}</Badge><span>{t('PIC saat ini')}: <strong>{c.pic?.name??t('Belum ditugaskan')}</strong></span></RecordSummary><p className="record-age">{t('Aktivitas terakhir')}: {date(c.updated_at??c.created_at)}</p>
   <div className="detail-grid"><div className="stack">
    <Panel title={t('Laporan')}><dl className="detail-list">
     <div><dt>{t('Pelapor')}</dt><dd>{c.reporter?.name??c.guest_applicant?.name??'—'}</dd></div>
@@ -28,10 +28,10 @@ export default function CaseDetail({record:c,teams,canWork,canVerify,draft}:{rec
     <div style={{gridColumn:'1/-1'}}><dt>{t('Deskripsi')}</dt><dd className="preline">{c.description}</dd></div>
    </dl><Evidence items={c.attachments?.filter(a=>a.phase==='submission')??[]}/></Panel>
    {c.resolution&&<Panel title={t('Hasil pekerjaan')}><div className="panel-body"><p className="body-small preline">{c.resolution}</p></div><Evidence items={c.attachments?.filter(a=>a.phase==='resolution')??[]}/></Panel>}
-   {canWork&&c.pic_id===u.id&&c.stage==='in_progress'&&<CaseResolution recordId={c.id} kind={c.kind} initial={draft}/>}
+   {canWork&&c.pic_id===u.id&&c.stage==='in_progress'&&<div id="case-resolution"><CaseResolution recordId={c.id} kind={c.kind} initial={draft}/></div>}
 
   </div><div className="stack">
-   <Panel title={t('Penanganan')}><div className="panel-body stack"><dl className="detail-list" style={{padding:0}}>
+   <Panel title={t('Penanganan')}><div className="panel-body stack" id="case-handling"><dl className="detail-list" style={{padding:0}}>
     <div><dt>{t('Tim tujuan')}</dt><dd>{c.team.name}</dd></div>
     <div><dt>{t(c.pic_id?'PIC saat ini':'PIC')}</dt><dd>{c.pic?.name??t('Belum ditugaskan')}</dd></div>
    </dl><Badge value={c.stage}>{caseStage(c.stage)}</Badge>
@@ -45,7 +45,7 @@ export default function CaseDetail({record:c,teams,canWork,canVerify,draft}:{rec
    </>}
    {c.stage==='awaiting_verification'&&<p className="body-small muted">{t('Hasil menunggu konfirmasi pelapor.')}</p>}
    </div></Panel>
-   {canVerify&&c.stage==='awaiting_verification'&&<Panel title={t('Verifikasi hasil')}><div className="panel-body stack">
+   {canVerify&&c.stage==='awaiting_verification'&&<Panel title={t('Verifikasi hasil')}><div className="panel-body stack" id="case-verify">
     <p className="body-small muted">{t('Periksa hasil pekerjaan sebelum menutup laporan.')}</p><Errors errors={verification.errors}/>
     <button className="button primary" onClick={()=>setVerify(true)}><Check size={15}/>{t('Masalah selesai & aman')}</button>
     <button className="button danger" onClick={()=>setVerify(false)}><X size={15}/>{t('Perlu dikerjakan kembali')}</button>

@@ -26,7 +26,7 @@ class VehicleController extends Controller
     {
         $r->validate(['q' => 'nullable|string|max:160', 'status' => 'nullable|in:pending,approved,rejected,held,stale,cancelled', 'scope' => 'nullable|in:approvals,mine', 'sort' => 'nullable|in:oldest,newest']);
         $u = $r->user();
-        $q = VehicleRequest::with(['vehicle', 'user', 'guestApplicant', 'decider'])->latest();
+        $q = VehicleRequest::with(['vehicle.approver', 'user', 'guestApplicant', 'decider'])->latest();
         if (! $u->isHead() && ! $u->hasCapability('manage_vehicles') && ! $u->hasCapability('view_security')) {
             $isGa = $u->teams()->where('code', 'GA')->exists();
             $q->where(fn ($q) => $q->where('user_id', $u->id)->orWhereHas('vehicle', fn ($v) => $v->where('approver_id', $u->id)->orWhere('backup_approver_id', $u->id))->when($isGa, fn ($q) => $q->orWhere('status', 'held')));
@@ -34,7 +34,8 @@ class VehicleController extends Controller
         if ($r->input('scope') === 'mine') {
             $q->where('user_id', $u->id);
         }
-        if ($r->input('sort') === 'oldest') {
+        // DEC-067: the approval queue reads oldest first unless the user picks another order.
+        if (($r->input('sort') ?? ($r->input('scope') === 'approvals' ? 'oldest' : 'newest')) === 'oldest') {
             $q->reorder()->oldest()->orderBy('id');
         }
         if ($r->input('scope') === 'approvals') {

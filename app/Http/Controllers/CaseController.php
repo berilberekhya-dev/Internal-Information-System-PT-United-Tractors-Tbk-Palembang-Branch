@@ -44,7 +44,8 @@ class CaseController extends Controller
         if ($r->input('actionable') === '1') {
             $q->where('status', 'open')->where('stage', 'in_progress');
         }
-        if ($r->input('sort') === 'oldest') {
+        // DEC-067: queues (team/all) read oldest first unless the user picks another order.
+        if (($r->input('sort') ?? ($scope === 'mine' ? 'newest' : 'oldest')) === 'oldest') {
             $q->reorder()->oldest('created_at')->orderBy('id');
         }
         if ($r->filled('kind') && $r->input('kind') !== 'all') {
