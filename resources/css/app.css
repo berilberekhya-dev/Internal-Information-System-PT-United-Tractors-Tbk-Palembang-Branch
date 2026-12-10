@@ -822,3 +822,10 @@ td .row-link-target{display:block;min-height:0}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .portal-entry-intro .entry-ring-sweep { stroke-dashoffset: 0; } }
 /* Numbers line up in KPIs and tables. */
 .stat-number, .stat-card strong, .metric, table td, .detail-list dd, .pagination-summary { font-variant-numeric: tabular-nums; }
+/* DEC-069 P3.2: 44px touch targets on phones; focus rings with 3:1 contrast. */
+@media (max-width: 759.98px) {
+  .button.small, .home-strip-links a, .segmented a, .context-help summary, .nav-group-toggle, .showcase-date>span:last-child, .login .login-back { min-height: 44px; }
+  .campaign-row h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.row-link:has(.row-link-target:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
+:root[data-theme="dark"] .notification-toggle>span { color: #2a0a06; }

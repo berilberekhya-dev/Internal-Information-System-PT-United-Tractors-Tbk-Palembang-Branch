@@ -370,3 +370,5 @@
     .public-landing { block-size: auto; min-block-size: 100dvh; overflow: visible; }
     .public-landing .honeycomb-viewport { flex: none; block-size: min(340px, 58svh); }
 }
+/* DEC-069 P3.2: the logo link is a 44px target on phones. */
+@media (max-width: 759.98px) { .landing-header a[href="/"] { display: inline-flex; align-items: center; min-height: 44px; } }

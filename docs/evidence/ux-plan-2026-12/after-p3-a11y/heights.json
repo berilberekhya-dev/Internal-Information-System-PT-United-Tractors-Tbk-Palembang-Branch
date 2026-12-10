@@ -1,0 +1,18 @@
+{
+ "home-1440-light.png": {
+  "status": 200,
+  "height": 900
+ },
+ "home-390-light.png": {
+  "status": 200,
+  "height": 844
+ },
+ "home-1440-dark.png": {
+  "status": 200,
+  "height": 900
+ },
+ "home-390-dark.png": {
+  "status": 200,
+  "height": 844
+ }
+}

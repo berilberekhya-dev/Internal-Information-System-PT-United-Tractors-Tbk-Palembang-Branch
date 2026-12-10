@@ -80,3 +80,8 @@
 .request-progress li[data-state=done] span, .request-progress li[data-state=current] span { background:var(--yellow); border-color:var(--yellow); }
 .request-progress li[data-state=done]::after { background:var(--yellow); }
 .request-progress li[data-state=current] { color:var(--ink); font-weight:650; }
+/* DEC-069 P3.2: 44px touch targets on phones. */
+@media (max-width: 759.98px) {
+  .public-form > .text-link, .public-shell .back-link, .public-shell .public-content > .text-link { min-height: 44px; }
+  .public-top > a { display: inline-flex; align-items: center; min-height: 44px; }
+}

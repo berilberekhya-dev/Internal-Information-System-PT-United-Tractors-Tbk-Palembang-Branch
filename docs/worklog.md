@@ -573,3 +573,5 @@ P2.5 (DEC-068): i18n halaman Surat Tugas, istilah dan huruf kapital, keadaan kos
 ## 10 Desember 2026 - Rencana UI/UX P3
 
 P3.1 (DEC-069): CSS global digabung ke `tokens.css` + `app.css` dengan skrip (`work/` tidak di Git) yang memeriksa urutan token; selektor mati dan `!important` dihapus; skala tipe 12–32, tabular-nums, transisi 150–200 ms. Diff piksel lewat `scripts/ux-diff.mjs`. Chromium 6 berkas 38/38. Commit `ux-p3-css`.
+
+P3.2 (DEC-069): pemindaian aksesibilitas 42 → 4 (diperiksa), kontras lencana gelap, cincin fokus baris, target sentuh 44 px. Chromium 14/14. Commit `ux-p3-a11y`.
