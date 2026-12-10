@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-02T21:38:17.926Z",
+  "database": "ut_portal_restore_1790977096083",
+  "counts": {
+    "users": 23,
+    "vehicles": 43,
+    "requests": 12,
+    "cases": 12,
+    "assets": 12,
+    "attachments": 37,
+    "audit": 372,
+    "drafts": 18,
+    "draft_photos": 3,
+    "draft_digest": "b8cf91922efa046ba7964dbca06ead27",
+    "history_digest": "4249848047b2d273bad10094a6be88b3",
+    "preferences_digest": "dec8f3d1170c7602d386d13cab6d8f95"
+  },
+  "photos_verified": 37,
+  "duration_ms": 1843,
+  "status": "passed",
+  "limits": "Key hanya memori untuk fixture tes; bukan arsip produksi. Verifikasi age/off-server tetap terpisah."
+}

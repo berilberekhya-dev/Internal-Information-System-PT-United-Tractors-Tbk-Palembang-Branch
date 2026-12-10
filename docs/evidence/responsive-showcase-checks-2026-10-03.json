@@ -1,0 +1,87 @@
+{
+  "at": "2026-10-03",
+  "scope": "Local development; plan13 technical verification",
+  "backend": {
+    "tests": 58,
+    "assertions": 647,
+    "showcase_tests": 7,
+    "showcase_assertions": 132
+  },
+  "concurrency": {
+    "tests": 5,
+    "assertions": 25
+  },
+  "frontend": {
+    "tests": 9
+  },
+  "format": "passed",
+  "typecheck": "passed",
+  "build": {
+    "windows": "passed",
+    "linux_images": "passed",
+    "app": "sha256:e21fa9f6bf8aae6666d94c4cb95df5610fddae5e2d9ec65df00e4b93e31aba5a",
+    "web": "sha256:fadbe1a6f04fe71700f6cf8b6db667dfd61826e6939bbc0eeaf02a43f29b491b"
+  },
+  "browser": {
+    "windows": {
+      "initial_total": 40,
+      "initial_passed": 39,
+      "initial_failed": 1,
+      "affected_rerun": 5,
+      "affected_passed": 5,
+      "unique_verified": 40,
+      "note": "Dialog test stale animation bounding box; helper now polls all geometry constraints together."
+    },
+    "container": {
+      "initial_total": 40,
+      "initial_passed": 39,
+      "initial_failed": 1,
+      "isolated_rerun": 1,
+      "isolated_passed": 1,
+      "unique_verified": 40,
+      "note": "Photo acknowledgement not received within default 5s assertion. Trace draft create 2586ms, photo request still pending at test end. Original unchanged isolated test passed 1.7s; no runtime-error conclusion."
+    },
+    "viewport_matrix": {
+      "widths": [
+        320,
+        390,
+        768,
+        820,
+        1024,
+        1180,
+        1366,
+        1920
+      ],
+      "languages": [
+        "id",
+        "en"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "module_count": 7,
+      "page_visits_per_runtime": 224,
+      "landscape": "Drawer 820x1180 ->1180x820 retains input"
+    },
+    "limits": "Chrome emulated viewports, not physical devices/Safari/Firefox/manual screen-reader/zoom/user validation"
+  },
+  "restore": {
+    "windows": {
+      "status": "passed",
+      "showcase": 6,
+      "showcase_files": 3,
+      "files": 47,
+      "duration_ms": 2511
+    },
+    "container": {
+      "status": "passed",
+      "showcase": 4,
+      "showcase_files": 1,
+      "files": 29,
+      "elapsed_s": 16
+    }
+  },
+  "human_usability": "12 not_run",
+  "pilot_uat": "24 not_run"
+}

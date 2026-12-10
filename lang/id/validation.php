@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'required' => ':attribute wajib diisi.',
+    'required_if' => ':attribute wajib diisi ketika :other bernilai :value.',
+    'string' => ':attribute harus berupa teks.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'numeric' => ':attribute harus berupa angka.',
+    'boolean' => ':attribute harus bernilai benar atau salah.',
+    'array' => ':attribute harus berupa daftar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'exists' => ':attribute yang dipilih tidak ditemukan.',
+    'unique' => ':attribute sudah digunakan.',
+    'date' => ':attribute harus berupa tanggal yang valid.',
+    'date_format' => ':attribute harus mengikuti format :format.',
+    'after_or_equal' => ':attribute tidak boleh sebelum :date.',
+    'image' => ':attribute harus berupa gambar.',
+    'mimes' => ':attribute harus berupa file berjenis :values.',
+    'uuid' => ':attribute harus berupa UUID yang valid.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Password saat ini tidak cocok.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'min' => ['string' => ':attribute minimal :min karakter.', 'array' => ':attribute minimal :min item.', 'numeric' => ':attribute minimal :min.', 'file' => ':attribute minimal :min KB.'],
+    'max' => ['string' => ':attribute maksimal :max karakter.', 'array' => ':attribute maksimal :max item.', 'numeric' => ':attribute maksimal :max.', 'file' => ':attribute maksimal :max KB.'],
+    'lte' => ['numeric' => ':attribute tidak boleh lebih dari :value.'],
+    'attributes' => ['employee_id' => 'ID pegawai', 'password' => 'password', 'current_password' => 'password saat ini', 'theme' => 'tema', 'locale' => 'bahasa', 'title' => 'judul', 'description' => 'deskripsi', 'purpose' => 'tujuan pemakaian', 'location' => 'lokasi', 'photos' => 'foto', 'photos.*' => 'foto', 'reason' => 'alasan', 'resolution' => 'hasil pekerjaan', 'asset_number' => 'nomor aset', 'serial_number' => 'serial number', 'inspection_metadata.odometer' => 'kilometer pemeriksaan', 'inspection_metadata.last_service_odometer' => 'kilometer servis terakhir', 'team_id' => 'tim', 'pic_id' => 'PIC', 'starts_on' => 'tanggal mulai', 'ends_on' => 'tanggal akhir'],
+];

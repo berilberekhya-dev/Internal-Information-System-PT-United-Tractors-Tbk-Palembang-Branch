@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';import path from 'node:path';
+const root=process.cwd(),context=path.join(root,'.runtime','ux-container-source-'+Date.now());await fs.mkdir(context,{recursive:true});
+const directories=['app','bootstrap','config','database','lang','public','resources','routes','scripts','tests'];
+for(const dir of directories)await fs.cp(path.join(root,dir),path.join(context,dir),{recursive:true,filter:src=>{const rel=path.relative(root,src).replaceAll('\\','/');return !['public/build','public/hot','bootstrap/cache'].some(ex=>rel===ex||rel.startsWith(ex+'/'));}});
+for(const file of ['Dockerfile','artisan','composer.json','composer.lock','package.json','package-lock.json','vite.config.ts','tsconfig.json','.env.example'])await fs.copyFile(path.join(root,file),path.join(context,file));
+await fs.cp(path.join(root,'docker'),path.join(context,'docker'),{recursive:true});
+for(const dir of ['bootstrap/cache','storage/app/private','storage/framework/cache/data','storage/framework/sessions','storage/framework/views','storage/logs'])await fs.mkdir(path.join(context,dir),{recursive:true});
+await fs.writeFile('.runtime/ux-container-context.txt',context);
+await fs.writeFile('.runtime/compose.ux-build.yaml','services:\n app:\n  build:\n   context: '+JSON.stringify(context.replaceAll('\\','/'))+'\n web:\n  build:\n   context: '+JSON.stringify(context.replaceAll('\\','/'))+'\n');
+console.log(JSON.stringify({context,source_only:true,excluded:['secrets','runtime','user storage','host caches','node_modules','vendor']}));

@@ -1,0 +1,1233 @@
+{
+  "at": "2026-10-07T02:23:08.311Z",
+  "scope": "PQ-008 local automated verification; human and pilot gates pending",
+  "backend": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 70,
+    "passed": 70,
+    "assertions": 817,
+    "duration_ms": 12669
+  },
+  "concurrency": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 5,
+    "passed": 5,
+    "assertions": 25,
+    "duration_ms": 6109
+  },
+  "frontend": {
+    "passed": 10,
+    "typecheck": "passed",
+    "pint": "passed",
+    "windows_build": "passed",
+    "container_build": "passed"
+  },
+  "browser": {
+    "windows": {
+      "unique_scenarios": 24,
+      "initial": {
+        "startTime": "2026-10-07T02:04:03.218Z",
+        "duration": 156668.304,
+        "expected": 23,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "navigation_retry": {
+        "startTime": "2026-10-07T02:08:36.285Z",
+        "duration": 5028.5160000000005,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "affected": {
+        "startTime": "2026-10-07T02:11:41.962Z",
+        "duration": 42432.383,
+        "expected": 8,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "recovery_final": {
+        "startTime": "2026-10-07T02:16:04.075Z",
+        "duration": 18706.818000000003,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "container": {
+      "unique_scenarios": 49,
+      "initial": {
+        "startTime": "2026-10-07T02:12:24.994Z",
+        "duration": 171019.241,
+        "expected": 47,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "affected": {
+        "startTime": "2026-10-07T02:16:49.749Z",
+        "duration": 10274.447,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "images": {
+    "app": "sha256:e1cffe6d4f439e82e464b62a702cfaef4fed07b1f4c1944eb98a4ba49a4a3b5e",
+    "web": "sha256:2a2443106ab255d08d052814fae9a93284fa0621ab87109f3c32ad7783f68488"
+  },
+  "rendering": {
+    "windows": {
+      "at": "2026-10-07T02:11:11.698Z",
+      "database": "ut_portal_browser_1791338611461",
+      "browser": "154.0.8037.99",
+      "samples": 48,
+      "max_lcp_ms": 580,
+      "max_cls": 0,
+      "all_reflow": true,
+      "targets_met": true,
+      "rows": [
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 328,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 408,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 428,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 332,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 344,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 324,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 328,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 332,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 328,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 412,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 368,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 348,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 388,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 348,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 348,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 432,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 580,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 388,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 460,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 512,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 452,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 320,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 344,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 476,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 436,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 408,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 364,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 376,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 352,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 344,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 336,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 476,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 452,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 336,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 440,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 324,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 324,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 360,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 336,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 340,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 440,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 328,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        }
+      ],
+      "profile": "Headless desktop Chrome, local connection, no CPU/network throttling, system fonts, warm browser cache; 500ms observation after main heading. Widths 960/480 represent reflow at 200%/400% from a 1920px screen; native zoom/physical devices require manual checks."
+    },
+    "container": {
+      "at": "2026-10-07T02:17:30.728Z",
+      "database": "ut_portal_browser_1791157305916",
+      "browser": "154.0.8037.99",
+      "samples": 48,
+      "max_lcp_ms": 124,
+      "max_cls": 0.0003236248827232082,
+      "all_reflow": true,
+      "targets_met": true,
+      "rows": [
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 112,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 108,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 84,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 92,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 92,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 68,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 96,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 68,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 390,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 64,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 88,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 68,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 96,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 84,
+          "cls": 0.0003236248827232082,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 84,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 88,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 84,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 1366,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 76,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 64,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 84,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 76,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 76,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 124,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 68,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 960,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 92,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 76,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "id",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 76,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "light",
+          "path": "/home",
+          "lcp": 120,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "light",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 80,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "light",
+          "path": "/showcase",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/home",
+          "lcp": 92,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/cases?kind=all&scope=mine",
+          "lcp": 72,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        },
+        {
+          "width": 480,
+          "locale": "en",
+          "theme": "dark",
+          "path": "/showcase",
+          "lcp": 76,
+          "cls": 0,
+          "noOverflow": true,
+          "inputs16": true
+        }
+      ],
+      "profile": "Headless desktop Chrome, local connection, no CPU/network throttling, system fonts, warm browser cache; 500ms observation after main heading. Widths 960/480 represent reflow at 200%/400% from a 1920px screen; native zoom/physical devices require manual checks."
+    }
+  },
+  "load": {
+    "windows_historical": {
+      "at": "2026-10-05T00:04:41.944Z",
+      "users": 20,
+      "database": "ut_portal_browser_1791157774467",
+      "requests": 329,
+      "uploads": 7,
+      "failures": [],
+      "p95_non_upload_ms": 6299,
+      "target_p95_ms": 1000,
+      "target_met": false,
+      "elapsed_s": 114,
+      "approval_conflicts_expected": 1,
+      "environment": "Local Windows PHP built-in server/PostgreSQL 17",
+      "limits": "Local lab only; user experience and target hosting remain separate."
+    },
+    "container_final": {
+      "at": "2026-10-07T02:20:09.000Z",
+      "users": 20,
+      "database": "ut_portal_browser_1791157305916",
+      "requests": 329,
+      "uploads": 7,
+      "failures": [],
+      "p95_non_upload_ms": 325,
+      "target_p95_ms": 1000,
+      "target_met": true,
+      "elapsed_s": 6,
+      "approval_conflicts_expected": 1,
+      "environment": "Local Docker Linux PHP-FPM/PostgreSQL 17, Windows API clients",
+      "limits": "Local lab only; user experience and target hosting remain separate."
+    }
+  },
+  "preservation": {
+    "at": "2026-10-07T02:21:08.537Z",
+    "windows": {
+      "users": 23,
+      "requests": 15,
+      "cases": 20,
+      "accounts_and_history_unchanged": true
+    },
+    "container": {
+      "users": 23,
+      "requests": 9,
+      "cases": 14,
+      "accounts_and_history_unchanged": true
+    }
+  },
+  "limits": {
+    "human_usability": "12 not_run",
+    "human_uat": "24 not_run",
+    "native_zoom_screenreader_physical_devices": "not verified",
+    "safari_firefox": "not verified",
+    "hosted_ci": "not run",
+    "production_capacity": "not verified",
+    "windows_load_target": "not met"
+  },
+  "diagnostics": {
+    "windows": {
+      "status": "ok",
+      "checked_at": "2026-10-07T02:23:32+00:00",
+      "checks": {
+        "database": {
+          "ok": true
+        },
+        "storage": {
+          "ok": true,
+          "message": "Private storage must be writable"
+        },
+        "disk": {
+          "ok": true,
+          "free_bytes": 274223820800
+        },
+        "scheduler": {
+          "ok": true,
+          "age_seconds": 32.346749,
+          "message": "Heartbeat must be within 180 seconds"
+        },
+        "worker": {
+          "ok": true,
+          "age_seconds": 32.347681,
+          "message": "Heartbeat must be within 180 seconds"
+        },
+        "failed_jobs": {
+          "ok": true,
+          "count": 0
+        },
+        "outbox": {
+          "ok": true,
+          "pending": 0,
+          "oldest_age_seconds": 0
+        },
+        "backup": {
+          "ok": true,
+          "verified_at": "2026-10-07T02:06:19.784Z",
+          "completed_at": null,
+          "age_seconds": 1032.568718,
+          "message": "Requires a successful backup within 24 hours; restore verification remains separate"
+        }
+      }
+    },
+    "container": {
+      "status": "ok",
+      "checked_at": "2026-10-07T02:23:32+00:00",
+      "checks": {
+        "database": {
+          "ok": true
+        },
+        "storage": {
+          "ok": true,
+          "message": "Private storage must be writable"
+        },
+        "disk": {
+          "ok": true,
+          "free_bytes": 1015314968576
+        },
+        "scheduler": {
+          "ok": true,
+          "age_seconds": 32.689843,
+          "message": "Heartbeat must be within 180 seconds"
+        },
+        "worker": {
+          "ok": true,
+          "age_seconds": 30.691122,
+          "message": "Heartbeat must be within 180 seconds"
+        },
+        "failed_jobs": {
+          "ok": true,
+          "count": 0
+        },
+        "outbox": {
+          "ok": true,
+          "pending": 0,
+          "oldest_age_seconds": 0
+        },
+        "backup": {
+          "ok": true,
+          "verified_at": "2026-10-07T02:07:03.3574012Z",
+          "completed_at": null,
+          "age_seconds": 989.335775,
+          "message": "Requires a successful backup within 24 hours; restore verification remains separate"
+        }
+      }
+    }
+  },
+  "health": {
+    "8000": {
+      "status": "ok"
+    },
+    "8080": {
+      "status": "ok"
+    },
+    "8090": {
+      "status": "ok"
+    },
+    "8091": {
+      "status": "ok"
+    }
+  }
+}

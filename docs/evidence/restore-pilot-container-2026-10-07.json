@@ -1,0 +1,37 @@
+{
+  "environment": "Git Bash Windows host, Linux containers, separate restore DB/files",
+  "diagnostic_metadata_verified": true,
+  "photos_verified": 34,
+  "limits": "Bukan off-server/RPO/RTO produksi",
+  "elapsed_s": 20.0,
+  "at": "2026-10-07T02:07:03.3574012Z",
+  "restore_database": "ut_portal_restore_age_1791338800113",
+  "status": "passed",
+  "health_attempts": 1,
+  "encryption": "age 1.3.2",
+  "diagnostics": {
+    "migration_000006": 1,
+    "heartbeats": 2,
+    "heartbeat_names": [
+      "scheduler",
+      "worker"
+    ]
+  },
+  "counts": {
+    "users": 23,
+    "vehicles": 43,
+    "requests": 9,
+    "cases": 14,
+    "assets": 12,
+    "attachments": 34,
+    "audit": 404,
+    "showcase": 5,
+    "showcase_files": 2,
+    "showcase_digest": "6b15cc7156178ba6ba36ac40d3d18b38",
+    "drafts": 20,
+    "draft_photos": 1,
+    "draft_digest": "25ceedfc338ec424b0400a470672aa39",
+    "history_digest": "1b7683080f71220a29e97fca7bd50943",
+    "preferences_digest": "dec8f3d1170c7602d386d13cab6d8f95"
+  }
+}

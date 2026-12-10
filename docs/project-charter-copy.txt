@@ -1,0 +1,58 @@
+PROJECT NAME
+ADM Portal and Instagram Auto-Reply — UT Palembang
+
+BACKGROUND
+The Administration Department at UT Palembang supports several operational functions, including vehicle use, workplace findings, and IT services. These activities require clear records, defined responsibilities, and visibility of pending actions for the Administration Department Head. A phased digital portal is proposed to connect requests, inspections, approvals, and follow-up records in one workspace. The branch also faces difficulties responding to Instagram enquiries about general information, prices, and stock. This project therefore combines ADM workflow digitalisation with verified FAQ responses and referral of business enquiries to official sales contacts.
+
+OBJECTIVES
+1. Centralise ADM services.
+2. Improve tracking and accountability.
+3. Support ADH monitoring and customer responses.
+
+PROJECT SCOPE
+1. Map workflows, SOPs, and access rights.
+2. Pilot 43 vehicles: P2H, Quick Checklist, photos, consent, approvals, and responsibility history.
+3. Manage findings, IT tickets, assets, and stock taking.
+4. Build an ADH dashboard and Instagram FAQ/sales referral flow.
+5. Test, document, and hand over the system.
+
+KPI/METRIC
+1. Workflow and master data readiness.
+2. Transaction traceability.
+3. Portal UAT pass rate.
+4. Instagram response accuracy.
+5. Documentation and handover completion.
+
+TARGET (PROPOSED)
+1. 100% of priority workflows approved; 43 vehicles validated.
+2. 100% of authorised requests fully documented; 100% of closed findings confirmed by reporters.
+3. 100% of critical tests and ≥95% of all tests passed; no critical issues at launch.
+4. ≥90% of FAQ/referral test cases correct, subject to access/content approval.
+5. Guides, documentation, and receiving PIC ready by Month 6.
+
+SUPPORT REQUIRED
+ADH/mentor guidance, PIC support, master data, approved SOPs, FAQs, sales contacts, Meta access, IT approval, and a maintenance operator.
+
+INVESTMENT
+Codex: US$20/month; estimated US$120 for six months.
+Development uses local infrastructure. Pilot hosting and auto-reply costs require separate approval; taxes and other charges are excluded.
+
+PROJECT TIMEFRAME
+Six months; dates to be confirmed.
+Planning: Month 1.
+Study and Modelling: Months 1–2.
+Analysis and Implementation: Months 2–5.
+Reporting and Evaluation: Months 5–6.
+Add a sixth month to the December–April template.
+
+BENEFIT OF PROJECT
+Better operational visibility, vehicle accountability, issue tracking, and customer responses.
+
+PROJECT TEAM
+Sponsor: Mr Ega — ADH.
+Owner: [Mentor / Process Owner].
+Project Leader: Beril Berekhya.
+Appointments to be confirmed.
+
+PROJECT APPROVAL
+Sponsor, Owner, and Project Leader: dates and signatures upon approval.

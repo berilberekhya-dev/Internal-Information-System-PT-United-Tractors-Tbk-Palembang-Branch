@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-04",
+  "timezone": "Asia/Jakarta",
+  "scope": "UI14 local development",
+  "backend": {
+    "tests": 58,
+    "assertions": 647
+  },
+  "concurrency": {
+    "tests": 5,
+    "assertions": 25
+  },
+  "frontend": {
+    "tests": 9,
+    "typecheck": "passed",
+    "build": "passed",
+    "php_style": "passed"
+  },
+  "windows": {
+    "unique_verified": 43,
+    "full_run_passed": 42,
+    "full_run_failed": 1,
+    "isolated_rerun_passed": 1,
+    "final_focused_passed": 4
+  },
+  "container": {
+    "unique_verified": 43,
+    "full_run_passed": 43,
+    "full_run_failed": 0,
+    "final_focused_passed": 4
+  },
+  "images": {
+    "app": "sha256:66f610ee08758492efd6d10175b1a60bc9dc1d65c12f6bdcf8417c5c99c312ed",
+    "web": "sha256:011694fff395fb1d3930764bbc4e66faa35eba0007afb2eafd5bb60a043baa10"
+  },
+  "restore": {
+    "runtime": "Windows",
+    "snapshot": ".runtime/restore-verification-1791044881942",
+    "files": 51,
+    "showcase": 6,
+    "showcase_files": 3,
+    "drafts": 32,
+    "draft_photos": 4,
+    "duration_ms": 1324,
+    "counts_digests_sha256": "matched",
+    "destination": "separate restore database and storage"
+  },
+  "cleanup": {
+    "removed_confirmed_test_draft_ids": [
+      57,
+      30,
+      19,
+      11
+    ],
+    "preserved_draft_ids": [
+      50,
+      34,
+      23,
+      12,
+      3,
+      2
+    ]
+  },
+  "human": {
+    "usability_not_run": 12,
+    "uat_not_run": 24
+  },
+  "health": {
+    "windows": "ok",
+    "container": "ok"
+  },
+  "container_full": {
+    "startTime": "2026-10-03T23:24:45.222Z",
+    "duration": 145132.51,
+    "expected": 43,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "windows_final": {
+    "startTime": "2026-10-03T23:27:48.594Z",
+    "duration": 34949,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "container_final": {
+    "startTime": "2026-10-03T23:29:47.864Z",
+    "duration": 16823.884000000002,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

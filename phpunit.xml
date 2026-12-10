@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache">
+<testsuites><testsuite name="Unit"><directory>tests/Unit</directory></testsuite><testsuite name="Feature"><directory>tests/Feature</directory></testsuite></testsuites>
+<source><include><directory>app</directory></include></source>
+<php><env name="APP_ENV" value="testing" force="true"/><env name="DB_CONNECTION" value="pgsql" force="true"/><env name="DB_DATABASE" value="ut_portal_test" force="true"/><env name="CACHE_STORE" value="array"/><env name="SESSION_DRIVER" value="array"/><env name="QUEUE_CONNECTION" value="database"/><env name="BCRYPT_ROUNDS" value="4"/><env name="MAIL_MAILER" value="array"/><env name="APP_MAINTENANCE_DRIVER" value="file"/></php>
+</phpunit>

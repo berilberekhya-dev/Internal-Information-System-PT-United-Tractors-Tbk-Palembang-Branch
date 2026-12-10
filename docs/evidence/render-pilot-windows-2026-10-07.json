@@ -1,0 +1,493 @@
+{
+  "at": "2026-10-07T02:11:11.698Z",
+  "database": "ut_portal_browser_1791338611461",
+  "browser": "154.0.8037.99",
+  "samples": 48,
+  "max_lcp_ms": 580,
+  "max_cls": 0,
+  "all_reflow": true,
+  "targets_met": true,
+  "rows": [
+    {
+      "width": 390,
+      "locale": "id",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "id",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 328,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "id",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 408,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 428,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 332,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 344,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 324,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 328,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 332,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 328,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "id",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 412,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "id",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 368,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "id",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 348,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 388,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 348,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 348,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "en",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 432,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "en",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 580,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "en",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 388,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 460,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 512,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 1366,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "id",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 452,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "id",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 320,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "id",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 344,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 476,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 436,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "en",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 408,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "en",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 364,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "en",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 376,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 352,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 344,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 960,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 336,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "id",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 476,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "id",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 452,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "id",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 336,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 440,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 324,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "id",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 324,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "en",
+      "theme": "light",
+      "path": "/home",
+      "lcp": 360,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "en",
+      "theme": "light",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "en",
+      "theme": "light",
+      "path": "/showcase",
+      "lcp": 336,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/home",
+      "lcp": 340,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/cases?kind=all&scope=mine",
+      "lcp": 440,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    },
+    {
+      "width": 480,
+      "locale": "en",
+      "theme": "dark",
+      "path": "/showcase",
+      "lcp": 328,
+      "cls": 0,
+      "noOverflow": true,
+      "inputs16": true
+    }
+  ],
+  "profile": "Headless desktop Chrome, local connection, no CPU/network throttling, system fonts, warm browser cache; 500ms observation after main heading. Widths 960/480 represent reflow at 200%/400% from a 1920px screen; native zoom/physical devices require manual checks."
+}

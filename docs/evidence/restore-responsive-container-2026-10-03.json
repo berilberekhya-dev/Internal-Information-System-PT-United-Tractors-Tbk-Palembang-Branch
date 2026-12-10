@@ -1,0 +1,28 @@
+{
+  "elapsed_s": 16.0,
+  "restore_database": "ut_portal_restore_age_1791014064030",
+  "environment": "Git Bash Windows host, Linux containers, separate restore DB/files",
+  "counts": {
+    "users": 23,
+    "vehicles": 43,
+    "requests": 8,
+    "cases": 12,
+    "assets": 12,
+    "attachments": 29,
+    "audit": 328,
+    "showcase": 4,
+    "showcase_files": 1,
+    "showcase_digest": "db31b28eba0625f6027f541243bb5f80",
+    "drafts": 16,
+    "draft_photos": 1,
+    "draft_digest": "18a4d17efc6d10736a2060b8e29ca845",
+    "history_digest": "c2d07d38ab21ba859895c2b510992385",
+    "preferences_digest": "dec8f3d1170c7602d386d13cab6d8f95"
+  },
+  "photos_verified": 29,
+  "health_attempts": 1,
+  "encryption": "age 1.3.2",
+  "status": "passed",
+  "limits": "Bukan off-server/RPO/RTO produksi",
+  "at": "2026-10-03T07:54:41.4246069Z"
+}

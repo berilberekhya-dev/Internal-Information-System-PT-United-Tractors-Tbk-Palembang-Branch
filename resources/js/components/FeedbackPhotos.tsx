@@ -1,0 +1,7 @@
+import {useEffect,useState} from 'react';
+import {t} from '../lib/i18n';
+export default function FeedbackPhotos({files,onChange,existingCount=0}:{files:File[];onChange:(files:File[])=>void;existingCount?:number}){
+ const [urls,setUrls]=useState<string[]>([]),[error,setError]=useState('');
+ useEffect(()=>{const next=files.map(file=>URL.createObjectURL(file));setUrls(next);return()=>next.forEach(url=>URL.revokeObjectURL(url));},[files]);
+ return <div className="stack"><label className="field"><span>{t('Screenshot (opsional)')}</span><input type="file" aria-label={t('Screenshot (opsional)')} multiple accept="image/jpeg,image/png,image/webp" onChange={e=>{const next=[...files,...Array.from(e.target.files??[])];e.target.value='';if(next.length+existingCount>5||next.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024)){setError(t('Maksimal 5 gambar JPEG/PNG/WebP, masing-masing 10 MB.'));return;}setError('');onChange(next);}}/><small>{t('Maksimal 5 gambar JPEG/PNG/WebP, masing-masing 10 MB.')}</small></label>{error&&<p role="alert" className="field-error">{error}</p>}<div className="feedback-photos">{files.map((f,i)=><figure key={i}><img src={urls[i]} alt={f.name}/><figcaption>{f.name}</figcaption><button type="button" className="button" onClick={()=>{setError('');onChange(files.filter((_,n)=>n!==i));}}>{t('Hapus')} {f.name}</button></figure>)}</div></div>;
+}

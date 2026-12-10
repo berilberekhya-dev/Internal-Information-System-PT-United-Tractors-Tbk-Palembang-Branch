@@ -1,0 +1,55 @@
+name: Portal checks
+on: [push, pull_request]
+jobs:
+ check:
+  runs-on: ubuntu-latest
+  services:
+   postgres:
+    image: postgres:17.11-bookworm
+    env:
+     POSTGRES_DB: ut_portal_test
+     POSTGRES_USER: portal
+     POSTGRES_PASSWORD: ci-test-only
+    ports: ["5432:5432"]
+    options: >-
+     --health-cmd "pg_isready -U portal -d ut_portal_test"
+     --health-interval 10s --health-timeout 5s --health-retries 10
+  env:
+   APP_ENV: testing
+   DB_DATABASE: ut_portal_test
+   DB_HOST: 127.0.0.1
+   DB_PORT: 5432
+   DB_USERNAME: portal
+   DB_PASSWORD: ci-test-only
+  steps:
+   - uses: actions/checkout@v4
+   - uses: shivammathur/setup-php@v2
+     with:
+      php-version: '8.4'
+      extensions: pdo_pgsql, gd, intl, zip, mbstring
+      coverage: none
+   - uses: actions/setup-node@v4
+     with:
+      node-version: '24'
+      cache: npm
+   - run: composer install --prefer-dist --no-interaction --no-progress
+   - run: cp .env.example .env; cp .env.example .env.testing; php artisan key:generate
+   - run: npm ci
+   - run: bash scripts/check.sh
+   - run: npx playwright install --with-deps chromium
+   - run: node scripts/browser-runtime.mjs
+     env:
+      APP_ENV: local
+      PORTAL_DEMO_MODE: 'true'
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+   - run: node scripts/browser-check.mjs
+   - uses: actions/upload-artifact@v4
+     if: failure()
+     with:
+      name: browser-failures
+      path: |
+       test-results
+       playwright-report
+   - run: docker build --target app -t ut-palembang-app:ci .
+   - run: docker build --target web -t ut-palembang-web:ci .

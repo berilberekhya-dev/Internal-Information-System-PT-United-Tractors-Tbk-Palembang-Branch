@@ -1,0 +1,303 @@
+# Keputusan
+Tanggal 2026-10-01, Asia/Jakarta. Dasar: jawaban pengguna dalam percakapan. Keputusan lama tidak dihapus; tandai digantikan.
+
+| ID | Keputusan |
+|---|---|
+| DEC-001 | Seluruh proyek D:\cryo_unitedtractors\web-project |
+| DEC-002 | Jangan gunakan existing skill |
+| DEC-003 | Pilot operasional sampai 100 akun, uji 20 aktif |
+| DEC-004 | Public = semua pegawai login, bukan internet |
+| DEC-005 | Hosting belum dipilih; lokal dahulu |
+| DEC-006 | Layanan bersama via beranda untuk seluruh dept |
+| DEC-007 | Kendaraan+temuan dahulu; aset/tiket operasional bertahap; surat prototipe |
+| DEC-008 | Tanpa brand, nama deskriptif Portal Operasional Internal UT Palembang |
+| DEC-009 | Approver utama/pengganti per mobil |
+| DEC-010 | Borrower/tanggung jawab berganti saat pengajuan berikut disetujui |
+| DEC-011 | Holder saat auto-approved setelah validasi |
+| DEC-012 | Temuan/tiket close saat pelapor menerima hasil clear/selesai/aman |
+| DEC-013 | Temuan ditujukan tim, lalu PIC |
+| DEC-014 | Konflik alokasi aset menunggu IT; alokasi lama tetap |
+| DEC-015 | Laravel+React+PostgreSQL; UI/UX dimaksimalkan |
+| DEC-016 | Admin membuat akun ID pegawai+password |
+| DEC-017 | Quick bodi/panel/surat+foto |
+| DEC-018 | Notifikasi in-app saja |
+| DEC-019 | Training input manual terkelola |
+| DEC-020 | Pengguna aset termasuk non-UT; PIC UT |
+| DEC-021 | Derekk/perbaikan khusus ditunda, fokus wajib P2H |
+| DEC-022 | Implementasikan rencana, dokumentasi pertama |
+
+## Asumsi teknis yang eksplisit
+A-001 K3 tim/fungsi; tidak menambah jabatan.
+A-002 UTC+Asia/Jakarta; penggunaan kendaraan langsung/tanpa booking.
+A-003 Snapshot versi/hari; pending tidak membuat P2H sah.
+A-004 Queue/outbox DB dan polling; storage private; tanpa CDN eksternal.
+A-005 Linux VM/Compose portable; runtime dev portable diperbolehkan.
+A-006 Target backup harian/retensi 30 hari/RPO24h/RTO8h.
+A-007 Admin teknis terpisah kewenangan bisnis.
+A-008 Mitra tanpa akun; PIC UT mewakili stocktake/tiket.
+
+## Catatan teknis implementasi 2026-10-02
+A-009 Item issue pada P2H ditahan selama matriks AA/A belum disetujui. Sumber: asumsi konservatif implementasi, bukan keputusan pengecualian pengguna; Q-014 tetap gate. DEC-021 tetap menunda repair/towing.
+A-010 Header odometer/service kilometer/keterangan mengikuti image4; tidak diisi dengan data asli rekaan.
+A-011 Case finding/IT memakai entity internal yang sama dengan kind, penutupan tetap pelapor sesuai DEC-012.
+A-012 Surat localStorage berlabelcontoh, bukan ledger resmi; aturan penomoran belum disetujui.
+A-013 Pengujian lokal Windows tidak membuktikan capacity Linux atau deployment; retensi/RPO/RTO A-006 tetap target belum operationally activated.
+Tidak ada keputusan pengguna baru yang menggantikan DEC-001..022 pada pesan continue.
+
+## Catatan resume 2026-10-02
+
+Sumber pengguna: permintaan jeda diikuti “lanjut”; pekerjaan dilanjutkan, tanpa perubahan aturan bisnis DEC-001..022. Catatan lingkungan lama bukan kondisi terkini.
+
+A-014 Docker DNS/upstream dinamis dan readiness sesudah restart dipilih setelah reproduksi Nginx memakai IP app lama. Sumber: bukti teknis lokal; bukan perubahan izin kendaraan.
+A-015 Image, browser, beban 20 sesi dan age restore pada Linux container lokal telah lulus. Batas A-013 diperjelas: bukti container tersedia, tetapi kapasitas VM tujuan/deployment/off-server/RPO-RTO produksi belum terbukti. A-006 tetap target.
+A-016 Aksesibilitas dasar keyboard/modal/sampel kontras dan log JSON aktif diverifikasi; audit aksesibilitas penuh dan alert operator belum. Sumber: implementasi/tes, bukan persetujuan stakeholder.
+
+A-017 Panduan CLAUDE.md bawaan vendor diganti dengan pointer konteks lintas agent. Instruksi vendor PHP8.5/Boost bertentangan dengan stack/larangan pengguna; bukan kebutuhan sumber. Sumber: inspeksi file dan DEC-002/015.
+A-018 ID backlog lama tetap, tetapi ruang nama backlog dan kebutuhan ditegaskan serta diberi tabel hubungan; penomoran dan aturan bisnis tidak berubah. Sumber: pemeriksaan kontinuitas dokumentasi.
+
+## Pengajuan layanan — 2026-10-02
+
+DEC-023 Pengguna menyatakan Codex US$20 per bulan pasti akan diambil. Status: pilihan pengajuan tetap, bukan bukti transaksi pembelian. Sumber: pesan pengguna beserta proposal ADM/Instagram.
+USUL-001 Rekomendasi Railway Pro untuk hosting dan Supabase Pro untuk PostgreSQL/foto; Manychat Essential bulanan jika Instagram ikut. Belum disetujui pengguna/IT; tidak mengganti DEC-005 atau Q-006..009. Lihat 08-budget-recommendation.md untuk harga, sumber, batas dan kebutuhan integrasi.
+
+
+## Arah pengadaan development — 2026-10-02
+
+DEC-024 Pengguna mengarahkan development dahulu dengan Codex US20 per bulan saja; langganan lain ditunda sampai evaluasi pilot pertama. Sumber: pertanyaan lanjutan pengguna tentang menunda database/hosting. USUL-001 tetap referensi calon pilihan, bukan otorisasi membeli sekarang. Development memakai runtime/database/storage lokal yang sudah tersedia; kebutuhan server pilot nyata dievaluasi bersama IT.
+
+
+## Rencana UI/UX dan handoff akun — 2026-10-02
+
+Sumber: permintaan pengguna mengenai tampilan, jawaban klarifikasi dalam
+percakapan, dan permintaan menyimpan rencana/prompt untuk implementasi nanti.
+Detail: [rencana UI/UX](09-ui-ux-implementation-plan.md).
+
+DEC-025 Pengguna meminta tema terang/gelap, seluruh modal dan pop-up
+notifikasi di tengah, serta logo UT asli dari internet; jangan generate ulang.
+DEC-026 Non-head tidak melihat Ruang departemen. Klarifikasi pengguna:
+departemen sendiri normal bagi head, departemen lain abu-abu tetapi tetap
+bisa diklik untuk membaca; BM seluruh departemen normal. Policy tindakan
+server tetap berlaku.
+DEC-027 Beranda memprioritaskan pekerjaan sesuai peran, kemudian layanan
+pribadi; jelaskan tujuan tindakan, bedakan pengelolaan IT dari layanan staf.
+DEC-028 Nama tampilan fixture menjadi realistis; ID login tetap. Penanda
+Lingkungan pengembangan pada login/pengaturan. Ini menggantikan kewajiban
+label demo pada setiap tampilan operasional; data tetap fiktif dan guard
+produksi tetap berlaku. Jangan mengubah data asli atau riwayat persetujuan.
+DEC-029 Indonesia/English untuk antarmuka dan pesan sistem; pengguna memilih
+antarmuka saja, sehingga tulisan pengguna/pengumuman tidak diterjemahkan
+otomatis.
+DEC-030 Pengguna meminta rencana Markdown dan prompt TXT disimpan dahulu
+untuk pergantian akun; belum meminta implementasi perubahan UI pada sesi ini.
+
+A-019 Default rencana: tema mengikuti perangkat, bahasa Indonesia; simpan
+preferensi per akun dan gunakan preferensi perangkat sebelum login.
+A-020 (riwayat perencanaan) Struktur tema/terjemahan, satu dialog notifikasi,
+fixture aman/idempotent, dan pengujian awalnya belum dijalankan. Per 2026-10-02
+pendekatan ini sudah diimplementasikan dan diuji; lihat laporan UI terbaru.
+DEC-031 (2026-10-02) Pengguna meminta lanjut mengeksekusi rencana UI/UX dan
+memperbarui rencana lengkap serta prompt akun baru seiring implementasi.
+DEC-030 kini merupakan riwayat handoff sebelum implementasi, bukan penundaan
+aktif. Tidak menambah otorisasi pembelian/deployment eksternal.
+
+DEC-032 (2026-10-02) Pengguna meminta side task isian project charter dari
+Usulan Awal dengan susunan contoh gambar. Draf bukan persetujuan KPI, jadwal,
+pengadaan, penunjukan sponsor/owner atau tanda tangan. [Charter](project-charter-draft.md)
+mempertahankan portal ADM + Instagram dalam sumber, keputusan development
+lokal/Codex terbaru, dan hal yang masih perlu dikonfirmasi.
+
+A-021 (2026-10-02) Isian charter memakai jadwal relatif B1–B6 karena sumber
+6 bulan tetapi template Desember–April hanya 5 bulan. Target UAT/FAQ adalah
+usulan penerimaan; angka peningkatan efisiensi tanpa baseline tidak dikarang.
+
+DEC-033 (2026-10-02) Pengguna meminta project charter copy berbahasa Inggris. File docs/project-charter-copy.txt diterjemahkan; scope, KPI usulan, estimasi anggaran, durasi dan placeholder tidak diubah. Ini keputusan bahasa berkas copy, bukan persetujuan charter.
+
+DEC-034 (2026-10-02) Pengguna meminta project charter copy sederhana dan singkat; TXT Inggris diringkas. Rincian/asumsi lengkap tetap pada MD charter.
+
+DEC-035 (2026-10-02) Copy charter tetap Inggris dan singkat, tetapi background diperluas sesuai feedback pengguna untuk menjelaskan kebutuhan/proyek dengan cukup konteks.
+
+DEC-036 (2026-10-02) Pengguna meminta KPI/Metric dipisahkan dari Target pada project charter copy. TXT memakai dua daftar bernomor yang berpasangan; target tetap usulan.
+
+DEC-037 (2026-10-02) Pengguna meminta kembali melanjutkan rencana setelah side task charter. Penguatan/verifikasi container lokal dan paket persiapan pilot dilanjutkan dalam scope tahap4; tidak menambah otorisasi pembelian, akses Meta, data riil, atau deployment eksternal.
+
+## DEC-038 — Upgrade kualitas UX, 2026-10-02
+Sumber: pengguna meminta implementasi rencana UT Portal UI/UX Quality Upgrade. Rencana lengkap docs/11-ux-quality-plan.md. Ganti welcome blocking dengan ringkasan home dan buka notifikasi langsung, mark read sesudah navigation sukses; menggantikan keputusan UI terdahulu yang bertentangan. Theme binary switch, Follow device profil; draft privat server foto/revision/max10/7hari/atomic consumption. Rework layout/alur tanpa mengubah bisnis. Lokal, tanpa skill/delegasi/pembelian/deployment.
+
+A-022 (2026-10-03), asumsi implementasi operasional: pada host Windows ini, build context root Docker sempat macet; helper source-only mempertahankan Dockerfile/stack/image app bersama tanpa secrets/storage host. Bukan perubahan hosting atau deployment. UX11 diperkuat dengan recovery entry/page module failures dan guard Back/Forward supaya gangguan yang ditemukan tidak menghilangkan konteks. Tidak mengubah aturan bisnis atau keputusan pengguna.
+
+## Layout adaptif dan showcase — 2026-10-03
+DEC-039 Pengguna menyetujui [rencana13](13-responsive-showcase-plan.md): desktop>=1024px sidebar disembunyikan penuh, pilihan disimpan per akun/browser; drawer di bawah1024px. Identitas header kanan atas dengan role bold, tanpa hover popup. Kartu berlabel eksplisit berdasarkan content-width<760px menggantikan heading tabel otomatis.
+DEC-040 Showcase untuk seluruh akun login lintas departemen, preview3 di Home. Untuk saat ini petugas manage_information mengelola, bukan self-submit staff. Entitas terpisah dari pengumuman/jadwal; file optional PDF/image<=10MB privat; draft hanya editor, withdrawal mencabut akses reader. Training attendance tidak otomatis qualification.
+DEC-041 Nama yang diminta pengguna: it_officer.demo=Irawan, adh.demo=Ega, ar_officer.demo=Kukuh. Gunakan AR yang sudah ada dengan hak staff; update terarah setelah backup, tanpa mengganti ID/password/role/permissions/histori. Nama ini keputusan pengguna, bukan penyalinan data pribadi DOCX.
+A-023 Tiga contoh showcase pelatihan lintas departemen hanya di local+demo, detail menyatakan fiktif, tanpa mengarang sertifikat/kualifikasi asli. portal:showcase-examples additive/idempotent; data/petugas riil tetap Q-001/Q-005.
+
+## DEC-042 — Header HP ringkas dan Settings, 2026-10-03
+
+Pengguna menilai screenshot header HP terlalu ramai dan meminta rencana langsung diimplementasikan, kemudian menyetujui menu Settings termasuk Personalization. [Rencana14](14-mobile-simplicity-plan.md) menggantikan bagian header HP dua baris pada DEC-039. Di bawah760px gunakan satu baris dengan nama/avatar; ketuk akun membuka identitas lengkap (role bold), tema/bahasa cepat serta tautan Settings dan Profil. Notifikasi HP melalui navigasi bawah. Desktop tetap kontrol langsung dan identitas lengkap. /settings terautentikasi memuat Personalisasi, pilihan mengikuti perangkat dan akses profil/keamanan. Profil mempertahankan identitas/lokasi/password. Showcase memakai judul ringkas dan filter yang dibuka saat dibutuhkan; pencarian dan indikator filter aktif tetap terlihat. Tidak mengubah aturan bisnis, akses showcase atau data akun.
+
+## DEC-043 — Peningkatan kualitas pilot, 2026-10-05
+
+Sumber: pengguna menyetujui implementasi [rencana15](15-pilot-quality-plan.md), kemudian meminta continue. Fokus kualitas modul yang tersedia: umur pekerjaan tanpa SLA, form master dengan pemeriksa kesiapan, pencabutan sesi, serta penonaktifan langsung dengan alasan/dampak tanpa pemindahan tanggung jawab otomatis. Semua pengujian browser berikutnya memakai database dan lampiran terpisah dari akun demo pengguna. Tidak ada pembelian, deployment eksternal, seed ulang database aktif, atau perubahan aturan bisnis. Pelaksanaan usability/UAT manusia tetap menjadi bukti tersendiri.
+
+A-024 — Implementasi teknis: koneksi PostgreSQL menggunakan UTC secara eksplisit, sesuai arsitektur; data histori tidak ditulis ulang. Diagnostic memakai heartbeat maksimal 180 detik, outbox tertunda maksimal 120 detik, disk bebas minimal 256 MB, dan backup berhasil maksimal 24 jam. Metadata backup yang selesai disimpan setelah arsip terenkripsi terbentuk; hasil restore dicatat terpisah. Port 8090/8091 khusus browser/load lokal dengan database `ut_portal_browser_*` dan storage terpisah.
+## Resume terotorisasi — 2026-10-07
+
+Pengguna membaca prompt lanjutan lalu menyatakan "yes, now you can continue". Ini mencabut jeda implementasi/verifikasi pada prompt2026-10-05; scope tetap DEC-043, lokal tanpa deployment/pembelian/delegasi. Bukan keputusan aturan bisnis baru.
+
+A-025: folder aktif dari konteks pengguna sekarang `D:\cryo_unitedtractors\untr-web-project`; path absolut PHP ignored dikoreksi dari folder lama. Riwayat DEC-001 dan dokumen sumber tidak dihapus. Docker Desktop gagal pada socket runtime Windows; quarantine reversibel direktori socket memulihkan engine tanpa reset volume/data. Perbaikan lab boot fixed/input16px dan fixture navigasi mandiri adalah koreksi implementasi, bukan perubahan bisnis. [Laporan15](verification-pilot-quality-2026-10-07.md) memuat bukti/batas.
+
+## DEC-044 — Logo mengikuti sidebar dan Personalisasi terpusat, 2026-10-07
+
+Pengguna menyetujui implementasi [rencana16](16-header-branding-personalization-plan.md). Logo lengkap berada di sidebar/drawer ketika terbuka; saat tertutup, header memuat tombol menu di kiri logo (ikon UT bulat khusus HP<760px, logo lengkap pada tablet/desktop). Cabang Palembang dirapikan konsisten pada sidebar/login. Identitas header HP tetap lengkap: avatar/nama/departemen/jabatan; teks membungkus dan header dapat lebih tinggi dari64px. Notifikasi dan akun berkelompok gap12px. Tema dan bahasa hanya di Personalisasi /settings, termasuk mengikuti perangkat; kontrol pada login/header/dialog akun dihapus. Dialog Akun menghubungkan Personalisasi dan Profil. Ini menggantikan kontrol cepat serta pembatasan tinggi/nama header terkait DEC-042, bukan mengembalikan header dua baris kontrol. Endpoint preferensi/cookie/account dan aturan bisnis tetap.
+
+## DEC-045 — Layout adaptif seluruh portal, 2026-10-07
+
+Pengguna meminta rencana responsif untuk berbagai ukuran perangkat, memilih ringkasan+detail pada HP, kemudian meminta implementasi [rencana17](17-adaptive-layout-plan.md). Geometry mengikuti ruang konten, kartu<760contentpx/tabel>=760; headerHP<760/drawer<1024/sidebar>=1024 dan identitas/logo/Personalisasi DEC-044 tetap. Metadata sekunder dapat dibuka, informasi yang diperlukan untuk keputusan operasional tetap terlihat. Header diukur aktual/nonsticky tinggi<=500, safearea/dynamicviewport/fallback dan dialog/bottomnav saat mengetik. Ini memperluas RESP-001–004; tidak mengubah aturan bisnis/hak/endpoint/schema.
+
+A-026: asumsi teknis ringkasan deskripsi editorial240karakter; primary default pada field metadata. Visual viewport dipakai saat input aktif dan skala1, geometry tidak diperbarui saat pinchzoom. Dukungan diuji mulai320CSSpx; pemeriksaan perangkat fisik/manual dan Firefox/WebKit tetap terpisah, tidak dianggap selesai lewat emulasi.
+
+## DEC-046 — Penggantian kredensial fixture lokal, 2026-10-07
+
+Pengguna secara eksplisit meminta penggantian password demo pada preview yang sedang dibuka di port8000. Perubahan berlaku pada23akun `.demo` Windows di database lokal `ut_portal`, tanpa seed/reset identitas/hak/data. Password hanya tersimpan pada konfigurasi/katalog lokal ignored, tidak dicantumkan dalam Markdown/Git. Sesi lama dicabut sesuai lifecycle. Permintaan ini mengatasi larangan perubahan password yang tidak diminta pada panduan kontinuitas sebelumnya; bukan izin mengulang penggantian pada sesi mendatang. Validasi password akun riil tetap, runtime QA/container tidak ikut diubah.
+
+## DEC-047 — Jenis perangkat pada tiket IT, 2026-10-08
+
+Feedback IT Officer dari pengguna mengganti pilihan “Perangkat terkait” berbasis master aset pada formulir tiket IT dengan Jenis Perangkat: PC, Notebook, Printer, PDT, UPS, Monitor, Smartphone, atau Lainnya (teks bebas maksimal100karakter). Jenis wajib untuk tiket IT baru; teks bebas wajib hanya pada Lainnya. Backend menolak asset_id pada pengajuan tiket IT baru. Dua kolom nullable additive mempertahankan tiket lama tanpa mengubah histori/aset; detail lama tetap menampilkan nomor aset bila tercatat. Draft tiket menyimpan pilihan/teks baru. IT-001 diperbarui sesuai keputusan terbaru pengguna; alur penanganan/verifikasi IT-002 tidak berubah.
+
+## DEC-048 — Feedback iPhone: modal, HTTP LAN dan hasil/PIC tiket, 2026-10-08
+
+Pengguna menyetujui [rencana18](18-phone-feedback-plan.md). Foto hasil pekerjaan opsional khusus tiket IT; keterangan wajib5–5.000karakter. Ini memperjelas IT-002 dan menggantikan kewajiban foto hasil IT, bukan kewajiban bukti temuan GA/K3 atau kendaraan. Hasil tetap open sampai verifikasi pelapor. Penetapan PIC sama tanpa perubahan/riwayat/notifikasi; penggantian PIC dibedakan dari penetapan awal dan menyimpan snapshot sebelumnya/baru. Modal Notifikasi/Akun/Alihkan tim mengikuti viewport dan dipindahkan ke body, mempertahankan DEC-044/045 serta Personalisasi hanyaSettings. UUID frontend mendukung HTTP tidak aman melalui getRandomValues; kunci kendaraan stabil saat render/resume. Guard hanya melewatkan POST formulir yang telah dipersiapkan; kegagalan kirim harus terlihat dan tombol dapat dipakai ulang. Endpoint/schema/akun/password/data aplikasi tidak direset.
+
+A-027: diagnosis layar blank kendaraan didasarkan pada pemanggilan randomUUID saat render dan perbedaan secure context localhost/HTTP IP; browser iPhone asli tidak direkam dalam sesi implementasi. Pengujian otomatis HTTP tidak aman dilakukan melalui hostname QA yang dipetakan Chromium ke loopback. Peninjauan otomatis menolak listener QA tambahan pada Wi-Fi karena potensi paparan cookie/kredensial/data QA; pengujian memakai alternatif loopback tanpa membuka port baru. Ini bukan klaim uji iPhone/WebKit atau izin hosting/deployment eksternal.
+
+
+### Penyempurnaan DEC-048 — tinggi intrinsik modal Safari, 2026-10-08
+
+Feedback gambar pengguna menunjukkan isi Alihkan tim masih terpotong meski lebar sudah benar. Modal body menggunakan basis auto (flex0 1 auto), bukan basis0% dari flex1, dengan shrink/scroll saat ruang terbatas. Pemicu klik dicatat untuk pengembalian fokus Safari. Tidak mengubah keputusan produk/API/aturan bisnis. A-028: baseline WebKit portable terbaru tidak mereproduksi collapse versi perangkat; perubahan basis merupakan mitigasi yang diuji lintas engine, bukan klaim verifikasi iPhone fisik. Hasil baru ada pada [koreksi verifikasi](verification-phone-feedback-2026-10-08.md#koreksi-tinggi-isi-modal-safari--2026-10-08-setelah-feedback-gambar).
+
+## DEC-049 — Prepilot ADM, feedback bersama dan role sistem, 2026-10-12
+
+Pengguna menyetujui [rencana19](19-adm-prepilot-plan.md): audit menyeluruh/panduan8ADM, data fiktif persisten terpisah, feedback dibaca/dikomentari semua login. Superadmin mengelola master+feedback; Developer feedback; keduanya tanpa bypass approval/PIC/verifikasi/broadcast. Hanya Superadmin mengelola akun role sistem, akses terakhir dilindungi. Status7sesuai referensi hanya pengelola; eksporMD/CSV. Foto5x10MB/JPEG/PNG/WebP; histori/audit/idempotensi/revision/arsip. Bug audit diperbaiki/diuji ulang; ide/bisnis Backlog. Folder .runtime/prepilot-adm/DBut_portal_prepilot_adm lokal, setelah verifikasi8000/8002 beralih, demo lama tetap. Bukan pengesahan data/SOP/produksi/hosting atau hasil UAT manusia.
+
+### Penyempurnaan DEC-045/DEC-049 — klik HP selama perubahan fokus, 2026-10-14
+Temuan PP-BUG-005 direproduksi pada WebKit390px: pointerdown pada tombol kirim di scroll701, blur mengembalikan bottomnavfixed, scroll menjadi616 dan pointerup mengenai figure. Geometry viewport kini ditunda selama pointer tindakan aktif, diterapkan setelah click/cancel atau fallback200ms setelah pointerup. Tidak mengubah keputusan posisi bottomnav saat mengetik, breakpoint, safearea, pinchzoom atau aturan bisnis. Bukti sebelum/sesudah dan regresi lintas engine dicatat pada laporan prepilot; hasil engine tetap terpisah dari iPhone fisik.
+
+## DEC-050 — Hentikan fokus performa, 2026-10-14
+
+Pengguna meminta "udah jangan fokus performa, udah mau limit ini". Benchmark dan optimasi tambahan dihentikan. Hasil yang sudah diukur dipertahankan; target yang belum terpenuhi tetap tercatat sebagai Backlog PP-PERF-001, tidak dinyatakan lulus. Lanjut performa hanya bila pengguna meminta kembali. Perapian dokumentasi/handoff hasil prepilot yang sudah tersedia tetap diselesaikan.
+
+A-029: OPcache bawaan PHP portable diaktifkan pada proses HTTP dengan timestamp validation aktif/revalidate_freq0 setelah QA; bukan instalasi, penggantian stack, cache data bisnis, atau pengurangan kekuatan password. Worker/scheduler/DB tidak diubah saat aktivasi HTTP.
+
+## DEC-051 — Password sederhana peserta prepilot lokal, 2026-10-14
+
+Pengguna secara eksplisit meminta password bersama yang sederhana untuk mencoba prepilot. Perubahan hanya pada 24 akun peserta database lokal ut_portal_prepilot_adm: 23 akun `.demo` dan `it_pic.prepilot`. Nilai tersimpan hanya pada konfigurasi/katalog ignored. Sesi peserta lama dicabut; audit mencatat perubahan tanpa password/hash. Superadmin/Developer tetap memakai kredensial khusus dan wajib mengganti password awal. Demo lama, QA, hak akses dan data operasional tidak direset. Validasi perubahan password aplikasi tetap minimal12 karakter; ini pengecualian fixture lokal, bukan perubahan policy akun riil. Permintaan terbaru mengatasi larangan reset tanpa permintaan dalam kontinuitas, tetapi tidak mengizinkan pengulangan pada sesi berikutnya.
+
+Backup terenkripsi dibuat sebelum perubahan. Verifikasi24hash dan nol sesi lama lulus; hash akun sistem serta jumlah record operasional/feedback tetap. Login ADH, beranda terautentikasi dan logout lulus pada localhost8000 dan Wi-Fi8002. Pemeriksaan HTTP dijalankan dari laptop ini, bukan klaim koneksi perangkat lain/UAT.
+
+## DEC-052 — Feedback lebih ringkas dan responsif, 2026-10-14
+
+Pengguna meminta perbaikan wrap/padding Feedback & Bug, menghapus pencarian dari antarmuka, dan warna yang berbeda untuk setiap status. Filter jenis/pelapor/halaman serta pagination dipertahankan. Formulir peserta berisi Jenis, Judul, dropdown Halaman/modul yang disediakan portal, Uraian, Hasil yang diharapkan dan screenshot opsional. Kode skenario, langkah reproduksi dan hasil aktual tidak lagi menjadi isian peserta. Harapan wajib untuk Bug; opsional untuk Ide/Lainnya dan tetap disimpan bila diisi. Ini menggantikan bagian formulir FB-002/DEC-049/rencana19 yang mewajibkan langkah/aktual.
+
+Dropdown memakai katalog modul server termasuk Lainnya; validasi menolak modul baru di luar katalog. Modul lama tetap boleh dipertahankan saat mengedit laporan yang sudah ada. Kolom legacy/history/ekspor dan laporan audit tidak dihapus; metadata lama yang tersedia dapat dibaca melalui Informasi lainnya. API pencarian lama tetap kompatibel meskipun kontrolnya dihapus. Warna status berfungsi pada tab dan badge daftar/kartu/detail untuk kedua tema, dengan label teks serta penanda pilihan aktif. Geometry feedback terpusat adaptive.css, breakpoint kartu berdasarkan760contentpx tetap. Hak akses/idempotensi/revision/privasi bukti tidak berubah.
+
+## DEC-053 — Notifikasi, register bersama dan pos, 2026-10-15
+
+Pengguna menyetujui implementasi rencana notifikasi/kendaraan/register/pos. [Rencana20](20-notifications-letters-gate-plan.md) merupakan sumber keputusan terbaru, menggantikan izin otomatis holder dan prototipe surat pada bagian terkait keputusan lama. Kendaraan official/holder di luar layanan portal; histori tidak dihapus dan tidak dikonversi menjadi bersama. Secretary memperoleh capability manage_letters secara eksplisit, ADH/head membaca. Nomor manual dengan register PostgreSQL, koreksi/void berhistori; sinkronisasi belum ditetapkan.
+
+Email baru hanya untuk akun IT Officer uji, Gmail sender/Outlook recipient yang disetujui; konfigurasi rahasia ignored, App Password wajib tersedia sebelum aktivasi. Per kanal ada antrean/accepted/failed/unknown; hasil SMTP tidak pasti tidak diulang otomatis. Native laptop opt-in per akun/browser pada konteks aman, portal tetap terbuka; HTTP LAN mendapat notifikasi web. Cursor tidak terbatas sepuluh, klaim lintas tab atomik.
+
+Pos namespace gate memakai perangkat terdaftar dan shift PIN personal enam digit, bukan login portal. Maksimal12jam/inaktivitas15menit, pencabutan diaudit. QR/kode90detik sekali pakai memerlukan pemeriksaan server dan konfirmasi plat/pengemudi yang sama dengan peminjam. Approval boleh berulang keluar-masuk pada hari WIB yang sama; masuk hanya mengubah posisi fisik, bukan tanggung jawab. Posisi awal unknown; transfer borrower saat outside ditolak. Pembatalan/pencabutan izin mempertahankan approval asli. Operasional menunggu HTTPS tepercaya, posisi awal dan SOP; HTTP hanya simulasi. Perilaku fisik di luar pencatatan tidak dijamin tanpa palang/sensor.
+
+A-030: QR menggunakan pustaka qrcode dan pemindai @zxing/browser dengan input kode manual. Ini dependency antarmuka dalam stack sekarang, bukan penggantian stack. Semua klaim verifikasi dicatat setelah tes; pengiriman Outlook/perangkat fisik/OS merupakan bukti terpisah.
+
+
+### Hasil penerapan DEC-053 — 2026-10-16
+
+Implementasi teknis/prepilot terverifikasi sebagaimana [laporan](verification-notifications-letters-gate-2026-10-16.md). Migrasi dan klasifikasi hanya prepilot/QA; peninjauan otomatis menolak perluasan ke demo lama dan tindakan itu tidak dijalankan. Demo tetap tersimpan dengan guard kompatibilitas runtime. Peninjauan juga menolak login otomatis HTTP LAN karena kredensial tanpa enkripsi; smoke autentikasi memakai localhost, LAN hanya endpoint publik. Email nyata menunggu App Password, tidak memakai password Gmail biasa. Konflik koreksi surat mempertahankan isian dengan pemuatan versi baru eksplisit. Tidak mengklaim TLS/posisi/petugas/OS/Outlook/UAT fisik selesai.
+
+
+## DEC-054 — Password bersama seluruh fixture prepilot, 2026-10-16
+
+Pengguna secara eksplisit meminta seluruh akun .demo dan .prepilot memakai password sederhana yang sama dan tidak dipaksa menggantinya. Lingkup adalah26akun fixture database prepilot aktif, termasuk Superadmin/Developer, menggantikan pengecualian akun sistem pada DEC-051 serta kewajiban ganti password awal fixture pada DEC-049. Nilai hanya disimpan di konfigurasi/katalog ignored, tidak pada MD/Git. must_change_password=false khusus akun fixture yang ditargetkan, sesi lama dan remember token dicabut, audit tanpa secret. Hak akses dan perlindungan Superadmin terakhir tidak berubah. Validasi minimal12 dan kewajiban password awal untuk akun riil/baru tetap; bukan perubahan policy produksi. Demo database lama dan QA tidak diubah.
+
+Backup terenkripsi sebelum perubahan: .runtime/prepilot-adm/backups/ut_portal_prepilot_adm-1792107699994. Hash26akun diverifikasi, digest identitas/hak dan16tabel bisnis tetap, sesi lama nol sebelum smoke. Login/logout localhost ADH/IT Officer/Superadmin/Developer lulus tanpa redirect ganti password. Laporan lokal ignored password-unification-verification.json dan password-login-verification.json. Tidak mengulang seed/reset/password pada sesi berikutnya kecuali pengguna meminta lagi.
+
+
+## DEC-055 — Ukuran teks per akun, 2026-10-19
+
+Pengguna menyetujui [rencana21](21-font-size-plan.md): Personalisasi menyediakan Small90%, Medium ukuran sekarang/default, Large120%. Dalam klarifikasi pengguna memilih mengikuti akun dan Large20% lebih besar. Kontrol hanya Personalisasi dengan preview dan radio keyboard; seluruh tipografi portal mengikuti token rem, tanpa zoom/transform. Small mempertahankan ukuran dasar<=12 dan membatasi lainnya minimum12; input minimum16 dan kontrol utama44. Logo/gambar/ikon/QR/template email/ekspor tidak diubah skalanya.
+
+font_size disimpan additive pada users/cookie, autentikasi membaca akun; login dan gate membaca browser cookie atau Medium. Gate tidak mengambil preferensi font dari akun portal yang kebetulan login pada browser tersebut. PATCH /preferences tetap kompatibel klien lama dengan field opsional yang tidak menghapus pilihan; respons memuat nilai lengkap. Simpan berurutan, rollback gagal dan isolasi respons/pergantian akun. Verifikasi dan backup wajib sebelum migrasi prepilot; tidak reset/seed/password/data atau memperluas demo lama.
+
+
+### Verifikasi/aktivasi DEC-055 — 2026-10-19
+
+Implementasi dan prepilot terverifikasi sebagaimana [laporan](verification-font-size-2026-10-19.md).150backend/1720assertions,11frontend/TS/build/Pint, Chromium8+final3, WebKit7skenario berlaku+1Safari melalui rerun dan1Chrome-onlyskip;2910layout tiapengine. Backuprestore31tablecounts/15hash sebelum migrasi;17legacydigests tetap. Font aktifMediumdefault, akun/password tidak reset. Preview8000/Wi-Fi136:8002 final. NativeChromezoom200 diuji, text enlargementWebKit dicatat terpisah; physical/UAT belum.
+
+## DEC-056 — Penyempurnaan UX seluruh portal, 2026-10-21
+
+Pengguna menyetujui [rencana22](22-portal-ux-enhancement-plan.md): korporat bersih, beranda berorientasi pekerjaan, menu kelompok, form sesuai panjang. UX-013..018 memperluas RESP-001..004 dan keputusan DEC-044/045/048/052/053/055 tanpa mengubah policy bisnis. Medium memakai hierarki semantik baru, faktor90/100/120 tetap. Konfirmasi aplikasi memakai dialog bersama; reload/tutup tab tetap native. Konteks kembali internal per tab/akun; peran tidak menambah kewenangan. Tanpa migrasi/reset/password/benchmark atau integrasi baru. Verifikasi implementasi dicatat setelah pengujian.
+
+
+### Verifikasi dan aktivasi DEC-056 — 2026-10-21
+
+UX-013–018 terimplementasi sesuai rencana22. Backend152/1771, concurrency10/50, subset view/preferensi12/195, frontend11/TS/Pint/build+graph lulus. Chromium43 unik dan WebKit41 berlaku lulus melalui run/rerun, dua Chromium-only skip WebKit; final13/13 dan6/6. Matriks2910+540 per engine lulus. Preview8000/Wi-Fi192.168.100.50:8002 current; auth localhost/public LAN terpisah lulus. Tanpa migrasi/reset/seed/password/benchmark; physical/UAT/Firefox/Outlook/OS nyata belum. [Verifikasi](verification-portal-ux-2026-10-21.md) Perbaikan recovery memakai retry manual terikat manifest/import map dan shared module graph agar bootstrap/context tidak ganda; ini correctness, bukan optimasi performa. DEC-044/045/048/052/053/055 tetap berlaku.
+
+## DEC-057 — Register nomor surat keluar, 2026-10-22
+
+Pengguna menyetujui [rencana23](23-outgoing-letter-register-plan.md). Form portal mandiri, semua login membuat/membaca milik sendiri, Secretary seluruh data+koreksi/batal, ADH seluruh data baca. Head lain dan Superadmin tidak mempunyai bypass khusus surat; capability manage_letters legacy bukan penentu akses modul ini. Nama pemohon tidak menentukan owner.
+Nomor JENIS/URUT/1300-A/TAHUN, global lintas jenis/departemen, tahun dari tanggal surat, penghitung tahunan0 menghasilkan pertama1. Jenis LUT/MEMO/SK/SP/SD; departemen ADM/PARTS/SERVICE/OTHERS. Nomor/jenis/tahun terbit tetap; salah dibatalkan lalu baru, nomor batal tidak dipakai ulang. Legacy/histori dipertahankan, tanpa Google Form/integrasi/impor.
+[Verifikasi](verification-outgoing-letter-register-2026-10-22.md): backend157/1965+subset7/258, concurrency11/55, frontend11/TS/Pint/buildgraph, Chromium6+finalmatrix1 dan WebKit6,336layout/engine, smoke localhost3role dan publikLAN lulus. Backuprestore31counts/15files sebelum migrasi000012,10fingerprint tabel tetap.8000/Wi-Fi50:8002 aktif; fisik/UAT belum. Menggantikan bagian surat DEC-053; aturan modul lain tetap.
+
+## DEC-058 — Jarak portal, tabel adaptif dan daftar surat ADH, 2026-10-22
+
+Pengguna menyetujui [rencana24](24-spacing-dashboard-plan.md). Perapian inset16/24px, pemisah panel24px/label8px/history16px dan kelompok tombol gap12px berlaku melalui geometry bersama. Tabel surat tidak lagi1580px/kolom tetap; kategori kolom membatasi pembungkus isi tanpa menyembunyikan data. Dashboard ADH mendapat5surat terbaru termasuk batal, minimum props baca; head lain tidak menerima daftar lintas akun. Secretary prepilot secretary.demo diubah terarah menjadi Amanda Regita Fatris, tanpa perubahan password/hak/ID/snapshot atau demo lama. DEC-057 dan aturan transaksi tetap. Hasil/batas pada laporan verifikasi setelah pemeriksaan.
+
+### Verifikasi DEC-058 — 2026-10-23
+
+Implementasi/aktivasi lulus dengan [hasil dan batas](verification-spacing-dashboard-2026-10-22.md). Backend47/609,frontend11/TS/Pint/buildgraph,Chromium2+3+1rerun/WebKit6. Backuprestore31counts/15hash sebelum rename,13tabeldata dan akunlain tetap. UAT/perangkat fisik belum; tidak migrasi/reset/password/benchmark.
+
+## DEC-059 — Halaman depan dan empat layanan tanpa akun, 2026-11-20
+
+Pengguna memilih kartu geser, verifikasi melalui kode ke Gmail atau email kantor, nama dan NRP sebagai isian universal, serta Wi-Fi kantor untuk prepilot. Pegawai dapat mengajukan tanpa akun. Pencocokan kartu pegawai dan NRP kendaraan dilakukan di pos saat keluar. Kepemilikan pengajuan publik berasal dari email yang telah diverifikasi dan identitas yang disimpan pada transaksi. Email dan NRP tidak memberikan akses akun internal.
+
+PUB-001 mencakup halaman depan dan pencarian. PUB-002 mencakup verifikasi, daftar milik pemohon, draft, lampiran, dan penanganan lintas peran. PUB-003 mencakup kendaraan bersama dan pos bagi pemohon tanpa akun serta tindak lanjut email. Empat layanan memakai antrean yang sudah tersedia. Feedback publik hanya terlihat bagi pemohon dan pengelola. Layanan lain tetap mengikuti akses portal. [Alur dan operasional](25-public-services.md).
+
+Penyempurnaan PUB-001 mengikuti komposisi referensi pengguna. Kartu tetap tampil selama animasi dan berpindah seperti pilihan karakter. Klik kartu kanan atau panah kanan menggeser kartu tengah ke kiri dan kartu kanan ke tengah. Sapuan dan keyboard tersedia. Reduce Motion menerapkan pergantian langsung. [Verifikasi](verification-public-services-2026-11-20.md).
+
+Revisi visual PUB-001 memperbesar kartu aktif dan menghilangkan bayangan kartu belakang. Kontrol bawah berisi titik terpusat dan tautan cek pengajuan. Panah keyboard berlaku pada halaman depan di luar kolom isian. Form publik dan detail memakai tema yang sama. Login yang berhasil membuka intro bermerek UT selama sekitar 3,65 detik sebelum menampilkan halaman yang dituju. [Perilaku](25-public-services.md).
+
+Arahan terbaru PUB-001/PUB-002. Desktop memakai delapan posisi dengan kartu solid, dan HP memakai kisi heksagonal yang dapat digeser. Halaman publik mengikuti tinggi layar dengan area gulir di panel formulir yang panjang. Intro sekitar 3,65 detik berlaku pada muat atau muat ulang publik dan pemilihan Sign In. Login berhasil langsung menuju halaman semula. Emblem UT, wordmark United Tractors dan member of ASTRA disusun vertikal. Gunakan jargon pengguna, efek acak cincin konsentris atau ripple, serta bar tanpa persentase yang menunggu halaman masuk siap. Tombol simulasi mengisi NRP fiktif berawalan nol dan email `@example.test`. Syarat HTTPS serta pengirim sah untuk email nyata tetap berlaku. [Perilaku](25-public-services.md).
+
+## DEC-060 — Adopsi standar UI/UX Beril, 2026-11-23
+
+Pengguna memilih standar proyek yang portabel, audit yang mendahului perubahan antarmuka, dan snapshot lokal sebagai titik pemulihan karena repo belum mempunyai commit. `AGENTS.md` menunjuk standar Beril di panduan produk. Persetujuan tahap ini mencakup audit dan dokumentasi. Pengguna memilih temuan yang akan diterapkan pada tahap berikutnya. Untuk tiap kelompok perubahan yang disetujui, siapkan snapshot berkas sasaran dan salinan build sebelum peralihan preview. Keputusan modul dan ID kebutuhan yang sudah berlaku tetap menjadi acuan. [Standar](01-product-and-ux.md#standar-uiux-beril) · [Audit](verification-beril-ui-ux-2026-11-23.md).
+
+## DEC-061 — Palet Family Gathering dan pemilih layanan publik, 2026-11-23
+
+Pengguna memilih palet navy Family Gathering untuk seluruh alur publik, simbol sederhana pada HP, dan ilustrasi yang disediakan pengguna pada desktop. PUB-001 memakai gugus tujuh ikon bulat dengan empat layanan yang langsung tersedia. Geser mengubah pilihan pusat dan ketuk membuka layanan. Carousel desktop mempertahankan delapan posisi, tombol panah keyboard, titik indikator, dan tautan pelacakan. Muka kartu dipilih dari sudutnya agar judul tetap terbaca di WebKit. Palet yang sama berlaku pada intro, login, identitas, formulir, bukti, dan pelacakan. PUB-002 dan PUB-003 memakai sesi dan pemeriksaan server dari DEC-059. [Panduan](25-public-services.md) · [Verifikasi](verification-public-redesign-2026-11-23.md).
+
+
+## DEC-062 - Pengajuan Surat Tugas V4, 2026-11-25
+ST-001 mengikuti spesifikasi V4. Grant OTP untuk ST terikat master dan cakupan layanan. Hierarki tersimpan per pengajuan. Cashier memantau cabang dan mengonfirmasi pemrosesan eksternal sebelum kas keluar. Satu jadwal pengingat aktif mewarisi usia asli dan menggunakan frekuensi tercepat dari usia serta kedekatan keberangkatan. Gerbang sampai 72 jam menggunakan kalender kerja, lalu 07.00–21.00 WIB. PDF berukuran A6 mengikuti MediaBox scan sumber. [Panduan](26-pengajuan-surat-tugas.md)
+
+Pembaruan 26 November 2026. Pengguna memilih satu portal prepilot pada port 8000 untuk pengajuan publik, persetujuan, dan Cashier. Master simulasi ditautkan ke ID pengguna `.demo` yang sudah ada. Rute mekanik memakai Supervisor Service yang tersedia di prepilot, lalu SDH dan ADH. Cashier masuk dengan akun portal yang sama seperti modul lain. Kode pemohon menggunakan simulasi `@example.test` pada uji lokal. Data dan persyaratan aktivasi resmi mengikuti Q-019. [Panduan uji](st-local-runbook.md).
+
+
+## DEC-063 - Nama petugas Surat Tugas di prepilot, 2026-12-08
+Atas permintaan eksplisit pengguna untuk demo kepada Cashier, nama tampil tiga akun prepilot diganti: `supervisor.demo` Eko Purnomo menjadi Waston, `sdh.demo` Aditya Wibowo menjadi Abdul Muid, dan `cashier.demo` Siska Amelia menjadi Ocha. ADH tetap Ega. Perubahan berlaku pada `users.name` dan `st_people.name`; ID login, password, hak, rute, dan transaksi lain tetap. Cadangan baris sebelum perubahan tersimpan di `.runtime/prepilot-adm/backup-before-rename-20261208.sql` dan katalog ignored diperbarui. Mengikuti preseden DEC-058, `FixtureCatalog` dan fixture lab ST tidak diubah, sehingga `portal:refresh-fixtures --apply` akan mengembalikan nama awal. Jangan mengulang rename tanpa permintaan baru.
+
+Koreksi 8 Desember 2026. Pengguna mengoreksi nama SDH: `sdh.demo` menjadi Edy, menggantikan Abdul Muid. Belum ada snapshot `st_steps` yang memuat nama Abdul Muid, sehingga hanya `users.name`, `st_people.name`, dan katalog ignored yang diubah.
+
+## DEC-064 - Sesi pemohon terpisah dari logout petugas dan batas kode simulasi, 2026-12-08
+Atas laporan pengguna saat demo dua tab (pemohon Wahyu di satu tab, SPV/SDH/ADH bergantian di tab lain), sesi pemohon tidak lagi berakhir karena logout petugas: `AuthController::logout` tetap meng-invalidate sesi, lalu mengembalikan `public_grant`, `st_grant`, `public_challenge`, dan `public_return`. Pemohon mengakhiri sesinya sendiri lewat **Akhiri sesi**; sebaliknya **Akhiri sesi** pemohon sejak awal tidak mengeluarkan petugas. Satu verifikasi email membuka kedua pelacak: verifikasi umum juga memberi `st_grant` lacak (profile=false) bila email cocok dengan `st_people` aktif, dan verifikasi Surat Tugas juga memberi `public_grant`. Pengajuan Surat Tugas baru tetap mewajibkan verifikasi nama, NRP, dan email. Beranda `/` hanya mengalihkan petugas ke `/home` bila tidak ada sesi pemohon aktif dan pengunjung tidak datang dari halaman `/public/*`.
+
+Atas permintaan eksplisit pengguna untuk pengujian dan prepilot, batas kode (`public-email` 3/10 menit, jeda Surat Tugas 60 detik, throttle rute `public-code` 12/10 menit dan `public-verify` 30/10 menit) tidak berlaku untuk email fiktif `@example.test` selama `APP_ENV` local/testing dan `PORTAL_PUBLIC_SIMULATION=true`. Email nyata dan staging/production tetap memakai batas yang sama. Pengalihan server yang sebelumnya senyap kini membawa flash `notice` yang ditampilkan sebagai modal satu kali (`FlashNotice`), saat ini untuk sesi pemohon berakhir dan sesi lacak yang dipakai untuk mengajukan.
+
+## DEC-065 - Tema dasbor Venus dan Dashdark, 2026-12-08
+Atas permintaan pengguna, tampilan setelah login dan formulir publik tanpa login mengadopsi gaya dua file Figma Community: "Venus Dashboard Builder 2021" untuk tema terang dan "Free Dark Admin Dashboards" (Dashdark X) untuk tema gelap. Kuning UT tetap aksen merek pada tombol utama, menu aktif, dan kartu sorotan; ungu/indigo referensi hanya dipakai sebagai warna data grafik. Font tetap Segoe UI karena font web referensi memerlukan dependensi baru. Lapisan visual berada di `resources/css/theme.css` (warna, permukaan, radius kartu 18px, kontrol 10px, bayangan); geometri tetap di `adaptive.css` dan ukuran teks di `typography.css`. Palet publik DEC-061 diselaraskan dengan nilai Dashdark. Beranda mendapat baris KPI dari data yang sudah ada (menunggu Anda, belum dibaca, pengajuan kendaraan, laporan terbuka) menggantikan baris tombol progres; dashboard ADM memakai cincin kondisi kendaraan dari jumlah unit nyata. Keputusan ini menggantikan nilai warna dan radius DEC-060 pada [standar](01-product-and-ux.md#standar-uiux-beril); aturan aksesibilitas, kontras, dan bukti tetap berlaku.
+
+## DEC-066 - Intro singkat, skeleton, dan hierarki data, 2026-12-08
+Atas permintaan pengguna untuk mengaudit seluruh portal ([Rencana27](27-ux-audit-plan.md)), intro merek menjadi momen singkat: logo, cincin kuning yang tergambar sekali, wordmark, dan jargon tampil sekitar 0,9 detik lalu memudar 0,32 detik. Intro paling banyak sekali per 12 jam per browser pada halaman publik dan login, dapat dilewati dengan klik, sentuhan, atau tombol apa pun, tidak diputar saat memilih **Sign In**, dan tidak tampil dengan *reduced motion*. Bar progres dan efek acak dihapus. Ketentuan intro 3,65 detik pada [standar](01-product-and-ux.md#standar-uiux-beril) dan [layanan publik](25-public-services.md) diganti. Layar boot server sudah berbentuk halaman yang dimuat: komposisi merek statis untuk halaman publik, kerangka sidebar dan skeleton konten untuk halaman setelah login. Navigasi di dalam aplikasi langsung memindahkan menu aktif dan menampilkan skeleton sesuai bentuk halaman (kartu, daftar, detail, formulir) bila halaman belum datang dalam 300 ms; halaman lama tetap ter-mount dan reload parsial tidak memicu skeleton. Hierarki data mengikuti urutan pertanyaan pengguna: yang menunggu sekarang, yang sedang berjalan, lalu rujukan. Beranda menampilkan pintasan sebagai chip dan layanan sebagai daftar ringkas; dashboard ADM memakai daftar ringkas untuk pengajuan kendaraan dan laporan berjalan. Eyebrow memakai huruf kalimat, antrean petugas `/st/tasks` bernama **Antrean Surat Tugas**, dan login desktop memakai satu kanvas dengan tautan kembali ke layanan. Fase 2 dan 3 Rencana27 menunggu keputusan pengguna.
+
+Lanjutan 9 Desember 2026. Atas arahan pengguna agar jarak konsisten dan masuk akal serta tidak terlalu banyak garis pemisah, skala jarak 4/8/12/16/24/32 px dipakai di atas token DEC-058. Garis hanya dipertahankan untuk baris yang dibaca lintas kolom (tabel, checklist, baris admin) atau tepi tempat isi bergulir di bawah area tetap (kepala/kaki modal, navigasi bawah). Daftar dashboard, riwayat (kini jarak 24 px), notifikasi, bagian formulir, identitas akun, sidebar, dan footer dipisahkan dengan ruang; notifikasi belum dibaca memakai latar lembut dan titik, bukan bingkai dan garis samping. Celah kontrol header kembali 12 px sesuai DEC-058. Skeleton navigasi tidak lagi menggulir ke atas: tinggi konten ditahan dan skeleton digambar pada posisi baca, sehingga Back tetap memulihkan posisi daftar. Carousel desktop tetap delapan posisi, tetapi layanan dipetakan dari jarak ke pilihan sehingga lima posisi yang terlihat selalu menampilkan lima layanan berbeda dalam urutan tetap. Sebelumnya, dengan lima layanan, Feedback dan Temuan tampil ganda sementara Pinjam Kendaraan dan Surat Tugas tersembunyi. Intro kini hanya diputar pada halaman depan layanan (`/`): membuka `/login` atau tautan langsung ke formulir dan pelacakan publik menampilkan halaman tujuan tanpa intro, karena intro yang menutup formulir membuat isian pertama hilang. Sidebar didesain ulang atas permintaan pengguna: permukaan sendiri tanpa garis tepi, navigasi kerja di atas dan utilitas (Feedback & Bug, Notifikasi, Akun, Keluar) di bawah, item 44 px dengan jarak 4 px, judul grup 12 px, serta menu aktif berupa latar lembut dan ikon aksen tanpa garis samping. Teks merek berulang dihapus: footer "United Tractors · Cabang Palembang / Portal Operasional Internal" di setiap halaman, eyebrow "UT Palembang" di Beranda, dan eyebrow login; identitas cabang cukup sekali di bawah logo.

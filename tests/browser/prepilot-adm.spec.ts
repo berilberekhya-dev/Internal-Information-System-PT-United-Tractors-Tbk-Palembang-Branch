@@ -1,0 +1,71 @@
+import {answerDiscard} from './helpers/portal-actions';
+import {test,expect,type Page} from '@playwright/test';
+import {chooseTheme,chooseLocale} from './helpers/preferences';
+
+async function visit(page:Page,path:string){await page.waitForLoadState('networkidle');await page.goto(path);await page.waitForLoadState('networkidle');}
+const roles=['adh','secretary','cashier','ga_officer','ga_maintenance','it_officer','ar_officer','security'];
+async function login(page:Page,id:string){await visit(page,'/login');await chooseLocale(page,'id');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(id);await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/home');await chooseLocale(page,'id');}
+async function feedback(page:Page,type='idea'){
+ await visit(page,'/feedback/create');await page.getByLabel('Jenis',{exact:true}).focus();await page.getByLabel('Jenis',{exact:true}).selectOption(type);
+ if(type!=='bug')await expect(page.getByLabel('Langkah reproduksi')).toHaveCount(0);
+ await page.getByLabel('Judul',{exact:true}).fill('QA feedback '+Date.now());await page.getByLabel('Halaman / modul',{exact:true}).selectOption('/services');
+ await page.getByLabel('Uraian',{exact:true}).fill('Masukan fiktif untuk pengujian prepilot.');
+ if(type==='bug'){await page.getByLabel('Hasil yang diharapkan').fill('Halaman layanan terbuka');}
+ await page.getByLabel('Screenshot (opsional)').setInputFiles('storage/app/demo-evidence.jpg');await page.getByRole('button',{name:'Kirim feedback',exact:true}).click();await page.waitForURL(/\/feedback\/\d+$/);return new URL(page.url()).pathname;
+}
+for(const role of roles)test('ADM '+role+' uses services, ticket, feedback, discussion and permission boundaries',async({page})=>{
+ test.setTimeout(90000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:390,height:844});await login(page,role+'.demo');
+ await visit(page,'/services');await expect(page.getByRole('heading',{name:'Feedback & Bug',exact:true})).toBeVisible();
+ await visit(page,'/cases/create?kind=it');await page.getByLabel('Judul',{exact:true}).fill('ADM '+role+' '+Date.now());await page.getByLabel('Deskripsi',{exact:true}).fill('Kendala IT saat simulasi browser ADM.');await page.getByLabel('Jenis Perangkat',{exact:true}).focus();await page.getByLabel('Jenis Perangkat',{exact:true}).selectOption('PC');await page.getByRole('button',{name:/^(Kirim laporan|Kirim tiket IT)$/}).click();await page.waitForURL(/\/cases\/\d+$/);
+ const url=await feedback(page);await expect(page.getByRole('heading',{name:'Laporan',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Tindak lanjut',exact:true})).toHaveCount(0);
+ await page.getByLabel('Komentar / hasil pengujian').fill('Sudah dicoba dari role '+role);await page.getByRole('button',{name:'Kirim komentar',exact:true}).click();await expect(page.getByText('Sudah dicoba dari role '+role,{exact:true})).toBeVisible();
+ await visit(page,'/feedback');await expect(page.getByLabel('Cari feedback')).toHaveCount(0);await page.getByLabel('Jenis',{exact:true}).selectOption('idea');await page.waitForLoadState('networkidle');await expect(page.locator('.record-card').first()).toBeVisible();
+ for(const path of ['/assets?scope=mine','/stocktakes','/information','/showcase','/settings','/profile','/vehicles']){await visit(page,path);await expect(page.locator('#main-content')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
+ await visit(page,url);expect(errors).toEqual([]);
+});
+
+test('feedback manager lifecycle, participant discussion, archive and both exports',async({browser})=>{
+ test.setTimeout(90000);const reporter=await browser.newPage(),manager=await browser.newPage(),reader=await browser.newPage();await login(reporter,'ar_officer.demo');const url=await feedback(reporter,'bug');
+ await reporter.getByRole('link',{name:'Edit feedback',exact:true}).click();await reporter.getByLabel('Uraian',{exact:true}).fill('Uraian yang diperbarui selama Backlog.');await reporter.getByRole('button',{name:'Simpan perubahan',exact:true}).click();await reporter.waitForURL('**'+url);await expect(reporter.getByText('Uraian yang diperbarui selama Backlog.',{exact:true})).toBeVisible();
+ await login(reader,'cashier.demo');await reader.goto(url);await reader.getByLabel('Komentar / hasil pengujian').fill('Saya mengonfirmasi kendala yang sama.');await reader.getByLabel('Screenshot (opsional)').setInputFiles('storage/app/demo-evidence.jpg');await reader.getByRole('button',{name:'Kirim komentar',exact:true}).click();await expect(reader.getByText('Saya mengonfirmasi kendala yang sama.',{exact:true})).toBeVisible();
+ await login(manager,'developer.prepilot');await manager.goto(url);
+ for(const status of ['in_progress','dev_done','ready_for_test','closed','blocked','re_open']){await manager.getByLabel('Status',{exact:true}).focus();await manager.getByLabel('Status',{exact:true}).selectOption(status);await manager.getByLabel('Alasan / ringkasan perbaikan / cara menguji').fill('Catatan pengelola: perbaikan dan cara uji '+status);await manager.getByRole('button',{name:'Simpan status',exact:true}).click();await expect(manager.getByLabel('Alasan / ringkasan perbaikan / cara menguji')).toHaveValue('');}
+ for(const format of ['md','csv']){const response=await manager.request.get('/feedback/export?format='+format);expect(response.status()).toBe(200);expect(await response.text()).toContain('QA feedback');}
+ await manager.getByLabel('Alasan / ringkasan perbaikan / cara menguji').fill('Arsip laporan yang telah diperiksa');await manager.getByRole('button',{name:'Arsipkan laporan',exact:true}).click();await expect(manager.locator('.inline-warning').filter({hasText:'Laporan diarsipkan'})).toBeVisible();
+ await reader.goto(url);await expect(reader.getByRole('heading',{name:'Akses terbatas'})).toBeVisible();
+ await manager.getByLabel('Alasan / ringkasan perbaikan / cara menguji').fill('Laporan dipulihkan untuk uji ulang');await manager.getByRole('button',{name:'Pulihkan laporan',exact:true}).click();await expect(manager.locator('.inline-warning').filter({hasText:'Laporan diarsipkan'})).toHaveCount(0);await reader.goto(url);await expect(reader.getByText('Saya mengonfirmasi kendala yang sama.',{exact:true})).toBeVisible();
+ await reporter.close();await manager.close();await reader.close();
+});
+
+test('feedback layouts fit all required widths, themes and languages',async({page})=>{
+ test.setTimeout(360000);await login(page,'developer.prepilot');const url=await feedback(page,'other');
+ for(const locale of ['id','en'] as const)for(const theme of ['light','dark'] as const){await chooseLocale(page,locale);await chooseTheme(page,theme);for(const path of ['/feedback','/feedback/create',url]){await visit(page,path);for(const width of [320,360,375,390,412,430,600,759,760,768,820,1023,1024,1366,1920]){await page.setViewportSize({width,height:width>=760?800:844});await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),locale+' '+theme+' '+width+' '+path).toBe(true);}}}
+ await visit(page,'/feedback');await expect(page.getByLabel('Cari feedback')).toHaveCount(0);const colors=await page.locator('.feedback-status-tabs [data-status]').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).backgroundColor));expect(new Set(colors).size).toBe(7);await page.setViewportSize({width:820,height:390});await visit(page,url);await expect(page.locator('#main-content')).toBeVisible();await chooseLocale(page,'id');await chooseTheme(page,'light');await page.setViewportSize({width:390,height:844});await expect(page.locator('.topbar-left .ut-mark')).toHaveAttribute('src','/branding/ut-icon.png');await page.locator('.topbar-left .ut-mark').evaluate((img:HTMLImageElement)=>img.decode());await page.screenshot({path:'work/prepilot-feedback-phone.png',fullPage:true});
+});
+
+test('feedback validation and connection failure keep inputs, screenshots and submission key',async({page})=>{
+ await login(page,'ar_officer.demo');await visit(page,'/feedback/create');await page.getByRole('button',{name:'Kirim feedback',exact:true}).click();await expect(page.getByRole('alert').first()).toBeVisible();
+ await expect(page.getByLabel('Kode skenario (opsional)')).toHaveCount(0);await expect(page.getByLabel('Hasil aktual')).toHaveCount(0);await expect(page.getByLabel('Halaman / modul',{exact:true})).toHaveJSProperty('tagName','SELECT');await page.getByLabel('Jenis',{exact:true}).focus();await page.getByLabel('Jenis',{exact:true}).selectOption('idea');await expect(page.getByLabel('Langkah reproduksi')).toHaveCount(0);await expect(page.getByLabel('Hasil yang diharapkan')).toBeVisible();await page.getByLabel('Judul',{exact:true}).fill('Retry feedback '+Date.now());await page.getByLabel('Halaman / modul',{exact:true}).selectOption('/services');await page.getByLabel('Uraian',{exact:true}).fill('Isian harus tetap tersedia saat koneksi gagal.');await page.getByLabel('Screenshot (opsional)').setInputFiles('storage/app/demo-evidence.jpg');
+ await page.route('**/feedback',route=>route.request().method()==='POST'?route.abort('failed'):route.continue());await page.getByRole('button',{name:'Kirim feedback',exact:true}).click();await expect(page.getByRole('button',{name:'Kirim feedback',exact:true})).toBeEnabled();await expect(page.getByLabel('Uraian',{exact:true})).toHaveValue('Isian harus tetap tersedia saat koneksi gagal.');await expect(page.locator('.feedback-photos img')).toHaveCount(1);await page.unroute('**/feedback');
+ await page.getByRole('button',{name:'Kirim feedback',exact:true}).click();await page.waitForURL(/\/feedback\/\d+$/);await expect(page.getByText('Isian harus tetap tersedia saat koneksi gagal.',{exact:true})).toBeVisible();
+});
+
+test('Superadmin creates and edits master assets while Developer cannot enter administration',async({browser})=>{
+ const page=await browser.newPage();await login(page,'superadmin.prepilot');await visit(page,'/assets?scope=manage&editor=asset');
+ const number='PP-UI-'+Date.now();await page.getByLabel('Nomor aset',{exact:true}).fill(number);await page.getByLabel('Serial number',{exact:true}).fill(number+'-SN');await page.getByLabel('Merek',{exact:true}).fill('Perangkat fiktif');await page.getByLabel('Lokasi',{exact:true}).fill('ADM');await page.getByLabel('PIC UT (wajib)').selectOption({label:'Irawan'});await page.getByRole('button',{name:'Simpan perangkat',exact:true}).click();await page.waitForURL(/\/assets\?scope=manage$/);await page.getByLabel('Cari aset atau pengguna').fill(number);await page.getByRole('button',{name:'Cari',exact:true}).first().click();await page.getByRole('button',{name:'Edit '+number,exact:true}).click();await page.getByLabel('Lokasi',{exact:true}).fill('Lokasi diperbarui');await page.getByRole('button',{name:'Simpan perangkat',exact:true}).click();await page.waitForURL(/\/assets\?scope=manage$/);await expect(page.getByText('Lokasi diperbarui',{exact:false}).first()).toBeVisible();
+ await visit(page,'/admin/users');await expect(page.getByRole('heading',{name:'Pengguna & tim',exact:true})).toBeVisible();await visit(page,'/admin/data-readiness');await expect(page.locator('#main-content')).toBeVisible();
+ const dev=await browser.newPage();await login(dev,'developer.prepilot');await dev.goto('/admin/users');await expect(dev.getByRole('heading',{name:'Akses terbatas'})).toBeVisible();await page.close();await dev.close();
+});
+
+test('outgoing letter register uses server storage and validates required fields',async({page})=>{
+ await page.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('ut-letter-prototype-'))throw new DOMException('Simulated quota','QuotaExceededError');return original.call(this,key,value);};});
+ await login(page,'secretary.demo');await visit(page,'/letters');await page.getByRole('link',{name:'Tambah register',exact:true}).click();await page.getByRole('button',{name:'Daftarkan surat',exact:true}).click();await expect(page.getByRole('dialog',{name:'Daftarkan surat ini?',exact:true})).toHaveCount(0);await expect(page.getByLabel('Nama pemohon',{exact:true})).toBeFocused();
+});
+
+test('feedback conflict refresh keeps the manager note and unsaved discussion blocks navigation',async({browser})=>{
+ const page=await browser.newPage(),other=await browser.newPage();await login(page,'developer.prepilot');const url=await feedback(page,'idea');await login(other,'superadmin.prepilot');await other.goto(url);
+ await page.getByLabel('Status',{exact:true}).focus();await page.getByLabel('Status',{exact:true}).selectOption('in_progress');await page.getByLabel('Alasan / ringkasan perbaikan / cara menguji').fill('Catatan tab pertama');
+ await other.getByLabel('Status',{exact:true}).focus();await other.getByLabel('Status',{exact:true}).selectOption('blocked');await other.getByLabel('Alasan / ringkasan perbaikan / cara menguji').fill('Keputusan tab kedua');await other.getByRole('button',{name:'Simpan status',exact:true}).click();await expect(other.getByLabel('Alasan / ringkasan perbaikan / cara menguji')).toHaveValue('');
+ await page.getByRole('button',{name:'Simpan status',exact:true}).click();await expect(page.getByRole('alert').first()).toContainText('Laporan berubah');await page.getByRole('button',{name:'Muat data terbaru',exact:true}).click();await expect(page.getByLabel('Status',{exact:true})).toHaveValue('blocked');await expect(page.getByLabel('Alasan / ringkasan perbaikan / cara menguji')).toHaveValue('Catatan tab pertama');
+ await page.getByLabel('Alasan / ringkasan perbaikan / cara menguji').fill('');await page.getByLabel('Komentar / hasil pengujian').fill('Komentar yang belum dikirim');await page.getByRole('button',{name:'Kembali ke daftar',exact:true}).click();await answerDiscard(page,false);expect(new URL(page.url()).pathname).toBe(url);await expect(page.getByLabel('Komentar / hasil pengujian')).toHaveValue('Komentar yang belum dikirim');await page.close();await other.close();
+});

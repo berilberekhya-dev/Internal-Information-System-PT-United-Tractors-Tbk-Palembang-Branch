@@ -1,0 +1,70 @@
+import {runHidden} from './windows-process.mjs';
+// Verifikasi data demo lokal, bukan backup produksi/off-server.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const environment=Object.fromEntries((await fs.readFile(path.join(root,'.env'),'utf8')).split(/\r?\n/).filter(l=>/^[A-Z_]+=/.test(l)).map(l=>{const p=l.indexOf('=');return[l.slice(0,p),l.slice(p+1).replace(/^["']|["']$/g,'')];}));
+if(environment.APP_ENV!=='local'||environment.PORTAL_DEMO_MODE!=='true'||environment.DB_DATABASE!=='ut_portal')throw Error('Hanya database demo lokal ut_portal.');
+const run=runHidden,windows=process.platform==='win32';
+const pgBin=process.env.PORTAL_PG_BIN??(windows?path.join(root,'.runtime/postgres/pgsql/bin'):'');
+const tool=name=>pgBin?path.join(pgBin,name+(windows?'.exe':'')):name;
+const connection=['-h',environment.DB_HOST??'127.0.0.1','-p',environment.DB_PORT??'5432','-U',environment.DB_USERNAME??'portal'];
+const options={env:{...process.env,PGPASSWORD:environment.DB_PASSWORD},maxBuffer:50*1024*1024};
+const query=async(db,sql)=>JSON.parse((await run(tool('psql'),[...connection,'-d',db,'-t','-A','-c',sql],options)).stdout.trim());
+const countsSQL="SELECT json_build_object('users',(SELECT count(*) FROM users),'vehicles',(SELECT count(*) FROM vehicles),'requests',(SELECT count(*) FROM vehicle_requests),'cases',(SELECT count(*) FROM case_records),'assets',(SELECT count(*) FROM assets),'attachments',(SELECT count(*) FROM attachments),'audit',(SELECT count(*) FROM audit_events),'showcase',(SELECT count(*) FROM employee_achievements),'showcase_files',(SELECT count(*) FROM attachments WHERE owner_type='showcase'),'showcase_digest',(SELECT md5(coalesce(json_agg(t ORDER BY id)::text,'[]')) FROM employee_achievements t),'drafts',(SELECT count(*) FROM portal_drafts),'draft_photos',(SELECT count(*) FROM attachments WHERE owner_type='draft'),'draft_digest',(SELECT md5(coalesce(json_agg(t ORDER BY id)::text,'[]')) FROM portal_drafts t),'history_digest',md5(json_build_object('requests',(SELECT json_agg(t ORDER BY id) FROM vehicle_requests t),'revisions',(SELECT json_agg(t ORDER BY id) FROM request_revisions t),'events',(SELECT json_agg(t ORDER BY id) FROM case_events t),'audit',(SELECT json_agg(t ORDER BY id) FROM audit_events t),'claims',(SELECT json_agg(t ORDER BY id) FROM asset_claims t))::text),'preferences_digest',(SELECT md5(coalesce(json_agg(json_build_object('id',id,'theme',theme,'locale',locale) ORDER BY id)::text,'[]')) FROM users));";
+const started=Date.now(),db='ut_portal';
+const before=await query(db,countsSQL);
+const diagnosticsSQL="SELECT json_build_object('migration_000006',(SELECT count(*) FROM migrations WHERE migration='2026_10_05_000006_add_pilot_diagnostics'),'heartbeats',(SELECT count(*) FROM operational_heartbeats),'heartbeat_names',(SELECT coalesce(json_agg(name ORDER BY name),'[]'::json) FROM operational_heartbeats));";
+const diagnosticsBefore=await query(db,diagnosticsSQL);
+if(diagnosticsBefore.migration_000006!==1)throw Error('Migrasi diagnostik PQ belum diterapkan.');
+const dump=(await run(tool('pg_dump'),[...connection,'-d',db,'-Fc'],{...options,encoding:'buffer'})).stdout;
+const rows=await query(db,"SELECT coalesce(json_agg(json_build_object('path',path,'hash',sha256)), '[]'::json) FROM attachments;");
+const privateRoot=path.resolve(root,'storage/app/private');
+const files=[];let total=0;
+for(const row of rows){
+ const source=path.resolve(privateRoot,row.path);
+ if(!source.toLowerCase().startsWith((privateRoot+path.sep).toLowerCase()))throw Error('Path lampiran tidak aman.');
+ const data=await fs.readFile(source);total+=data.length;
+ if(total>30*1024*1024)throw Error('Fixture lokal dibatasi30MB; gunakan backup streaming di server.');
+ if(crypto.createHash('sha256').update(data).digest('hex')!==row.hash)throw Error('Hash sumber berbeda.');
+ files.push({...row,data:data.toString('base64')});
+}
+// Preserve the existing diagnostic backup metadata as part of the encrypted snapshot.
+const metadataPath='operations/backup-status.json';
+const metadata=await fs.readFile(path.join(privateRoot,metadataPath));
+files.push({path:metadataPath,hash:crypto.createHash('sha256').update(metadata).digest('hex'),data:metadata.toString('base64')});
+const target=path.join(root,'.runtime','restore-verification-'+started);
+await fs.mkdir(target,{recursive:true});
+const key=crypto.randomBytes(32),iv=crypto.randomBytes(12),cipher=crypto.createCipheriv('aes-256-gcm',key,iv);
+const payload=zlib.gzipSync(Buffer.from(JSON.stringify({dump:dump.toString('base64'),files,counts:before})));
+const ciphertext=Buffer.concat([cipher.update(payload),cipher.final()]);
+const archive=path.join(target,'fixture.enc');
+await fs.writeFile(archive,Buffer.concat([iv,cipher.getAuthTag(),ciphertext]));
+await fs.writeFile(path.join(target,'key.bin'),key,{mode:0o600});
+const disk=await fs.readFile(archive),decipher=crypto.createDecipheriv('aes-256-gcm',key,disk.subarray(0,12));
+decipher.setAuthTag(disk.subarray(12,28));
+const restored=JSON.parse(zlib.gunzipSync(Buffer.concat([decipher.update(disk.subarray(28)),decipher.final()])).toString());
+const restoreDb='ut_portal_restore_'+started;
+await run(tool('createdb'),[...connection,restoreDb],options);
+await fs.writeFile(path.join(target,'restore.dump'),Buffer.from(restored.dump,'base64'));
+await run(tool('pg_restore'),[...connection,'--exit-on-error','--no-owner','-d',restoreDb,path.join(target,'restore.dump')],options);
+const after=await query(restoreDb,countsSQL);
+const diagnosticsAfter=await query(restoreDb,diagnosticsSQL);
+if(JSON.stringify(diagnosticsBefore)!==JSON.stringify(diagnosticsAfter))throw Error('Diagnostik PQ restore berbeda.');
+for(const file of restored.files){
+ const destination=path.resolve(target,'photos',file.path);
+ if(!destination.toLowerCase().startsWith((path.resolve(target,'photos')+path.sep).toLowerCase()))throw Error('Path restore tidak aman.');
+ await fs.mkdir(path.dirname(destination),{recursive:true});await fs.writeFile(destination,Buffer.from(file.data,'base64'));
+ if(crypto.createHash('sha256').update(await fs.readFile(destination)).digest('hex')!==file.hash)throw Error('Hash restore berbeda.');
+}
+if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Jumlah baris berbeda; jalankan saat transaksi demo diam.');
+const report={at:new Date().toISOString(),database:restoreDb,counts:after,diagnostics:diagnosticsAfter,diagnostic_metadata_verified:true,photos_verified:rows.length,duration_ms:Date.now()-started,status:'passed',limits:'Key dan arsip fixture lokal berada di ignored runtime; bukan backup off-server produksi.'};
+await fs.writeFile(path.join(target,'report.json'),JSON.stringify(report,null,2));
+await fs.mkdir(path.join(privateRoot,'operations'),{recursive:true});
+await fs.writeFile(path.join(privateRoot,'operations/backup-status.json'),JSON.stringify({status:'verified',verified_at:report.at,archive_sha256:crypto.createHash('sha256').update(disk).digest('hex'),report:path.relative(root,path.join(target,'report.json')),scope:'local-restored-fixture'}));
+console.log(JSON.stringify(report));

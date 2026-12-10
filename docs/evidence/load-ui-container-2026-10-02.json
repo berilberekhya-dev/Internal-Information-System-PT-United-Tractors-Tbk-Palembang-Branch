@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-02T08:14:49.235Z",
+  "users": 20,
+  "requests": 240,
+  "failures": [],
+  "p50_ms": 204,
+  "p95_ms": 330,
+  "max_ms": 384,
+  "elapsed_s": 3,
+  "environment": "Docker Desktop Linux PHP-FPM/Nginx, UI terbaru, PostgreSQL container lokal; bukan SLA VM pilot"
+}

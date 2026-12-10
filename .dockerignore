@@ -1,0 +1,17 @@
+vendor
+node_modules
+.git
+.env
+.env.*
+!.env.example
+.runtime
+work
+docs/sources
+storage/app
+storage/logs
+storage/framework
+public/build
+public/hot
+test-results
+playwright-report
+.phpunit.cache

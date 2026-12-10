@@ -1,0 +1,2 @@
+import {t} from '../lib/i18n';
+export default function ActiveFilters({items,onRemove,busy=false}:{items:{key:string;label:string;value:string}[];onRemove:(key:string)=>void;busy?:boolean}){return items.length?<div className="active-filter-summary filter-chips" aria-label={t('Filter aktif')}>{items.map(item=><button type="button" className="button small" disabled={busy} key={item.key} aria-label={t('Hapus filter')+': '+t(item.label)} onClick={()=>onRemove(item.key)}>{t(item.label)}: {item.value} ×</button>)}</div>:null;}

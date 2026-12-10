@@ -1,0 +1,25 @@
+.public-scene {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.public-landing, .public-shell.public-scene {
+    block-size: 100vh;
+    block-size: 100dvh;
+    min-block-size: 0;
+    overflow: clip;
+}
+
+.landing-header, .public-top {
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+}
+
+.public-scene :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.public-scene main[tabindex="-1"]:focus { outline: none; }
+
+@media (max-height: 319px) {
+    .public-landing { min-block-size: 320px; }
+}

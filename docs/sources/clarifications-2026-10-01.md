@@ -1,0 +1,16 @@
+# Klarifikasi pengguna
+- Pilot operasional; sampai 100 akun.
+- Public: semua pegawai login. Hosting belum ditentukan.
+- Semua departemen menggunakan layanan bersama dari beranda.
+- IT operasional bertahap, kendaraan/temuan dahulu.
+- Nama: “lebih ke, ini tuh dashboard kah? data management system kah? gaperlu ada namanya dulu, cuma nama definitif aja”; nama deskriptif digunakan.
+- Approver per mobil.
+- Pergantian tanggung jawab: “saat peminjam selanjutnya sudah mengajukan dan pengajuannya di acc oleh atasan atau approver”.
+- Close: “saat pelapor yang mengkonfirmasi bahwa masalahnya (yang sudah diselesaikan pic) sudah clear selesai aman”.
+- Temuan tim lalu PIC; konflik aset verifikasi IT Officer.
+- Teknologi: “sbnrnya gaada, tapi pilihan yang praktis kyk laravel + react + postgresql, satu aplikasi yang modular untuk formulir, persetujuan dan audit itu cukup bagus, asal interface ui/ux tetap bisa kita maksimalkan”.
+- Akun dibuat admin; Quick mengikuti flowchart (bodi/panel/surat+foto).
+- Notifikasi in-app; training input manual; pengguna aset termasuk non-UT dengan PIC UT.
+- Perbaikan awal dipertimbangkan; arahan terakhir “gausa dipikirin kesana, intinya orang bawa mobil wajib p2h, gitu dulu aja”.
+- Seluruh proyek D:\cryo_unitedtractors\web-project; MD agar konteks lintas agent terjaga; tanya bila ambigu; jangan menggunakan existing skill.
+- Eksekusi: “PLEASE IMPLEMENT THIS PLAN”, rencana lengkap disetujui. “continue” berarti lanjut pekerjaan aktif.

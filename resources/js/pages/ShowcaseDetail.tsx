@@ -1,0 +1,11 @@
+import {Head,Link} from '@inertiajs/react';
+import SecondaryText from '../components/SecondaryText';
+import {Pencil,FileText,Download} from 'lucide-react';
+import {PageHeading,Panel,BackToList,Evidence} from '../components/UI';
+import {t} from '../lib/i18n';
+import {label,formatDay} from '../lib/display';
+import type {Achievement} from '../types';
+export default function ShowcaseDetail({record:r,canManage}:{record:Achievement;canManage:boolean}){
+ const file=r.attachments[0];
+ return <><Head title={r.title}/><BackToList/><PageHeading eyebrow={label(r.kind)} title={r.title} action={canManage?<Link className="button" href={'/showcase/'+r.id+'/edit'}><Pencil size={18}/>{t('Edit pencapaian')}</Link>:undefined}/>{!r.published&&<p className="inline-warning">{t('Draft editorial · hanya petugas yang dapat melihat.')}</p>}<Panel title={t('Tentang pencapaian')}><dl className="detail-list"><div><dt>{t('Pegawai')}</dt><dd>{r.employee.name}</dd></div><div><dt>{t('Departemen')}</dt><dd>{r.employee.department??t('Cabang')}</dd></div><div><dt>{t('Jabatan')}</dt><dd>{r.employee.role_name}</dd></div><div><dt>{t('Tanggal pencapaian')}</dt><dd>{formatDay(r.achieved_on)}</dd></div>{r.issuer&&<div><dt>{t('Penerbit / penyelenggara')}</dt><dd>{r.issuer}</dd></div>}{r.expires_on&&<div><dt>{t('Berlaku sampai')}</dt><dd>{formatDay(r.expires_on)}</dd></div>}</dl>{r.description&&<div className="panel-body"><SecondaryText text={r.description}/></div>}</Panel><div className="section-heading"><h2>{t('Sertifikat / bukti pencapaian')}</h2></div><Panel>{file?file.mime==='application/pdf'?<div className="panel-body stack" style={{paddingTop:24}}><FileText size={32}/><strong>{file.original_name}</strong><p className="muted">{t('Dokumen PDF dapat dibuka atau diunduh.')}</p><div className="button-row"><a className="button" href={'/attachments/'+file.id} target="_blank" rel="noreferrer">{t('Buka PDF')}</a><a className="button" href={'/attachments/'+file.id+'?download=1'}><Download size={18}/>{t('Unduh file')}</a></div></div>:<Evidence items={[file]}/>:<div className="panel-body" style={{paddingTop:24}}><p className="muted">{t('Lampiran belum tersedia. Informasi ini dicatat oleh petugas.')}</p></div>}</Panel></>;
+}

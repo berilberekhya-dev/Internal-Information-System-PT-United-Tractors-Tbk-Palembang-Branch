@@ -1,0 +1,20 @@
+[
+  {
+    "downloaded_on": "2026-10-02 Asia/Jakarta",
+    "source": "https://www.unitedtractors.com/wp-content/uploads/2019/07/Logo_UT-55px.png",
+    "file": "ut-logo.png",
+    "sha256": "A09FFA4EDDE25E192E465760E4DF6AA8ACADB7A93F516291460D20B94BF79D44"
+  },
+  {
+    "downloaded_on": "2026-10-02 Asia/Jakarta",
+    "source": "https://www.unitedtractors.com/wp-content/uploads/2019/07/UT-member-of-ASTRA-horizontal-White-250px.png",
+    "file": "ut-white.png",
+    "sha256": "AE27EED1A8D18E85E08F646E87A5F0B194E280A5275BCF8DED881B2555BC25C7"
+  },
+  {
+    "downloaded_on": "2026-10-02 Asia/Jakarta",
+    "source": "https://www.unitedtractors.com/wp-content/uploads/2019/07/logo-UT-bulat-1-100x100.png",
+    "file": "ut-icon.png",
+    "sha256": "DABFB5A37C077BCA8A45BA0FD44753AFC2F849AA4E8CBD6FADFD40D11A2A4A64"
+  }
+]

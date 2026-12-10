@@ -1,0 +1,89 @@
+{
+  "verified_local_date": "2026-10-03",
+  "timezone": "Asia/Jakarta",
+  "backend": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 51,
+    "passed": 51,
+    "assertions": 515,
+    "duration_ms": 8997
+  },
+  "concurrency": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 5,
+    "passed": 5,
+    "assertions": 25,
+    "duration_ms": 5000
+  },
+  "frontend": {
+    "tests": 8,
+    "result": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "pint": "passed"
+  },
+  "browser": {
+    "windows": {
+      "unique_scenarios": 28,
+      "full_run": {
+        "total": 23,
+        "passed": 22,
+        "failed": 1,
+        "reason": "Chrome ERR_NO_BUFFER_SPACE loading second-tab asset; isolated rerun passed"
+      },
+      "final_recovery_subset": {
+        "total": 4,
+        "passed": 4
+      },
+      "narrow_reflow": {
+        "total": 1,
+        "passed": 1
+      },
+      "limits": "28 unique scenarios via suites/reruns, not single full 28/28 Windows run",
+      "final_information_return_subset": {
+        "total": 2,
+        "passed": 2
+      },
+      "lost_response_recovery": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "container": {
+      "initial_full_run": {
+        "total": 24,
+        "passed": 24
+      },
+      "final_full_run": {
+        "total": 27,
+        "passed": 26,
+        "failed": 1,
+        "reason": "Chrome ERR_NO_BUFFER_SPACE loading initial UI asset on role scenario; server-rendered recovery displayed"
+      },
+      "role_rerun": {
+        "total": 1,
+        "passed": 1
+      },
+      "lost_response_recovery": {
+        "total": 1,
+        "passed": 1
+      },
+      "unique_scenarios": 28,
+      "limits": "28 unique scenarios via suites/reruns, not single full 28/28 run"
+    }
+  },
+  "image_ids": {
+    "app": "sha256:3225a1e8c106b7dc581df0396b344633649878903222acdfb7cc467a1c5caf1b",
+    "web": "sha256:c3bfaaeabe7340370fab6869a59ddf942f9d181161983aee58697ff8c6ea549b"
+  },
+  "human_usability": {
+    "status": "not_run",
+    "tasks": 12
+  },
+  "pilot_uat": {
+    "status": "not_run",
+    "cases": 24
+  }
+}

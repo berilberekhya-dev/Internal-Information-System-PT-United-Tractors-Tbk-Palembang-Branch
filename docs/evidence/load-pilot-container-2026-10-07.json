@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-07T02:20:09.000Z",
+  "users": 20,
+  "database": "ut_portal_browser_1791157305916",
+  "requests": 329,
+  "uploads": 7,
+  "failures": [],
+  "p95_non_upload_ms": 325,
+  "target_p95_ms": 1000,
+  "target_met": true,
+  "elapsed_s": 6,
+  "approval_conflicts_expected": 1,
+  "environment": "Local Docker Linux PHP-FPM/PostgreSQL 17, Windows API clients",
+  "limits": "Local lab only; user experience and target hosting remain separate."
+}

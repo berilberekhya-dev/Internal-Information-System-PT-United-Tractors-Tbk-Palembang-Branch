@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-02T21:37:36.652Z",
+  "users": 20,
+  "requests": 240,
+  "failures": [],
+  "p50_ms": 230,
+  "p95_ms": 359,
+  "max_ms": 403,
+  "elapsed_s": 4,
+  "environment": "UX11 local Linux/FPM/Nginx containers, PostgreSQL17; not production SLA"
+}

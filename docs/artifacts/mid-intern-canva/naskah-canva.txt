@@ -1,0 +1,179 @@
+PROGRES TENGAH MAGANG
+Portal Operasional Internal UT Palembang
+Beril Berekhya
+
+Panduan Canva
+Gunakan format layar lebar 16:9. Perkiraan durasi 10–12 menit. Salin judul dan teks tiap slide ke Canva. Simpan bagian “Saat berbicara” sebagai catatan presenter. Semua angka dan identitas pada tangkapan layar berasal dari lingkungan uji.
+
+SLIDE 01
+Portal Operasional Internal UT Palembang
+
+Teks slide
+Progres tengah magang
+Beril Berekhya
+
+Saat berbicara
+“Kalau ada printer bermasalah, kendaraan yang mau keluar, atau laptop yang perlu dicek, orang yang menanganinya berbeda. Selama magang di UT Palembang, saya membangun satu portal supaya pegawai tahu harus mulai dari mana dan tim tahu pekerjaan mana yang menunggu.”
+
+Visual
+01-beranda-laptop.png. Letakkan nama proyek di kiri dan gambar halaman depan di kanan.
+
+SLIDE 02
+Apa yang perlu diketahui setiap hari?
+
+Teks slide
+Pegawai ingin tahu siapa yang menangani laporannya.
+Satpam perlu memastikan kendaraan yang akan keluar sudah mendapat izin.
+ADH membutuhkan gambaran pekerjaan cabang tanpa harus membuka setiap pengajuan.
+
+Saat berbicara
+“Tiga pertanyaan ini menunjukkan kebutuhan yang sama. Dari laporan atau pengajuan yang sudah dibuat, orang berikutnya perlu tahu apa yang harus dilakukan.”
+
+Visual
+Gunakan tiga pertanyaan pendek: “Laporan saya sampai mana?”, “Mobil ini sudah dapat izin?”, dan “Apa yang masih menunggu?”
+
+SLIDE 03
+Tujuan pengembangan portal
+
+Teks slide
+Memberi pegawai satu tempat untuk mengajukan kebutuhan dan mengecek perkembangannya.
+Menunjukkan kepada petugas apa yang perlu ditindaklanjuti.
+Membantu pimpinan melihat kondisi cabang dan membuka rincian saat diperlukan.
+
+Saat berbicara
+“Bagi pemohon, contoh hasil yang ingin dicapai cukup sederhana. Setelah membuat laporan, ia bisa kembali ke portal untuk melihat jawabannya.”
+
+Visual
+Tiga kolom pendek dengan judul Pegawai, Petugas, dan Pimpinan.
+
+SLIDE 04
+Lima layanan dari halaman depan
+
+Teks slide
+Tiket Pengaduan IT · Temuan di Lapangan · Pinjam Kendaraan · Feedback & Bug · Pengajuan Surat Tugas
+Pemohon memilih layanan dari HP atau laptop, mengisi identitas, lalu memasukkan kode verifikasi. Ia bisa kembali untuk mengecek pengajuannya.
+
+Saat berbicara
+“Pegawai bisa memulai kelima layanan tanpa membuat akun portal. Pada versi uji, kami menggunakan alamat email simulasi dan kode tampil di layar.”
+
+Visual
+04-menu-hp.png. Pasang gambar HP di kanan dan lima nama layanan sebagai daftar di kiri.
+
+SLIDE 05
+Apa yang terlihat setelah pegawai masuk?
+
+Teks slide
+Beranda menampilkan tugas sesuai peran. Tim IT membuka tiketnya, pemberi persetujuan melihat permintaan yang menunggu, dan pegawai bisa melanjutkan draf yang tersimpan.
+Notifikasi membawa pengguna ke pengajuan atau laporan yang perlu diperiksa.
+
+Saat berbicara
+“Contohnya, saat petugas mengirim hasil perbaikan printer, giliran pelapor memeriksa hasilnya. Pengelola juga dapat mengatur akun dan tim. Setiap pegawai bisa memilih bahasa, tema, dan ukuran teks yang nyaman.”
+
+Visual
+05-beranda-kerja.png. Sorot bagian Perlu tindakan dan Pintasan pekerjaan.
+
+SLIDE 06
+Tiket IT dan temuan lapangan
+
+Teks slide
+Printer bermasalah? Buat tiket ke tim IT. Ada kondisi berbahaya di area kerja? Kirim temuan beserta foto dan lokasinya.
+Tim menunjuk petugas, lalu petugas mengirim hasil penanganan. Pelapor menerima hasil untuk menutup laporan atau meminta perbaikan lagi.
+
+Saat berbicara
+“Misalnya, petugas sudah memperbaiki printer. Pelapor mencoba mencetak. Kalau hasilnya masih bermasalah, pekerjaan bisa dilanjutkan pada laporan yang sama.”
+
+Visual
+06-antrean-tiket.png. Perbesar satu baris yang memperlihatkan tim dan tahap penanganannya.
+
+SLIDE 07
+Kendaraan bersama dan pemeriksaan pos
+
+Teks slide
+Peminjam memilih unit, memeriksa kondisi kendaraan, dan melampirkan foto. Pemberi persetujuan memeriksa pengajuan.
+Di pos, satpam memeriksa kode izin, mencocokkan plat dan pengemudi, lalu mencatat kendaraan keluar dan masuk.
+
+Saat berbicara
+“Di sini ada dua keputusan yang berbeda. Atasan memberi izin pemakaian. Satpam memastikan izin itu cocok dengan orang dan kendaraan yang ada di depan pos.”
+
+Visual
+07-izin-kendaraan.png. Tunjukkan perbedaan antara kendaraan yang mendapat izin dan kendaraan yang belum memiliki izin.
+
+SLIDE 08
+Dua layanan administrasi surat
+
+Teks slide
+Register nomor surat keluar. Pegawai mengisi formulir dan langsung mendapat nomor. Secretary dapat mengoreksi atau membatalkan dengan alasan. ADH dapat melihat seluruh register.
+Surat Tugas. Pegawai mengajukan perjalanan. Atasan menyetujui sesuai urutan, lalu Cashier mencatat pemrosesan surat dan konfirmasi kas keluar.
+
+Saat berbicara
+“Register dipakai saat seseorang membutuhkan nomor surat. Nomornya berurutan sesuai tahun tanggal surat, misalnya LUT/1/1300-A/2026. Pemohon bisa melihat daftar miliknya. Untuk perjalanan dinas, ada alur persetujuan tersendiri.”
+
+Visual
+08-register-surat.png. Buat dua kolom berjudul Nomor surat keluar dan Perjalanan dinas.
+
+SLIDE 09
+Aset IT dan pemeriksaan berkala
+
+Teks slide
+Tim IT mencatat perangkat, pengguna, dan lokasinya. Saat pendataan berkala, pegawai mengonfirmasi perangkat yang dipegang beserta kondisinya.
+Tim IT melihat perangkat yang belum dikonfirmasi dan memeriksa jika nama penggunanya berbeda.
+
+Saat berbicara
+“Kalau satu laptop masih tercatat atas nama pegawai lain, tim IT bisa memeriksanya dulu. Di daftar pendataan, mereka juga bisa melihat berapa perangkat yang masih perlu dicek.”
+
+Visual
+09-pemeriksaan-perangkat.png sebagai gambar utama. 09-daftar-aset.png sebagai alternatif bila ingin menunjukkan daftar perangkat.
+
+SLIDE 10
+Informasi cabang dan masukan pegawai
+
+Teks slide
+Secretary menerbitkan pengumuman, informasi pelatihan, dan pencapaian untuk dibaca pegawai.
+Lewat Feedback & Bug, pengguna mengirim ide atau kendala pada portal. Pengelola menindaklanjuti, dan pelapor bisa melihat perkembangannya.
+
+Saat berbicara
+“Kalau printer rusak, tempatnya di tiket IT. Kalau ada tombol di portal yang sulit dipakai, tempatnya di Feedback & Bug. Itu membantu masukan sampai ke orang yang bisa menanganinya.”
+
+Visual
+10-pelatihan-pencapaian.png dan 10-feedback.png. Tampilkan potongan yang menunjukkan satu konten terbit dan pilihan status feedback.
+
+SLIDE 11
+Dashboard Operasional ADH
+
+Teks slide
+ADH melihat ringkasan kendaraan, temuan terbuka, aset, dan tiket IT. Dari angka ringkasan, ADH bisa membuka daftar terkait.
+Lima surat keluar terbaru tampil di halaman yang sama.
+
+Saat berbicara
+“Misalnya ADH ingin membahas temuan yang masih terbuka saat rapat. Mulai dari angka ringkasan, lalu buka daftarnya untuk menentukan mana yang perlu ditanyakan ke tim.”
+
+Visual
+11-dashboard-adh.png. Sorot angka Temuan terbuka. Beri keterangan “Data simulasi” agar angka contoh tidak dibaca sebagai laporan cabang.
+
+SLIDE 12
+Capaian sampai tengah magang
+
+Teks slide
+Saya memetakan alur dan membangun halaman layanan pegawai, ruang kerja petugas, serta dashboard ADH.
+Dalam simulasi, dua pegawai yang mendaftarkan surat bersamaan mendapat nomor berbeda. Pos juga bisa menolak pencatatan keluar dua kali.
+Saya memperbaiki kendala tampilan HP dan menyiapkan panduan simulasi untuk delapan peran ADM.
+
+Saat berbicara
+“Contoh perbaikannya ada pada tombol kirim di HP. Sebelumnya posisi tombol bisa bergeser ketika papan ketik menutup. Setelah diperbaiki, perilakunya diuji ulang. Itu salah satu alasan pentingnya mencoba alur dari sisi pengguna.”
+
+Visual
+Tiga baris ringkas dengan judul Dibangun, Diuji, dan Diperbaiki. Gunakan contoh di slide sebagai keterangannya.
+
+SLIDE 13
+Prioritas paruh kedua magang
+
+Teks slide
+Ajak pegawai, petugas, dan ADH mencoba tugas masing-masing dengan contoh pekerjaan harian.
+Catat bagian yang membingungkan, perbaiki, lalu minta pengguna mencoba kembali.
+Sebelum dipakai rutin, cocokkan data pegawai dan aset, uji email, serta sepakati prosedur pemeriksaan di pos.
+
+Saat berbicara
+“Saya ingin meminta masukan Bapak dan Ibu. Dari layanan yang sudah ditampilkan, mana yang paling penting untuk kita coba lebih dulu di cabang, dan siapa yang sebaiknya ikut mencobanya?”
+
+Visual
+Tutup dengan satu pertanyaan besar: “Layanan mana yang perlu kita uji lebih dulu bersama tim cabang?”

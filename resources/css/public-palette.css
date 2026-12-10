@@ -1,0 +1,72 @@
+.public-scene, .portal-entry-intro, .boot-splash, .login, body[data-public-scene] dialog.modal {
+    --background: #081028;
+    --surface: #0b1739;
+    --surface-soft: #0f1d45;
+    --ink: #ffffff;
+    --muted: #aeb9e1;
+    --line: #343b4f;
+    --card-border: #343b4f;
+    --public-control-border: #6574a3;
+    --control-border: #6574a3;
+    --input-bg: #0a1330;
+    --chip-bg: #13224f;
+    --chip-ink: #cbd2ee;
+    --shadow-card: 0 2px 7px rgba(20, 20, 43, .06);
+    --shadow-hover: 0 10px 30px rgba(0, 0, 0, .35);
+    --yellow: #ffc928;
+    --yellow-hover: #ffd95b;
+    --on-yellow: #0b1739;
+    --public-yellow-hover: #ffda5b;
+    --public-accent-text: #181b28;
+    --accent-ink: #ffd966;
+    --accent-soft: #1a2550;
+    --accent-line: #a08348;
+    --focus: var(--yellow);
+    --warning-soft: #36301f;
+    --warning-ink: #ffedaf;
+    --warning-line: #92814f;
+    --bad-soft: #432431;
+    --bad-ink: #ffc2bb;
+    --bad-line: #a65566;
+    --good-soft: #193631;
+    --good-ink: #aee2cb;
+    --good-line: #5e917d;
+    background: var(--background);
+    color: var(--ink);
+    color-scheme: dark;
+}
+
+.public-scene :focus-visible,
+.login :focus-visible,
+body[data-public-scene] dialog.modal :focus-visible {
+    outline-color: var(--focus);
+}
+
+/* DEC-066: the brand column shares the page canvas instead of sitting in a lighter inset box. */
+.login .login-art { background: transparent; color: var(--ink); }
+.login .login-art-content .eyebrow,
+.login .login-art-footer { letter-spacing: .01em; }
+.login .login-brand a { display: block; width: 250px; max-width: 100%; border-radius: var(--control-radius); }
+.login .login-brand .branch-caption,
+.login .login-art-content p,
+.login .login-art-footer,
+.login .login-note { color: var(--muted); }
+.login .login-art-content .eyebrow,
+.login .login-art-content h1 span { color: var(--yellow); }
+.login .login-form-area { background: var(--background); }
+.login .login-geometry { display: none; }
+.login .field input {
+    background: var(--surface);
+    border-color: var(--public-control-border);
+    color: var(--ink);
+}
+
+:is(.public-shell, .login, body[data-public-scene] dialog.modal) .button.primary:not(:disabled):hover {
+    background: var(--public-yellow-hover);
+    border-color: var(--public-yellow-hover);
+    color: var(--public-accent-text);
+}
+
+/* DEC-066: same pill as the public "← Layanan" links. */
+.login .login-back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-bottom: 28px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: var(--text-14); text-decoration: none; }
+.login .login-back:hover { color: var(--ink); border-color: var(--control-border); }

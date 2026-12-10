@@ -1,0 +1,73 @@
+.public-shell { display:flex; flex-direction:column; }
+.public-top { display:flex; flex:none; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; padding:12px max(24px,env(safe-area-inset-right)) 12px max(24px,env(safe-area-inset-left)); color:var(--ink); }
+.public-top .ut-logo-frame { width:clamp(142px,21vw,228px); height:auto; max-height:54px; object-fit:contain; }
+.public-top-actions,.public-section-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; min-width:0; }
+.public-track { display:inline-flex; align-items:center; min-height:44px; gap:8px; color:var(--ink); font-size:var(--text-14); }
+.public-track:hover { text-decoration:underline; }
+.public-shell .button, body[data-public-scene] dialog.modal .button { border-radius:8px; }
+.public-signin { min-height:44px; }
+.public-shell .public-content {
+    flex:1;
+    min-height:0;
+    width:min(100%,1120px);
+    margin:0 auto;
+    padding:16px max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    overflow:auto;
+    overscroll-behavior:contain;
+    overflow-wrap:anywhere;
+}
+.public-shell .panel { border-color:var(--card-border); }
+.public-shell .text-link { color:var(--accent-ink); }
+.public-shell .page-heading { margin-bottom:16px; }
+.public-shell .field :is(input,select,textarea), body[data-public-scene] dialog.modal .field :is(input,select,textarea) { background:var(--input-bg); border-color:var(--control-border); color:var(--ink); }
+.public-shell .field input::placeholder, .public-shell .field textarea::placeholder { color:var(--muted); }
+.public-form { display:grid; gap:12px; max-width:760px; margin-inline:auto; }
+.public-form h1 { margin:0; }
+.public-shell .public-form .panel-body.stack { gap:12px; }
+.public-form .public-simulation { margin:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 12px; }
+.public-form .public-simulation .text-button { color:var(--accent-ink); min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+.public-section-tabs { margin-block:12px 20px; }
+.public-records { margin:0; list-style:none; }
+.public-records li+li { border-top:1px solid var(--line); }
+.public-records a { min-height:50px; color:inherit; display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px 12px; padding:12px 0; }
+.public-records a:hover strong { text-decoration:underline; }
+.public-records a small { grid-column:1/-1; }
+.public-success { padding:12px; background:var(--surface); border-inline-start:4px solid var(--good-line); margin:0; }
+@media(max-width:759px) {
+    .public-top { padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left)); gap:8px 12px; }
+    .public-top-actions { gap:2px 10px; }
+    .public-track { font-size:var(--text-13); }
+    .public-track svg { display:none; }
+}
+@media(max-width:365px) {
+    .public-top .ut-logo-frame { width:120px; }
+    .public-top-actions { gap:0 6px; }
+    .public-signin { padding-inline:8px; }
+}
+
+/* DEC-065: Dashdark form surface for public services. */
+.public-top { border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--background) 88%,transparent); }
+.public-track { padding-inline:12px; border-radius:999px; }
+.public-track:hover { text-decoration:none; background:var(--surface-soft); }
+.public-shell .public-content { padding-top:24px; }
+.public-form { gap:16px; }
+.public-form > .text-link, .public-shell .back-link { align-self:flex-start; justify-self:start; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:var(--text-14); }
+.public-form > .text-link:hover { color:var(--ink); border-color:var(--control-border); }
+.public-form h1 { letter-spacing:-.6px; }
+.public-form > p { color:var(--muted); }
+.public-shell .panel { border-radius:var(--card-radius); }
+.public-shell .public-form .panel-body.stack { gap:16px; }
+.public-shell .public-form .button.primary { min-height:48px; }
+.public-form .public-simulation { padding:12px 16px; border-radius:var(--control-radius); }
+.public-success { border-radius:var(--control-radius); }
+.public-records a { padding:14px 4px; border-radius:var(--control-radius); }
+.public-records a:hover { background:var(--surface-soft); }
+.public-records a:hover strong { text-decoration:none; }
+.public-shell .panel-heading + .panel-body, .public-shell .panel-heading + form.panel-body { padding-top:20px; }
+.public-form-intro { display:flex; align-items:center; gap:16px; }
+.public-form-icon { display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; flex:none; border-radius:999px; background:var(--chip-bg); color:var(--yellow); }
+.public-step { display:block; margin-bottom:4px; color:var(--muted); font-size:var(--text-14); font-weight:600; }
+.public-shell .public-content:has(.journey-form) { padding-inline:max(12px,calc((100% - 820px) / 2)); }
+.public-shell .public-content > .text-link { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:6px 14px; margin-bottom:12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:var(--text-14); }
+.public-shell .public-content > .text-link:hover { color:var(--ink); border-color:var(--control-border); }
+.public-shell .journey-form .panel + .panel { margin-top:16px; }
