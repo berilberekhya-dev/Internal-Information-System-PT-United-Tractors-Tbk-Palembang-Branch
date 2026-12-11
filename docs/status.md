@@ -24,6 +24,12 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
 
+### Langkah 3 (`gz-st`) - sebagian, belum ditandai
+
+- Selesai: pelacak paket pada halaman detail Surat Tugas (dipakai bersama oleh ruang kerja, pemohon dan pintu publik): Pengajuan diterima, tiap tahap persetujuan, ST diproses, Kas keluar, Administrasi selesai, titik tersambung satu garis, titik berlingkar "Di sini" atau "Giliran kamu" di tahap sekarang, putus-putus di depan, "Tidak dilanjutkan" setelah penolakan. Diperiksa pada pengajuan fiktif di 390 dan 1440 px (`docs/evidence/ground-zero/st-tracker-*.png`) dan lewat alur setujui sampai tahap Cashier.
+- Selesai: kunci idempotensi keputusan (DEC-076, migrasi 000017, tes) dan lembar Setujui dan Tolak.
+- Belum: formulir baru di dua pintu (identitas, langkah 1 dan 2, periksa jawaban, terkirim), templat Detail langsung di `/pekerjaan/{nomor}` (kini mengalihkan ke `/st/tasks/{id}` atau `/st/mine/{id}`), suara kamu di seluruh teks ST dan pesan server, peta 301 untuk jalur ST, tes axe dan Chromium untuk halaman ST (runtime ST lokal `st-local.spec.ts` belum dijalankan ulang). Tag `gz-st` baru dipasang setelah itu.
+
 ### Langkah 2 (`gz-home`) - model baca Pekerjaan, Beranda dan Kotak masuk
 
 - Backend (DEC-074): nomor referensi pendek `TK-2612-0318` (migrasi `2026_12_11_000015`, `WorkReference`, sifat `HasWorkReference` di enam model), tampilan `work_items_v` (migrasi `2026_12_11_000016`, `down()` bekerja), `WorkItems` (daftar, hitungan, `policyAllows`), `RoleBlock`, `WorkController` (`/beranda`, `/beranda/data`, `/kotak-masuk`, `/pekerjaan/{nomor}`). Hitungan navigasi kini satu kueri atas tampilan yang sama.

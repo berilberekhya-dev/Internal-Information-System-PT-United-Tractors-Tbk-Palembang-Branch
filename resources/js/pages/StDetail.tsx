@@ -1,15 +1,17 @@
-import {Head,Link,useForm,usePoll} from '@inertiajs/react';
+import {Head,Link,router,useForm,usePoll} from '@inertiajs/react';
+import {useRef,useState} from 'react';
+import {uuid} from '../lib/uuid';
 import {askAction} from '../components/ActionDialogs';
 import {Badge,Errors,Field,Panel,PageHeading} from '../components/UI';
 import RecordSummary from '../components/RecordSummary';
 import {date,hours,label,money,role,scope,time,days,type Mode,type StRecord} from '../lib/st';
 import {t} from '../lib/i18n';
 import {wibDateTime} from '../lib/format';
-import {ApprovalRoute,type ApprovalStep,type StepState} from '../components/portal';
+import {ApprovalRoute,Button,ReasonDialog,type ApprovalStep,type StepState} from '../components/portal';
 
 type Event={kind:string;actor_name:string|null;note:string|null;external_reference:string|null;created_at:string};
 type Delivery={title:string;state:string;attempts:number;created_at:string;attempted_at:string|null;delivered_at:string|null};
-type Props={record:StRecord;mode:Mode;actorId:number|null;events:Event[];deliveries:Delivery[];monitor:{days:number;tier:number;interval:number;window:{open:string;close:string};next:string|null}|null;guest?:boolean};
+type Props={nomor?:string|null;record:StRecord;mode:Mode;actorId:number|null;events:Event[];deliveries:Delivery[];monitor:{days:number;tier:number;interval:number;window:{open:string;close:string};next:string|null}|null;guest?:boolean};
 
 // The tracker of a request (spec 03): submission, each approval step, then the three milestones. The server's "pending" is the stop the
 // request is at, "waiting" is still ahead and "not_reached" is ahead of a rejection.
@@ -32,19 +34,24 @@ function tracker(r:StRecord,events:Event[],actorId:number|null,mode:Mode):Approv
     return steps;
 }
 
-export default function StDetail({record:r,mode,actorId,events,deliveries,monitor,guest=false}:Props){
+export default function StDetail({nomor,record:r,mode,actorId,events,deliveries,monitor,guest=false}:Props){
     const base=scope(guest,mode), task='/st/tasks/'+r.id;
     const active=r.steps.find(s=>s.status==='pending'),cashier=mode==='cashier',mine=mode==='mine';
     const form=useForm({note:'',external_reference:'',confirmed:true,kind:'',step:0,decision:''});
     usePoll(15000,{only:['record','events','deliveries','monitor']});
-    const decide=async(decision:string)=>{
-        if(!active||form.processing)return;
-        if(decision==='rejected'&&form.data.note.trim().length<30){form.setError('note',t('Tuliskan alasan penolakan sepanjang 30–500 karakter.'));return;}
-        const title=t(decision==='approved'?'Setujui pengajuan':'Tolak pengajuan');
-        if(await askAction({title:title+'?',body:t('Keputusan akan tercatat untuk :ref.',{ref:r.reference}),confirm:title,danger:decision==='rejected'})===null)return;
-        form.transform(d=>({...d,decision,step:active.id}));
-        form.post(task+'/decision',{onSuccess:()=>form.reset()});
-    };
+    // Setujui and Tolak open a sheet (spec 03): the consequence first, then the optional note or the written reason. One key per intent, so a
+    // decision sent again after a missed answer is recorded once (DEC-076).
+    const [sheet,setSheet]=useState<'approved'|'rejected'|null>(null);
+    const decisionKey=useRef(uuid());
+    const next=active?r.steps[r.steps.findIndex(s=>s.id===active.id)+1]:undefined;   // steps arrive in order
+    const nextLabel=next?role(next.role):'Cashier';
+    const ref=nomor||r.reference;
+    const send=(decision:'approved'|'rejected',note:string)=>new Promise<void>((resolve,reject)=>{
+        router.post(task+'/decision',{decision,step:active!.id,note,confirmed:true,decision_key:decisionKey.current},{preserveScroll:true,
+            onSuccess:()=>{setSheet(null);resolve();},
+            onError:errors=>reject(new Error(String(Object.values(errors)[0]??t('Belum tersimpan. Teks kamu masih ada, coba kirim lagi.')))),
+            onNetworkError:()=>reject(new Error(t('Belum tersimpan. Teks kamu masih ada, coba kirim lagi.')))});
+    });
     const processing=r.execution==='ready';
     const checkpoint=async()=>{
         const title=t(processing?'Konfirmasi pemrosesan ST':'Konfirmasi kas keluar');
@@ -57,7 +64,7 @@ export default function StDetail({record:r,mode,actorId,events,deliveries,monito
     return <div className="stack st-detail"><Head title={t('Pengajuan :ref',{ref:r.reference})}/><Link className="text-link" href={base}>{t('Kembali ke daftar pengajuan')}</Link>
         <PageHeading title={t('Detail pengajuan Surat Tugas')} description={r.reference}/>
         <RecordSummary next={r.approval==='rejected'?t(mine?'Buat pengajuan perbaikan bila perjalanan tetap diperlukan.':'Pengajuan ditolak; tidak ada tindakan lanjutan.'):active?(active.user_id===actorId&&mode==='approver'?t('Periksa rincian perjalanan lalu setujui atau tolak dengan alasan.'):t('Menunggu keputusan :role.',{role:role(active.role)})):t(r.execution==='completed'?'Administrasi selesai.':cashier?'Konfirmasi pemrosesan dan kas keluar setelah dilaksanakan.':'Menunggu pemrosesan Cashier.')}
-            waitsOn={active?(active.user_id===actorId?t('Anda'):role(active.role)+' · '+(active.assigned_name??'—')):r.approval==='approved'&&r.execution!=='completed'?'Cashier':null}
+            waitsOn={active?(active.user_id===actorId?t('kamu'):role(active.role)+' · '+(active.assigned_name??'—')):r.approval==='approved'&&r.execution!=='completed'?'Cashier':null}
             since={active?.activated_at??null} open={!!active}
             action={!mine&&active?.user_id===actorId&&mode==='approver'?{label:'Periksa dan putuskan',target:'st-decision'}:cashier&&r.approval==='approved'&&r.execution!=='completed'?{label:'Ke tindakan Cashier',target:'st-cashier'}:null}>
             <Badge value={r.approval}>{label(r.approval)}</Badge><strong>{label(r.execution)}</strong></RecordSummary>
@@ -70,9 +77,15 @@ export default function StDetail({record:r,mode,actorId,events,deliveries,monito
         {monitor&&<Panel title={t('Pemantauan pengingat')}><div className="panel-body stack"><p>{t('Usia pengajuan :n jam',{n:hours(r.submitted_at)})} · {monitor.days<0?t('Keberangkatan terlewat :n hari',{n:Math.abs(monitor.days)}):t('Keberangkatan dalam :n hari',{n:monitor.days})}</p>
             <p>{t('Jendela pengiriman :open–:close WIB',{open:monitor.window.open,close:monitor.window.close})} · {monitor.tier===3?t('Setiap :n jam',{n:monitor.interval}):t(':n kali sehari',{n:monitor.tier})}</p>
             <p>{t('Pengingat berikutnya')} · {time(monitor.next)}</p></div></Panel>}
-        {!mine&&active?.user_id===actorId&&mode==='approver'&&<Panel title={t('Keputusan Anda')}><div className="panel-body stack" id="st-decision"><Errors errors={form.errors}/>{note}
-            <p>{t('Untuk menolak, jelaskan hal yang perlu diperbaiki dalam 30–500 karakter. Contoh: Mohon lengkapi tujuan kunjungan dengan lokasi dan nama pelanggan.')}</p><div className="actions"><button className="button primary" disabled={form.processing} onClick={()=>decide('approved')}>{t('Setujui pengajuan')}</button>
-            <button className="button" disabled={form.processing} onClick={()=>decide('rejected')}>{t('Tolak pengajuan')}</button></div></div></Panel>}
+        {!mine&&active?.user_id===actorId&&mode==='approver'&&<Panel title={t('Langkah berikutnya')}><div className="panel-body stack" id="st-decision">
+            <p>{next?t('Setelah disetujui, lanjut ke :name (:role).',{name:next.assigned_name??'—',role:role(next.role)}):t('Setelah disetujui, pengajuan siap diproses Cashier.')}</p>
+            <div className="actions"><Button variant="primary" onClick={()=>setSheet('approved')}>{t('Setujui')}</Button><Button variant="secondary" onClick={()=>setSheet('rejected')}>{t('Tolak dengan alasan')}</Button></div></div></Panel>}
+        {active&&<>
+            <ReasonDialog open={sheet==='approved'} title={t('Setujui pengajuan :ref?',{ref})} consequence={next?t('Setelah disetujui, lanjut ke :name (:role).',{name:next.assigned_name??'—',role:role(next.role)}):t('Setelah disetujui, pengajuan siap diproses Cashier.')}
+                confirmLabel={t('Setujui pengajuan')} confirmVariant="primary" minLength={0} optional fieldLabel={t('Catatan')} hint={t(':name akan membaca catatan ini.',{name:r.name})} onConfirm={note=>send('approved',note)} onCancel={()=>setSheet(null)}/>
+            <ReasonDialog open={sheet==='rejected'} title={t('Tolak pengajuan :ref?',{ref})} consequence={t('Pengajuan berhenti di sini dan tidak diteruskan ke :next. :name menerima alasan kamu lewat email dan bisa membuat pengajuan baru.',{next:nextLabel,name:r.name})}
+                confirmLabel={t('Tolak pengajuan')} confirmVariant="danger" fieldLabel={t('Alasan penolakan')} hint={t('Jelaskan hal yang perlu diperbaiki dalam 30 sampai 500 karakter. Contoh: Mohon lengkapi tujuan kunjungan dengan lokasi dan nama pelanggan.')} onConfirm={note=>send('rejected',note)} onCancel={()=>setSheet(null)}/>
+        </>}
         {cashier&&r.approval==='approved'&&<Panel title={t('Tindakan Cashier')}><div className="panel-body stack" id="st-cashier"><div className="actions"><a className="button" href={task+'/pdf/download'}>{t('Unduh PDF')}</a>
             <a className="button" target="_blank" rel="noreferrer" href={task+'/pdf/print'}>{t('Cetak formulir ST')}</a></div>
             {r.execution!=='completed'&&<><Errors errors={form.errors}/><Field label={t('Referensi eksternal (opsional)')}><input maxLength={160} value={form.data.external_reference} onChange={e=>form.setData('external_reference',e.target.value)}/></Field>{note}

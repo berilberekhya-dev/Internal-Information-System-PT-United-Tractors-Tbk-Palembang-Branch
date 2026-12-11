@@ -131,7 +131,7 @@ class StTaskController extends Controller
         $staff = $mode !== 'mine';
 
         return Inertia::render($r->is('public/*') ? 'Public/StDetail' : 'StDetail', [
-            'record' => $st, 'mode' => $mode, 'actorId' => $staff ? $r->user()->id : null, 'events' => $events->get(['kind', 'actor_name', 'note', 'external_reference', 'created_at']),
+            'nomor' => \App\Services\WorkReference::for('surat-tugas', $st->id), 'record' => $st, 'mode' => $mode, 'actorId' => $staff ? $r->user()->id : null, 'events' => $events->get(['kind', 'actor_name', 'note', 'external_reference', 'created_at']),
             'monitor' => $staff ? ['days' => $policy->days($st->departure, $now), 'tier' => $st->approval === 'approved' ? 3 : $policy->tier($st->submitted_at, $st->departure, $now),
                 'interval' => $st->approval === 'approved' ? config('st.cashier_repeat_hours') : config('st.repeat_hours'),
                 'window' => $policy->window($st->submitted_at, $now), 'next' => $outstanding ? DB::table('st_streams')->where('request_id', $st->id)->where('kind', '!=', 'submission')->min('next_at') : null] : null,
@@ -141,8 +141,8 @@ class StTaskController extends Controller
 
     public function decision(Request $r, int $id, Workflow $workflow)
     {
-        $data = $r->validate(['decision' => 'required|in:approved,rejected', 'step' => 'required|integer', 'note' => ($r->input('decision') === 'rejected' ? 'required|min:30' : 'nullable').'|string|max:500', 'confirmed' => 'accepted']);
-        $workflow->decide($r->user(), $id, $data['step'], $data['decision'], $data['note'] ?? null);
+        $data = $r->validate(['decision' => 'required|in:approved,rejected', 'step' => 'required|integer', 'decision_key' => 'nullable|uuid', 'note' => ($r->input('decision') === 'rejected' ? 'required|min:30' : 'nullable').'|string|max:500', 'confirmed' => 'accepted']);
+        $workflow->decide($r->user(), $id, $data['step'], $data['decision'], $data['note'] ?? null, $data['decision_key'] ?? null);
 
         return redirect('/st/tasks/'.$id)->with('success', 'Keputusan persetujuan telah tercatat.');
     }

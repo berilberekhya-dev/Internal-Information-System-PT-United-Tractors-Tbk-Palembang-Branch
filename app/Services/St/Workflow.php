@@ -61,15 +61,18 @@ class Workflow
         return hash('sha256', json_encode($route, JSON_THROW_ON_ERROR));
     }
 
-    public function decide(User $actor, int $id, int $stepId, string $decision, ?string $note): void
+    public function decide(User $actor, int $id, int $stepId, string $decision, ?string $note, ?string $key = null): void
     {
-        DB::transaction(function () use ($actor, $id, $stepId, $decision, $note) {
+        DB::transaction(function () use ($actor, $id, $stepId, $decision, $note, $key) {
             $st = StRequest::lockForUpdate()->findOrFail($id);
             $staff = Directory::staff($actor);
             $step = $st->steps()->whereKey($stepId)->where('user_id', $actor->id)->firstOrFail();
             abort_unless($staff && $staff->branch === $st->branch && $staff->duty === $step->role, 403);
+            if ($key !== null && $step->decision_key === $key && $step->status === $decision) {
+                return;   // the same submission again: it already counted, answer as if it had just been recorded
+            }
             abort_unless($st->approval === 'pending' && $step->status === 'pending', 409, 'Tahap ini sudah diputuskan.');
-            $step->update(['status' => $decision, 'note' => $note, 'decided_at' => now(), 'decider_id' => $actor->id, 'decider_name' => $actor->name]);
+            $step->update(['status' => $decision, 'note' => $note, 'decided_at' => now(), 'decider_id' => $actor->id, 'decider_name' => $actor->name, 'decision_key' => $key]);
             $this->notices->close($st, $stepId);
             $event = self::event($st, $decision, $actor, $note, state: ['step_id' => $step->id, 'role' => $step->role, 'from' => 'pending', 'to' => $decision]);
             if ($decision === 'rejected') {

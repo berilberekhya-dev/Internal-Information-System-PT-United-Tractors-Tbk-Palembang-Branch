@@ -188,6 +188,21 @@ class StWorkflowTest extends TestCase
         return $this->actingAs($this->staff[$step->role])->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => $decision, 'confirmed' => true, 'note' => $note]);
     }
 
+    public function test_a_decision_sent_twice_with_the_same_key_counts_once_and_another_key_still_conflicts(): void
+    {
+        $st = $this->submit();
+        $step = $st->steps()->where('status', 'pending')->firstOrFail();
+        $actor = $this->staff[$step->role];
+        $key = (string) \Illuminate\Support\Str::uuid();
+        $send = fn (string $k) => $this->actingAs($actor)->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => 'approved', 'confirmed' => true, 'decision_key' => $k]);
+        $send($key)->assertRedirect('/st/tasks/'.$st->id)->assertSessionHas('success');
+        $send($key)->assertRedirect('/st/tasks/'.$st->id)->assertSessionHas('success');   // the answer never arrived, the page sends it again
+        $this->assertSame(1, \Illuminate\Support\Facades\DB::table('st_events')->where('request_id', $st->id)->where('kind', 'approved')->count());
+        $this->assertSame($key, $step->fresh()->decision_key);
+        $send((string) \Illuminate\Support\Str::uuid())->assertStatus(409);   // a different intent on a decided step is still refused
+        $this->actingAs($actor)->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => 'approved', 'confirmed' => true, 'decision_key' => 'not-a-uuid'])->assertSessionHasErrors('decision_key');
+    }
+
     public static function routes(): array
     {
         return array_map(fn ($k, $v) => [$k, $v], array_keys(Directory::ROUTES), array_values(Directory::ROUTES));

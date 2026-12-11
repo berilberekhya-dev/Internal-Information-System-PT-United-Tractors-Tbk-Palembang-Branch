@@ -1686,5 +1686,14 @@
   "Menunggu persetujuan akhir": "Waiting for the final approval",
   "Menunggu Cashier": "Waiting for the Cashier",
   "ST diproses di aplikasi internal": "ST processed in the internal application",
-  "Kas keluar": "Cash out"
+  "Kas keluar": "Cash out",
+  "Setelah disetujui, lanjut ke :name (:role).": "Once approved, it goes to :name (:role).",
+  "Setelah disetujui, pengajuan siap diproses Cashier.": "Once approved, the request is ready for the Cashier to process.",
+  "Tolak dengan alasan": "Reject with a reason",
+  "Setujui pengajuan :ref?": "Approve request :ref?",
+  "Tolak pengajuan :ref?": "Reject request :ref?",
+  "Catatan (opsional)": "Note (optional)",
+  ":name akan membaca catatan ini.": ":name will read this note.",
+  "Pengajuan berhenti di sini dan tidak diteruskan ke :next. :name menerima alasan kamu lewat email dan bisa membuat pengajuan baru.": "The request stops here and is not passed on to :next. :name gets your reason by email and can make a new request.",
+  "Jelaskan hal yang perlu diperbaiki dalam 30 sampai 500 karakter. Contoh: Mohon lengkapi tujuan kunjungan dengan lokasi dan nama pelanggan.": "Explain what needs fixing in 30 to 500 characters. Example: Please complete the purpose of the visit with the place and the customer name."
 }
