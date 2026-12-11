@@ -87,7 +87,10 @@ class GuestIdentityController extends Controller
         }
         $r->session()->increment('public_challenge.attempts');
         if (! hash_equals($challenge['code_hash'], $this->digest($challenge['nonce'], $code))) {
-            throw ValidationException::withMessages(['code' => 'Kode tidak cocok.']);
+            // Five tries per code (DEC-077): say how many are left so a wrong digit does not feel like a trap.
+            $left = max(0, 5 - $r->session()->get('public_challenge.attempts'));
+
+            throw ValidationException::withMessages(['code' => $left > 0 ? 'Kode tidak cocok. Sisa '.$left.' kali percobaan.' : 'Kode tidak cocok. Tidak ada percobaan tersisa, minta kode baru.']);
         }
         abort_unless($r->secure() || $challenge['simulation'], 403);
         $lookup = ['email_key' => $challenge['email_key']];

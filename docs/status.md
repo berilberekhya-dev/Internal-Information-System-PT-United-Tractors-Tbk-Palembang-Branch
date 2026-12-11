@@ -25,6 +25,11 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
 
+### Langkah 4 (`gz-cashier`) - sebagian, belum ditandai
+
+- Selesai: antrean Cashier berurut "lewat target dulu, lalu keberangkatan terdekat" (`sort=target`, bawaan untuk Cashier, tes); panel Cashier dengan dua langkah berurutan memakai kata-kata spesifikasi (ST diproses dengan nomor resmi dan catatan, Kas keluar terkunci beserta alasannya sampai langkah 1 tercatat, garis konfirmasi di atas tombol sebagai pengganti dialog, catatan bahwa portal tidak menerbitkan ST dan tidak memindahkan uang, PDF dan cetak); sisa percobaan pada kode email (DEC-077, tes). Spesifikasi Surat Tugas terpisah lulus dengan panel baru (1,8 menit).
+- Belum: tampilan Cashier di `/pekerjaan?jenis=surat-tugas` dengan tombol hitungan sebagai filter, tabel mulai 1024 px dan tampilan tersimpan; surel Cashier berkelompok (keputusan Cryo: ya, perlu perubahan `Notices`); templat Detail untuk jenis lain. Tag `gz-cashier` belum dipasang.
+
 ### Langkah 3 (`gz-st`) - pelacak, keputusan, formulir pegawai dan detail di alamat kanonik
 
 - Pelacak paket pada halaman detail Surat Tugas (dipakai bersama oleh ruang kerja, pemohon dan pintu publik): Pengajuan diterima, tiap tahap persetujuan, ST diproses, Kas keluar, Administrasi selesai; titik tersambung satu garis, titik berlingkar "Di sini" atau "Giliran kamu" di tahap sekarang, putus-putus di depan, "Tidak dilanjutkan" setelah penolakan. Bukti: `docs/evidence/ground-zero/st-tracker-*.png`.

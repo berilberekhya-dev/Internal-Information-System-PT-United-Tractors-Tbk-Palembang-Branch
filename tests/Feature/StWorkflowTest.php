@@ -229,6 +229,18 @@ class StWorkflowTest extends TestCase
         $this->assertSame([$done->id, $late->id, $soon->id, $later->id], $order('?sort=departure'), 'the plain departure order is still there');
     }
 
+    public function test_a_wrong_email_code_says_how_many_tries_are_left_and_the_sixth_is_refused(): void
+    {
+        $this->post('/public/identity/code', ['name' => $this->employee->name, 'employee_id' => $this->employee->nrp, 'email' => $this->employee->email])->assertRedirect();
+        $real = session('public_challenge.simulation_code');
+        $wrong = $real === '111111' ? '222222' : '111111';
+        foreach ([4, 3, 2, 1] as $left) {
+            $this->post('/public/identity/verify', ['code' => $wrong])->assertSessionHasErrors(['code' => 'Kode tidak cocok. Sisa '.$left.' kali percobaan.']);
+        }
+        $this->post('/public/identity/verify', ['code' => $wrong])->assertSessionHasErrors(['code' => 'Kode tidak cocok. Tidak ada percobaan tersisa, minta kode baru.']);
+        $this->post('/public/identity/verify', ['code' => $real])->assertSessionHasErrors(['code' => 'Kode berakhir. Minta kode baru.']);
+    }
+
     public static function routes(): array
     {
         return array_map(fn ($k, $v) => [$k, $v], array_keys(Directory::ROUTES), array_values(Directory::ROUTES));

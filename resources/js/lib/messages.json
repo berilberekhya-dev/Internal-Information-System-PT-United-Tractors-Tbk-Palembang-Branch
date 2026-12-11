@@ -1730,5 +1730,10 @@
   "Belum": "Not yet",
   "Tercatat :time oleh :name": "Recorded :time by :name",
   "Administrasi selesai. Pengingat berhenti :time.": "Administration complete. Reminders stopped :time.",
-  "Estimasi dari pemohon, bukan jumlah yang dibayarkan.": "Estimate from the requester, not the amount paid."
+  "Estimasi dari pemohon, bukan jumlah yang dibayarkan.": "Estimate from the requester, not the amount paid.",
+  "Kode tidak cocok. Sisa 4 kali percobaan.": "The code does not match. 4 tries left.",
+  "Kode tidak cocok. Sisa 3 kali percobaan.": "The code does not match. 3 tries left.",
+  "Kode tidak cocok. Sisa 2 kali percobaan.": "The code does not match. 2 tries left.",
+  "Kode tidak cocok. Sisa 1 kali percobaan.": "The code does not match. 1 try left.",
+  "Kode tidak cocok. Tidak ada percobaan tersisa, minta kode baru.": "The code does not match. No tries left, ask for a new code."
 }
