@@ -195,12 +195,26 @@ class StWorkflowTest extends TestCase
         $actor = $this->staff[$step->role];
         $key = (string) \Illuminate\Support\Str::uuid();
         $send = fn (string $k) => $this->actingAs($actor)->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => 'approved', 'confirmed' => true, 'decision_key' => $k]);
-        $send($key)->assertRedirect('/st/tasks/'.$st->id)->assertSessionHas('success');
-        $send($key)->assertRedirect('/st/tasks/'.$st->id)->assertSessionHas('success');   // the answer never arrived, the page sends it again
+        $home = '/pekerjaan/'.\App\Services\WorkReference::for('surat-tugas', $st->id);
+        $send($key)->assertRedirect($home)->assertSessionHas('success');
+        $send($key)->assertRedirect($home)->assertSessionHas('success');   // the answer never arrived, the page sends it again
         $this->assertSame(1, \Illuminate\Support\Facades\DB::table('st_events')->where('request_id', $st->id)->where('kind', 'approved')->count());
         $this->assertSame($key, $step->fresh()->decision_key);
         $send((string) \Illuminate\Support\Str::uuid())->assertStatus(409);   // a different intent on a decided step is still refused
         $this->actingAs($actor)->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => 'approved', 'confirmed' => true, 'decision_key' => 'not-a-uuid'])->assertSessionHasErrors('decision_key');
+    }
+
+    public function test_the_canonical_address_opens_the_detail_in_place_for_those_who_may_see_it(): void
+    {
+        $st = $this->submit();
+        $nomor = \App\Services\WorkReference::for('surat-tugas', $st->id);
+        $first = $st->steps()->where('status', 'pending')->firstOrFail();
+        $this->actingAs($this->staff[$first->role])->get('/pekerjaan/'.$nomor)->assertOk()
+            ->assertInertia(fn ($page) => $page->component('StDetail')->where('nomor', $nomor)->where('mode', 'approver')->where('record.id', $st->id));
+        $this->actingAs($this->staff['CASHIER'])->get('/pekerjaan/'.$nomor)->assertOk()->assertInertia(fn ($page) => $page->where('mode', 'cashier'));
+        $waiting = $st->steps()->where('status', 'waiting')->firstOrFail();
+        $this->actingAs($this->staff[$waiting->role])->get('/pekerjaan/'.$nomor)->assertNotFound();   // a step that is not active yet sees nothing
+        $this->actingAs($this->staff[$first->role])->post('/st/tasks/'.$st->id.'/decision', ['step' => $first->id, 'decision' => 'approved', 'confirmed' => true])->assertRedirect('/pekerjaan/'.$nomor);
     }
 
     public static function routes(): array

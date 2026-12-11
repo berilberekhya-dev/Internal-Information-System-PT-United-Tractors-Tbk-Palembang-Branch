@@ -175,7 +175,7 @@ export default function WorkspaceLayout({children}: {children: ReactNode}) {
   const hasMoreItem = nav.primary.some((entry) => entry.key === 'lainnya');
   const accountButton = (variant: 'bar' | 'rail') => (
     <button type="button" className="ut-account" aria-haspopup="dialog" aria-expanded={accountOpen} onClick={() => setAccountOpen(true)} aria-label={t('Akun') + ': ' + user.name + (user.department ? ' · ' + user.department : '')}>
-      <span className="ut-avatar">{initials(user.name)}</span>
+      <span className="ut-avatar" data-initials={initials(user.name)} aria-hidden="true" />
       {variant === 'bar' && <span className="ut-account-name">{user.name}</span>}
     </button>
   );

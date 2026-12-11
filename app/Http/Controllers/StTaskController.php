@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\StRequest;
 use App\Services\St\Directory;
+use App\Services\St\Identity;
 use App\Services\St\ReminderPolicy;
 use App\Services\St\Workflow;
 use Carbon\CarbonImmutable as Clock;
@@ -111,6 +112,19 @@ class StTaskController extends Controller
         return Inertia::render($r->is('public/*') ? 'Public/StList' : 'StList', ['records' => $page, 'mode' => $mode, 'counts' => $counts, 'filters' => $f]);
     }
 
+    /** The canonical address /pekerjaan/{nomor}: the requester sees their own request, staff see what their role may see; anyone else gets a 404. */
+    public function open(Request $r, int $id)
+    {
+        $person = Identity::person($r);
+        $own = $person ? StRequest::where('person_id', $person->id)->where('email', $person->email)->find($id) : null;
+        if ($own) {
+            return $this->display($r, $own, 'mine');
+        }
+        [$q, $mode] = $this->scope($r);
+
+        return $this->display($r, $q->findOrFail($id), $mode);
+    }
+
     public function show(Request $r, int $id)
     {
         [$q,$mode] = $this->scope($r);
@@ -144,7 +158,7 @@ class StTaskController extends Controller
         $data = $r->validate(['decision' => 'required|in:approved,rejected', 'step' => 'required|integer', 'decision_key' => 'nullable|uuid', 'note' => ($r->input('decision') === 'rejected' ? 'required|min:30' : 'nullable').'|string|max:500', 'confirmed' => 'accepted']);
         $workflow->decide($r->user(), $id, $data['step'], $data['decision'], $data['note'] ?? null, $data['decision_key'] ?? null);
 
-        return redirect('/st/tasks/'.$id)->with('success', 'Keputusan persetujuan telah tercatat.');
+        return redirect(\App\Services\WorkItems::href('surat-tugas', $id, \App\Services\WorkReference::for('surat-tugas', $id)))->with('success', 'Keputusan persetujuan telah tercatat.');
     }
 
     public function checkpoint(Request $r, int $id, Workflow $workflow)
@@ -152,7 +166,7 @@ class StTaskController extends Controller
         $data = $r->validate(['kind' => 'required|in:processed,completed', 'confirmed' => 'accepted', 'external_reference' => 'nullable|string|max:160', 'note' => 'nullable|string|max:500']);
         $workflow->checkpoint($r->user(), $id, $data['kind'], $data['external_reference'] ?? null, $data['note'] ?? null);
 
-        return redirect('/st/tasks/'.$id)->with('success', 'Konfirmasi Cashier telah tercatat.');
+        return redirect(\App\Services\WorkItems::href('surat-tugas', $id, \App\Services\WorkReference::for('surat-tugas', $id)))->with('success', 'Konfirmasi Cashier telah tercatat.');
     }
 
     public function pdf(Request $r, int $id, string $mode)

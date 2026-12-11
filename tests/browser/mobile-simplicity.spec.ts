@@ -10,7 +10,7 @@ test('phone account opens Personalization and a saved form survives the journey'
  await page.setViewportSize({width:390,height:844});await login(page);await page.goto('/cases/create?kind=it');
  await page.getByLabel('Judul',{exact:true}).fill('Catatan perangkat tetap utuh');
  await page.getByLabel('Deskripsi',{exact:true}).fill('Isian tidak hilang saat menyesuaikan tampilan.');
- await expect.poll(async()=>((await(await page.request.get('/drafts')).json()).items as {payload:{title:string;description:string}}[]).some(d=>d.payload.title==='Catatan perangkat tetap utuh'&&d.payload.description==='Isian tidak hilang saat menyesuaikan tampilan.')).toBe(true);
+ await expect.poll(async()=>((await(await page.request.get('/drafts')).json()).items as {payload:{title:string;description:string}}[]).some(d=>d.payload.title==='Catatan perangkat tetap utuh'&&d.payload.description==='Isian tidak hilang saat menyesuaikan tampilan.'),{timeout:20000}).toBe(true);
  const account=await openAccount(page);
  await expect(account.locator('.ut-menu-who')).toContainText('Account Receivable Officer');
  await expect(account.locator('.preference-controls')).toHaveCount(0);

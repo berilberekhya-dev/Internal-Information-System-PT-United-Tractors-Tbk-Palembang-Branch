@@ -247,6 +247,8 @@ textarea.ut-input { min-height: 7.5rem; resize: vertical; }
 .ut-account:hover { background: var(--cekung); }
 .ut-account:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
 .ut-avatar { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-penuh); background: var(--cekung); border: 1px solid var(--garis-kontrol); color: var(--teks); font: 700 var(--label-size)/1 var(--font-sans); flex: none; }
+/* The initials are drawn, not written: they are decoration, and text inside the button that its accessible name does not contain fails WCAG 2.5.3 (axe label-content-name-mismatch). */
+.ut-avatar::before { content: attr(data-initials); }
 .ut-account-name { display: none; text-align: left; font: var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans); }
 .ut-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; container: portal / inline-size; } /* legacy page bodies query the named container "portal" until they move */
 .ut-main { flex: 1 1 auto; min-width: 0; max-width: none; margin: 0; padding: var(--space-4); padding-bottom: calc(var(--tinggi-bilah) + env(safe-area-inset-bottom, 0px) + var(--space-6)); scroll-padding-bottom: calc(var(--tinggi-bilah) + env(safe-area-inset-bottom, 0px) + var(--space-6)); outline: none; }

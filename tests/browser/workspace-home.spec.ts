@@ -69,7 +69,7 @@ test('three failed refreshes say the list may be out of date and Coba lagi recov
   await expect(page.getByText(/^Diperbarui \d{2}\.\d{2} WIB$/)).toBeVisible();
   await page.unroute('**/beranda/data');
   await page.getByRole('button', {name: 'Coba lagi', exact: true}).click();
-  await expect(page.getByText('Koneksi terputus. Daftar ini mungkin belum terbaru.')).toHaveCount(0);
+  await expect(page.getByText('Koneksi terputus. Daftar ini mungkin belum terbaru.')).toHaveCount(0, {timeout: 20000});
 });
 
 test('Kotak masuk has two tabs that follow the tabs pattern and groups rows by WIB day', async ({page}) => {

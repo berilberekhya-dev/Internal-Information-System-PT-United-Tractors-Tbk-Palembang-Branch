@@ -88,9 +88,12 @@ class WorkController extends Controller
     /** The one canonical address of a work item. It answers with the module page until the Detail template reaches that module. */
     public function resolve(Request $r, string $nomor)
     {
-        $path = WorkItems::resolve($nomor, $r->user());
-        abort_unless($path, 404);
+        $found = WorkReference::resolve($nomor);
+        abort_unless($found, 404);
+        if ($found['kind'] === 'surat-tugas') {
+            return app(StTaskController::class)->open($r, $found['record_id']);   // the page itself answers here, no redirect
+        }
 
-        return redirect($path);
+        return redirect(WorkItems::modulePath($found['kind'], $found['record_id'], $r->user()));
     }
 }

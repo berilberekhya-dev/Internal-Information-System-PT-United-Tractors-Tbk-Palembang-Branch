@@ -13,7 +13,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-tokens` | Token, kontras, font, 14 komponen | Ditandai |
 | `gz-shell` | Bingkai ruang kerja, navigasi dan hitungan, peta 301, Bantuan | Ditandai |
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Ditandai |
-| `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Belum |
+| `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Ditandai |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Belum |
 | `gz-public` | Pintu publik dan Lacak pengajuan | Belum |
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Belum |
@@ -25,11 +25,15 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
 
-### Langkah 3 (`gz-st`) - sebagian, belum ditandai
+### Langkah 3 (`gz-st`) - pelacak, keputusan, formulir pegawai dan detail di alamat kanonik
 
-- Selesai: pelacak paket pada halaman detail Surat Tugas (dipakai bersama oleh ruang kerja, pemohon dan pintu publik): Pengajuan diterima, tiap tahap persetujuan, ST diproses, Kas keluar, Administrasi selesai, titik tersambung satu garis, titik berlingkar "Di sini" atau "Giliran kamu" di tahap sekarang, putus-putus di depan, "Tidak dilanjutkan" setelah penolakan. Diperiksa pada pengajuan fiktif di 390 dan 1440 px (`docs/evidence/ground-zero/st-tracker-*.png`) dan lewat alur setujui sampai tahap Cashier.
-- Selesai: kunci idempotensi keputusan (DEC-076, migrasi 000017, tes) dan lembar Setujui dan Tolak.
-- Belum: formulir baru di dua pintu (identitas, langkah 1 dan 2, periksa jawaban, terkirim), templat Detail langsung di `/pekerjaan/{nomor}` (kini mengalihkan ke `/st/tasks/{id}` atau `/st/mine/{id}`), suara kamu di seluruh teks ST dan pesan server, peta 301 untuk jalur ST, tes axe dan Chromium untuk halaman ST (runtime ST lokal `st-local.spec.ts` belum dijalankan ulang). Tag `gz-st` baru dipasang setelah itu.
+- Pelacak paket pada halaman detail Surat Tugas (dipakai bersama oleh ruang kerja, pemohon dan pintu publik): Pengajuan diterima, tiap tahap persetujuan, ST diproses, Kas keluar, Administrasi selesai; titik tersambung satu garis, titik berlingkar "Di sini" atau "Giliran kamu" di tahap sekarang, putus-putus di depan, "Tidak dilanjutkan" setelah penolakan. Bukti: `docs/evidence/ground-zero/st-tracker-*.png`.
+- Kunci idempotensi keputusan (DEC-076, migrasi 000017, tes) dan lembar Setujui dan Tolak (`ReasonDialog`: akibat lebih dulu, catatan opsional atau alasan 30 sampai 500 karakter). Suara kamu pada empat teks server Surat Tugas yang masih memakai Anda.
+- Formulir pegawai baru (`StForm.tsx`, dipakai juga oleh pintu publik): satu halaman dengan Perjalanan dan Biaya, peringatan dari tabel teks, lalu Periksa jawaban dengan rute persetujuan dan kalimat ke mana pengajuan masuk; satu tombol utama. Alamat kerja `/layanan/surat-tugas/baru`, `/st/new` menjawab 301 dan menjaga `?previous`.
+- Detail terbuka di tempat pada `/pekerjaan/{nomor}` (`StTaskController::open`: pemohon melihat miliknya, staf melihat sesuai perannya, selain itu 404); keputusan dan konfirmasi Cashier mendarat di alamat itu.
+- Tes: PHPUnit 229/229, Concurrency 16/16, `npm run check`. Runtime Surat Tugas terpisah (`node scripts/st-local.mjs --browser --rebuild`, lalu `node scripts/st-local-browser.mjs chromium`): `st-local.spec.ts` lulus, yaitu empat rute sampai Administrasi selesai, otorisasi, PDF, pelacakan publik dan penolakan (1,8 menit); spesifikasinya diadaptasi ke bingkai, pelacak dan lembar keputusan. Pindaian axe pada halaman detail staf menemukan satu pelanggaran nyata, yaitu nama tombol akun tidak memuat teks yang terlihat (WCAG 2.5.3, untuk nama dengan dua inisial); inisial kini digambar lewat konten buatan CSS.
+- Peluncur `scripts/st-local.mjs` memakai Windows PowerShell untuk dua kueri proses (host ini tanpa pwsh) dan setup global Playwright membiarkan runtime itu. Kode verifikasi email dibatasi per alamat: jangan menjalankan ulang spesifikasi ini berturut-turut kurang dari sekitar 10 menit.
+- Sengaja belum di langkah ini: URL pintu publik `/ajukan/...`, `/terkirim`, `/lacak` (gz-public), surel Cashier berkelompok dan sisa percobaan kode (gz-cashier), templat Detail untuk jenis selain Surat Tugas, pembaruan artefak design system (perubahan nama ApprovalStep, props ReasonDialog, aturan sudut konsentris).
 
 ### Langkah 2 (`gz-home`) - model baca Pekerjaan, Beranda dan Kotak masuk
 
