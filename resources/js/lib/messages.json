@@ -1142,7 +1142,7 @@
   "Buat kode baru": "Create new code",
   "QR pemeriksaan izin keluar": "Departure verification QR",
   "Kode kedaluwarsa": "Code expired",
-  "Berlaku :seconds detik": "Valid for :seconds seconds",
+  "Berlaku :time lagi, sekali pakai.": "Valid for :time more, single use.",
   "Buat kode baru sebelum pemeriksaan pos.": "Create a new code before the gate check.",
   "Petugas harus memvalidasi kode dari perangkat pos dan mencocokkan kendaraan serta pengemudi. Screenshot approval bukan izin keluar.": "The guard must validate the code on the gate device and match the vehicle and driver. An approval screenshot is not a departure permit.",
   "Pindai QR": "Scan QR",
@@ -1169,7 +1169,6 @@
   "Akun peminjam tidak dapat digunakan.": "The borrower account cannot be used.",
   "Kendaraan masih tercatat di luar pos.": "The vehicle is still recorded outside the gate.",
   "Posisi awal kendaraan belum dikonfirmasi.": "The initial vehicle position has not been confirmed.",
-  "Kode tidak sah, kedaluwarsa, atau sudah digunakan.": "The code is invalid, expired or already used.",
   "Kondisi atau izin berubah. Minta kode pemeriksaan baru.": "The condition or permit changed. Request a new inspection code.",
   "Kendaraan di luar layanan portal.": "Vehicle outside portal services.",
   "Posisi berubah. Periksa ulang kendaraan.": "The position changed. Check the vehicle again.",
@@ -1760,5 +1759,9 @@
   "Cashier": "Cashier",
   "Tidak ada pengajuan yang sesuai": "No matching requests",
   "Tidak ada pengajuan yang siap diproses.": "No requests are ready to process.",
-  "Pengajuan baru muncul di sini begitu masuk ke cabang kamu.": "New requests appear here as soon as they reach your branch."
+  "Pengajuan baru muncul di sini begitu masuk ke cabang kamu.": "New requests appear here as soon as they reach your branch.",
+  "Kode tidak dikenal.": "The code is not known.",
+  "Kode sudah dipakai.": "The code has already been used.",
+  "Kode sudah diganti kode baru.": "The code was replaced by a newer one.",
+  "Kode lewat 30 menit.": "The code is older than 30 minutes."
 }

@@ -116,9 +116,9 @@ class GateService
             $r = VehicleRequest::lockForUpdate()->findOrFail($request->id);
             abort_unless(GuestApplicant::owns($u, $r, 'user_id'), 403);
             $this->permit($v, $r);
-            GateToken::where('vehicle_request_id', $r->id)->whereNull('consumed_at')->update(['expires_at' => now()]);
+            GateToken::where('vehicle_request_id', $r->id)->whereNull('consumed_at')->where('expires_at', '>', now())->update(['expires_at' => now(), 'superseded_at' => now()]);
             $code = strtoupper(bin2hex(random_bytes(5)));
-            $t = GateToken::create(['vehicle_request_id' => $r->id, ...GuestApplicant::ownerColumns($u, 'user_id'), 'code_hash' => hash('sha256', $code), 'vehicle_version' => $v->version, 'gate_version' => $v->gate_version, 'expires_at' => now()->addSeconds(90)]);
+            $t = GateToken::create(['vehicle_request_id' => $r->id, ...GuestApplicant::ownerColumns($u, 'user_id'), 'code_hash' => hash('sha256', $code), 'vehicle_version' => $v->version, 'gate_version' => $v->gate_version, 'expires_at' => now()->addSeconds(config('portal.gate_proof_seconds'))]);
 
             return ['code' => $code, 'expires_at' => $t->expires_at->toIso8601String(), 'plate' => $v->plate, 'borrower' => $u->name, 'request_id' => $r->id];
         });
@@ -128,9 +128,14 @@ class GateService
     {
         $q = GateToken::where('code_hash', hash('sha256', strtoupper(trim($code))));
         $t = ($lock ? $q->lockForUpdate() : $q)->first();
-        if (! $t || $t->consumed_at || ! $t->expires_at->isFuture()) {
-            $this->fail('Kode tidak sah, kedaluwarsa, atau sudah digunakan.');
-        }
+        // Four reasons instead of one sentence (DEC-079): the officer is allowed to know why a code fails, the driver only sees that it did.
+        match (true) {
+            ! $t => $this->fail('Kode tidak dikenal.'),
+            (bool) $t->consumed_at => $this->fail('Kode sudah dipakai.'),
+            (bool) $t->superseded_at => $this->fail('Kode sudah diganti kode baru.'),
+            ! $t->expires_at->isFuture() => $this->fail('Kode lewat '.intdiv(config('portal.gate_proof_seconds'), 60).' menit.'),
+            default => null,
+        };
 
         return $t;
     }

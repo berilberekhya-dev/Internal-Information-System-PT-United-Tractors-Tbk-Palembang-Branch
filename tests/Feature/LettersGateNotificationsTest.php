@@ -6,6 +6,8 @@ use App\Mail\PortalNotice;
 use App\Models\GateDevice;
 use App\Models\GateEvent;
 use App\Models\GateGuard;
+use App\Models\GateShift;
+use App\Models\GateToken;
 use App\Models\NotificationDelivery;
 use App\Models\NotificationOutbox;
 use App\Models\PortalNotification;
@@ -22,6 +24,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -129,7 +132,8 @@ class LettersGateNotificationsTest extends TestCase
         $v->increment('version');
         $this->postJson('/gate/inspect', ['code' => $proof['code']])->assertUnprocessable();
         $proof = app(GateService::class)->issue($u, $r);
-        Carbon::setTestNow(now()->addSeconds(91));
+        Carbon::setTestNow(now()->addMinutes(31));
+        GateShift::query()->update(['last_action_at' => now()]);
         $this->postJson('/gate/inspect', ['code' => $proof['code']])->assertUnprocessable();
         $v->update(['gate_position' => 'unknown']);
         $this->postJson('/vehicle-requests/'.$r->id.'/exit-proof')->assertUnprocessable();
@@ -139,6 +143,43 @@ class LettersGateNotificationsTest extends TestCase
         $u->update(['active' => false]);
         $this->postJson('/gate/inspect', ['code' => $proof['code']])->assertUnprocessable();
         $this->assertDatabaseMissing('gate_events', ['action' => 'exit', 'result' => 'accepted']);
+    }
+
+    public function test_a_gate_proof_lasts_thirty_minutes_once_and_every_refusal_says_why(): void
+    {
+        [$u,$a,$v,$r] = $this->vehicle();
+        $this->pos();
+        $service = app(GateService::class);
+        $reason = fn (string $code) => $this->postJson('/gate/inspect', ['code' => $code])->assertUnprocessable()->json('errors.action.0');
+        $this->assertSame('Kode tidak dikenal.', $reason('BADBADBAD0'));
+
+        $proof = $service->issue($u, $r);
+        $this->assertSame(now()->addSeconds(1800)->toIso8601String(), $proof['expires_at'], 'a proof lasts 30 minutes');
+        Carbon::setTestNow(now()->addSeconds(1799));
+        GateShift::query()->update(['last_action_at' => now()]);
+        $this->postJson('/gate/inspect', ['code' => $proof['code']])->assertOk();
+        Carbon::setTestNow(now()->addSecond());
+        GateShift::query()->update(['last_action_at' => now()]);
+        $this->assertSame('Kode lewat 30 menit.', $reason($proof['code']), 'at 30:00 it is over, at 29:59 it was still good');
+
+        $first = $service->issue($u, $r);
+        $second = $service->issue($u, $r);
+        $this->assertSame('Kode sudah diganti kode baru.', $reason($first['code']));
+        $this->assertNotNull(GateToken::where('code_hash', hash('sha256', $first['code']))->value('superseded_at'));
+        $this->assertNull(GateToken::where('code_hash', hash('sha256', $proof['code']))->value('superseded_at'), 'a proof that simply ran out is not marked as replaced');
+
+        $checked = $this->postJson('/gate/inspect', ['code' => $second['code']])->assertOk()->json();
+        $this->postJson('/gate/crossing', ['vehicle_id' => $v->id, 'version' => $checked['version'], 'action' => 'exit', 'code' => $second['code'], 'identity_confirmed' => true, 'plate_confirmed' => true, 'submission_key' => Str::uuid()->toString()])->assertOk();
+        $this->assertSame('Kode sudah dipakai.', $reason($second['code']));
+    }
+
+    public function test_the_superseded_column_migration_can_be_rolled_back_and_applied_again(): void
+    {
+        $migration = require database_path('migrations/2026_12_11_000018_add_superseded_at_to_gate_tokens.php');
+        $migration->down();
+        $this->assertFalse(Schema::hasColumn('gate_tokens', 'superseded_at'));
+        $migration->up();
+        $this->assertTrue(Schema::hasColumn('gate_tokens', 'superseded_at'));
     }
 
     public function test_midnight_return_allowed_new_departure_needs_current_day_and_revocation_preserves_approval(): void
