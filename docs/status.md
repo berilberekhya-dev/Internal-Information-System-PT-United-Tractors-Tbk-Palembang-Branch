@@ -1,3 +1,34 @@
+## Redesign ground-zero (cabang `ux-plan`) - mulai 11 Desember 2026
+
+Atas permintaan pengguna, [rencana ground-zero](specs/00-ground-zero-plan.md) dijalankan langkah demi langkah di cabang `ux-plan` (DEC-070, DEC-071, DEC-072). Spesifikasi tiap langkah ada di `docs/specs/`; aturan untuk asisten AI ada di [CLAUDE.md](../CLAUDE.md). Tidak ada push, tidak ada merge ke `master`, dan tidak ada deploy.
+
+### Rollback ground-zero
+
+Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Titik pulih awal: `gz-base` (`39580c1`, sama dengan `ux-p3-speed`).
+
+| Tag | Isi | Status |
+| :- | :- | :- |
+| `gz-base` | `ux-plan` apa adanya sebelum redesign | Ditandai |
+| `gz-step0` | Spesifikasi dan keputusan masuk repositori, utang tes dilunasi | Berjalan |
+| `gz-tokens` | Token, kontras, font, 14 komponen | Belum |
+| `gz-shell` | Tiga layout, navigasi dan hitungan, peta 301, Pengaturan | Belum |
+| `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Belum |
+| `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Belum |
+| `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Belum |
+| `gz-public` | Pintu publik dan Lacak pengajuan | Belum |
+| `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Belum |
+| `gz-kelola` | Kelola di shell baru | Belum |
+
+- Melihat keadaan sebelum redesign: `git checkout gz-base`. Kembali ke satu langkah: `git checkout gz-home` dan seterusnya. Kembali ke pekerjaan terbaru: `git switch ux-plan`.
+- Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
+- Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
+- Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Langkah 0 - keputusan, spesifikasi dan utang tes
+
+- Spesifikasi masuk ke `docs/specs/` (templat, spesifikasi 01 sampai 03, ekspor rencana revisi 58) dan `CLAUDE.md` diganti dengan versi yang menambah aturan redesign dengan teks lama tetap utuh (path diperbaiki). DEC-070 sampai DEC-072 ditulis. Daftar [permintaan ke pemilik data](pilot/ground-zero-requests.md) dibuat; pemilik dan tenggat menunggu Cryo.
+- Utang tes: ReportLab dipasang di Python 3.12 lingkungan ini, sehingga 4 tes PDF `StWorkflowTest` yang gagal sejak sebelum rencana kini lulus. WebKit portable `webkit-2359` ternyata sudah ada di `.runtime/playwright` dan cocok dengan Playwright 1.63.0; jalankan dengan `PLAYWRIGHT_BROWSERS_PATH=.runtime/playwright PORTAL_BROWSER_ENGINE=webkit`.
+
 ## Rencana UI/UX P1 (cabang `ux-plan`) - 10 Desember 2026
 
 Atas permintaan pengguna, rencana peningkatan alur dan UI/UX dijalankan bertahap (Step 0, P1.1 tema, P1.2+P1.5 navigasi/Beranda, P1.3+P1.4 daftar/detail). Bukti tangkapan layar sebelum/sesudah: `docs/evidence/ux-plan-2026-12/` (1440×900 dan 390×844, terang/gelap, akun ADH QA).

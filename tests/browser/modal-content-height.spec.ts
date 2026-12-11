@@ -34,6 +34,7 @@ test('short dialogs retain content height and long dialogs scroll on both browse
  await expect.poll(()=>page.locator('dialog[open]').evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(388);
  await body.evaluate(el=>{el.scrollTop=el.scrollHeight;});await page.getByLabel('Alasan pengalihan').fill('Dapat diketik saat ruang mengecil');
  await expect(page.locator('dialog[open] .modal-heading button')).toBeVisible();await expect(page.locator('dialog[open] .modal-footer')).toBeVisible();
- await page.keyboard.press('Escape');expect(await page.evaluate(()=>getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
+ // The dialog holds typed text, so Escape asks once through the shared guard (DEC-056); leaving confirms it.
+ await page.keyboard.press('Escape');await page.getByRole('button',{name:'Ya, tinggalkan',exact:true}).click();expect(await page.evaluate(()=>getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

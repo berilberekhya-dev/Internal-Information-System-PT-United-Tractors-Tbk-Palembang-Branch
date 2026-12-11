@@ -577,3 +577,7 @@ P3.1 (DEC-069): CSS global digabung ke `tokens.css` + `app.css` dengan skrip (`w
 P3.2 (DEC-069): pemindaian aksesibilitas 42 → 4 (diperiksa), kontras lencana gelap, cincin fokus baris, target sentuh 44 px. Chromium 14/14. Commit `ux-p3-a11y`.
 
 P3.3 (DEC-069): WebP landing, pemecahan chunk, prefetch navigasi + pengosongan cache, `/health` ringan, kueri ganda Beranda. Pengukuran sebelum/sesudah di `after-p3-speed/summary.md`. Commit `ux-p3-speed`. P3 selesai.
+
+## 11 Desember 2026 - Redesign ground-zero, langkah 0
+
+Tag `gz-base` di `39580c1`. Spesifikasi, ekspor rencana (revisi 58) dan CLAUDE.md baru masuk ke repositori; DEC-070 sampai DEC-072 ditulis; daftar permintaan data dibuat. Baseline: PHPUnit 206 tes dengan 4 gagal (PDF ST, Python tanpa ReportLab); setelah ReportLab dipasang `StWorkflowTest` 16/16. Postgres dihidupkan tersembunyi di port 55432 (database tes `ut_portal_test`, dicek dengan `config:show`), runtime QA 8090 dihidupkan dari `.runtime/browser-1796866133262`.

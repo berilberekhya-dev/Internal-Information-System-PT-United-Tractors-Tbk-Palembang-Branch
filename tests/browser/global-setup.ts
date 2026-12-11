@@ -22,4 +22,6 @@ export default async function globalSetup(){
  const seed=path.join(current.directory,'private-seed');
  if(await fs.stat(seed).then(()=>true,()=>false)){await fs.rm(env.PORTAL_PRIVATE_STORAGE_ROOT,{recursive:true,force:true});await fs.cp(seed,env.PORTAL_PRIVATE_STORAGE_ROOT,{recursive:true});}
  console.log(`[reseed] ${current.database} restored from ${template}`);
+ // The DEC-053 gate vehicle lives outside the frozen seed, so it is prepared again after every restore (isolated QA only).
+ execFileSync(process.execPath,['scripts/prepare-dec053-browser.mjs'],{stdio:'pipe',windowsHide:true});
 }

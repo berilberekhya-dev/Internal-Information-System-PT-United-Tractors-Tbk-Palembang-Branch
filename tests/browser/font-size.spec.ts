@@ -47,7 +47,7 @@ test('rapid size saves remain ordered and failed save rolls back all controls',a
  await page.route('**/preferences',async route=>{sent.push(route.request().postDataJSON().font_size);await new Promise(r=>setTimeout(r,150));await route.continue();});
  await page.getByRole('radio',{name:/^Besar/}).check();await page.getByRole('radio',{name:/^Kecil/}).check();await page.getByRole('radio',{name:/^Sedang/}).check();
  await expect.poll(()=>sent.length).toBe(3);await expect(page.getByRole('status')).not.toHaveText('Menyimpan');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-font-size','medium');expect(sent).toEqual(['large','small','medium']);await page.unroute('**/preferences');
- await page.route('**/preferences',route=>route.abort());await page.getByRole('radio',{name:/^Besar/}).check();await expect(page.getByRole('alert')).toContainText('Pengaturan belum tersimpan');await expect(page.getByRole('radio',{name:/^Sedang/})).toBeChecked();await expect(page.locator('html')).toHaveAttribute('data-font-size','medium');await page.unroute('**/preferences');
+ await page.route('**/preferences',route=>route.abort());await page.getByRole('radio',{name:/^Besar/}).click(); // the failed save rolls the radio back at once, so check() would report no state changeawait expect(page.getByRole('alert')).toContainText('Pengaturan belum tersimpan');await expect(page.getByRole('radio',{name:/^Sedang/})).toBeChecked();await expect(page.locator('html')).toHaveAttribute('data-font-size','medium');await page.unroute('**/preferences');
  await selectSize(page,'large');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-font-size','large');
 });
 
