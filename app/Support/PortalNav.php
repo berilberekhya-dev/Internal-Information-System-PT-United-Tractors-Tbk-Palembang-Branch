@@ -19,7 +19,7 @@ final class PortalNav
     private const DESTINATIONS = [
         'beranda' => ['Beranda', 'house', '/beranda', ['/beranda']],
         'pekerjaan' => ['Pekerjaan', 'clipboard-list', '/pekerjaan', ['/pekerjaan', '/cases', '/vehicle-requests', '/st/mine', '/st/tasks']],
-        'layanan' => ['Layanan', 'square-plus', '/layanan', ['/layanan', '/cases/create', '/st/new', '/vehicles']],
+        'layanan' => ['Layanan', 'square-plus', '/layanan', ['/layanan', '/cases/create', '/vehicles']],
         'kotak' => ['Kotak masuk', 'inbox', '/kotak-masuk', ['/kotak-masuk', '/notifications']],
         'aset' => ['Aset', 'package', '/aset', ['/aset']],
         'kendaraan' => ['Kendaraan', 'car', '/vehicles', ['/vehicles', '/vehicle-requests', '/kelola/kendaraan']],

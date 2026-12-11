@@ -1,4 +1,5 @@
 import {expect as playwrightExpect, test, type BrowserContext, type Page} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
 
 type Applicant = {name: string; nrp: string; email: string; branch: string; reports_to: Record<string, string>};
@@ -42,23 +43,37 @@ async function submit(page: Page, applicant: Applicant, code: RouteCode, marker:
     if (code === 'BC') {
         await page.getByRole('checkbox', {name: /estimasi kasar/}).check();
         await page.getByLabel('TIKET (opsional)').fill('700000');
-        await expect(page.getByText(/Subtotal rincian melebihi estimasi kasar/)).toBeVisible();
+        await expect(page.getByText(/Total rincian lebih besar dari estimasi kasar/)).toBeVisible();
     }
-    await page.getByRole('button', {name: 'Tinjau pengajuan'}).click();
-    await expectPage(page, 'Tinjau pengajuan');
-    const stages = page.locator('.panel').filter({has: page.getByRole('heading', {name: 'Urutan persetujuan'})}).locator('li');
+    await page.getByRole('button', {name: 'Lanjut ke periksa jawaban'}).click();
+    await expectPage(page, 'Periksa jawaban');
+    const stages = page.locator('.ut-block').filter({has: page.getByRole('heading', {name: 'Rute persetujuan'})}).locator('li');
     await expect(stages).toHaveCount(Object.keys(applicant.reports_to).length);
     for (const [index, stage] of Object.keys(applicant.reports_to).entries()) {
-        await expect(stages.nth(index)).toContainText(stepName(stage) + ' ·');
+        await expect(stages.nth(index)).toContainText('(' + stepName(stage) + ')');
     }
     if (!['PART', 'BC'].includes(code)) await expect(page.getByText('Belum dirinci', {exact: true})).toBeVisible();
-    await page.getByRole('button', {name: 'Konfirmasi dan kirim'}).click();
+    await page.getByRole('button', {name: 'Kirim pengajuan'}).click();
     await expectPage(page, 'Detail pengajuan Surat Tugas');
     const id = new URL(page.url()).pathname.split('/').at(-1)!;
     const reference = (await page.locator('.page-heading p').innerText()).trim();
     expect(id).toMatch(/^\d+$/);
     expect(reference).toMatch(/^ST-/);
     return {id, reference};
+}
+
+// Workspace pages only (the public door is redone in gz-public): no serious or critical axe finding on the approver and Cashier views.
+async function expectNoSeriousAxe(page: Page, where: string) {
+    const result = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const serious = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + ': ' + v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | '));
+    expect(serious, where).toEqual([]);
+}
+
+// The tracker's last stop is "Administrasi selesai" and it is checked once both Cashier confirmations are recorded.
+async function expectAdministrationDone(page: Page) {
+    const last = page.locator('.ut-route-step').last();
+    await expect(last).toContainText('Administrasi selesai');
+    await expect(last).toHaveAttribute('data-state', 'approved');
 }
 
 async function confirm(page: Page, button: string, confirmation = button) {
@@ -102,7 +117,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
         await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(account);
         await page.getByLabel('Password', {exact: true}).fill(password);
         await signIn.click();
-        await expect(page).toHaveURL(/\/home$/);
+        await expect(page).toHaveURL(/\/beranda$/);
         staff.set(account, page);
         return page;
     };
@@ -112,9 +127,10 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
         await expect(link).toBeVisible();
         await link.click();
         await expectPage(page, 'Detail pengajuan Surat Tugas');
+        await expectNoSeriousAxe(page, 'Surat Tugas detail for ' + record.reference);
     };
     const checkPending = (page: Page, stage: string, timeout = 10_000) =>
-        expect(page.locator('li[aria-current="step"]')).toContainText(stepName(stage) + ' ·', {timeout});
+        expect(page.locator('li[aria-current="step"]')).toContainText(stepName(stage) + ': ', {timeout});
     const park = (page: Page) => page.goto('about:blank');
 
     try {
@@ -124,9 +140,10 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 let applicantPage: Page;
                 if (code === 'ADM') {
                     applicantPage = await auth(accounts.ADM);
-                    const privateService = applicantPage.locator('.sidebar a[href="/st/mine"]').first();
-                    if (!await privateService.isVisible()) await applicantPage.getByText('Pengajuan saya', {exact: true}).first().click();
-                    await privateService.click();
+                    // The five-item frame keeps "Pengajuan Surat Tugas" under Lainnya, or in the account menu when the bar has no Lainnya.
+                    const more = applicantPage.locator('nav.ut-nav:visible button.ut-nav-item');
+                    if (await more.count()) await more.click(); else await applicantPage.locator('.ut-account:visible').click();
+                    await applicantPage.getByRole('dialog').getByRole('link', {name: 'Pengajuan Surat Tugas', exact: true}).click();
                     await expectPage(applicantPage, 'Riwayat pengajuan saya');
                 } else {
                     const mobile = code === 'MEK-A' && browserName === 'webkit';
@@ -153,8 +170,8 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 const stages = Object.entries(employee.reports_to);
                 const cashier = await auth(accounts.CASHIER);
                 await task(cashier, record);
-                await expect(cashier.locator('.sidebar a[href="/st/tasks"]')).toBeVisible();
-                await expect(cashier.locator('.sidebar a[href="/st/mine"]')).toHaveCount(0);
+                await expect(cashier.locator('nav.ut-nav:visible a[href="/st/tasks"]')).toBeVisible();
+                await expect(cashier.locator('nav.ut-nav:visible a[href="/st/mine"]')).toHaveCount(0);
                 await expect(cashier.getByRole('link', {name: 'Unduh PDF'})).toHaveCount(0);
                 expect((await cashier.request.get(`/st/tasks/${record.id}/pdf/download`)).status()).toBe(409);
                 await park(cashier);
@@ -170,7 +187,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                     await checkPending(applicantPage, stage);
                     const actor = await auth(approver);
                     await task(actor, record);
-                    await confirm(actor, 'Setujui pengajuan');
+                    await confirm(actor, 'Setujui', 'Setujui pengajuan');
                     await expect(actor.getByRole('button', {name: 'Setujui pengajuan', exact: true})).toHaveCount(0);
                     await park(actor);
                     if (code === 'MEK-A' && index === 0) {
@@ -208,10 +225,10 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 await confirm(cashier, 'Konfirmasi ST telah diproses', 'Ya, sudah dilaksanakan');
                 await expect(cashier.getByText(/ST telah diproses · Menunggu kas keluar/).first()).toBeVisible();
                 await confirm(cashier, 'Konfirmasi kas keluar selesai', 'Ya, sudah dilaksanakan');
-                await expect(cashier.getByText('Administrasi selesai', {exact: true})).toBeVisible();
+                await expectAdministrationDone(cashier);
                 await park(cashier);
                 await applicantPage.reload();
-                await expect(applicantPage.getByText('Administrasi selesai', {exact: true})).toBeVisible();
+                await expectAdministrationDone(applicantPage);
                 results[code] = {reference: record.reference, id: record.id, stages: stages.map(([stage]) => stage), execution: 'completed'};
 
                 if (code === 'ADM') {
@@ -221,7 +238,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                     await verifyIdentity(tracking, employee, false);
                     await expectPage(tracking, 'Riwayat pengajuan saya');
                     await tracking.locator(`a[href="/public/st/history/${record.id}"]`).first().click();
-                    await expect(tracking.getByText('Administrasi selesai', {exact: true})).toBeVisible();
+                    await expectAdministrationDone(tracking);
                     const other = results['MEK-A'] as {id: string};
                     expect((await tracking.request.get('/public/st/history/' + other.id)).status()).toBe(404);
                     expect((await applicantPage.request.get('/st/tasks')).status()).toBe(403);
@@ -243,18 +260,20 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
             expect((await peer.request.get('/st/tasks/' + record.id)).status()).toBe(404);
             const owner = await auth(accounts['SPV-B']);
             await task(owner, record);
-            const note = owner.getByLabel('Catatan keputusan');
+            await owner.getByRole('button', {name: 'Tolak dengan alasan', exact: true}).click();
+            const sheet = owner.getByRole('dialog');
+            const note = sheet.getByLabel('Alasan penolakan');
             await note.fill('Kurang jelas');
-            await owner.getByRole('button', {name: 'Tolak pengajuan', exact: true}).click();
-            await expect(owner.getByText(/Tuliskan alasan penolakan sepanjang/)).toBeVisible();
+            await sheet.getByRole('button', {name: 'Tolak pengajuan', exact: true}).click();
+            await expect(sheet.getByText(/Alasan masih kurang/)).toBeVisible();
             const reason = 'Mohon lengkapi alamat tujuan dan jadwal kunjungan pelanggan pada pengajuan berikutnya.';
             await note.fill(reason);
-            await confirm(owner, 'Tolak pengajuan');
-            await expect(owner.getByRole('button', {name: 'Tolak pengajuan', exact: true})).toHaveCount(0);
+            await sheet.getByRole('button', {name: 'Tolak pengajuan', exact: true}).click();
+            await expect(owner.getByRole('dialog')).toHaveCount(0);
             await park(owner);
             await page.reload();
             await expect(page.getByText(reason, {exact: false}).first()).toBeVisible();
-            await expect(page.getByText('Tahap dihentikan', {exact: false})).toHaveCount(2);
+            await expect(page.getByText('Tidak dilanjutkan', {exact: true})).toHaveCount(5);
             await page.getByRole('link', {name: 'Buat pengajuan perbaikan'}).click();
             const corrected = await submit(page, employee, 'MEK-B', marker + '-perbaikan');
             expect(corrected.reference).not.toBe(record.reference);

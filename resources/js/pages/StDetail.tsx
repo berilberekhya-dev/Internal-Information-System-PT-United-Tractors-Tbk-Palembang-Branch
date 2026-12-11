@@ -92,6 +92,6 @@ export default function StDetail({nomor,record:r,mode,actorId,events,deliveries,
             <button className="button primary" disabled={form.processing} onClick={checkpoint}>{t(processing?'Konfirmasi ST telah diproses':'Konfirmasi kas keluar selesai')}</button></>}</div></Panel>}
         {cashier&&<><Panel title={t('Riwayat pengiriman')}><ul className="panel-body stack">{deliveries.map((d,i)=><li key={i}>{time(d.created_at)} · {d.title} · {d.state==='pending'?t('Dalam antrean'):label(d.state)}{d.attempts>0&&' · '+t(':n percobaan',{n:d.attempts})+' · '+time(d.attempted_at)}</li>)}</ul></Panel>
             <Panel title={t('Riwayat tindakan')}><ol className="panel-body">{events.map((e,i)=><li key={i}>{time(e.created_at)} · {label(e.kind)} · {e.actor_name||(e.kind==='submitted'?r.name:t('Sistem'))}</li>)}</ol></Panel></>}
-        {mine&&r.approval==='rejected'&&<Link className="button" href={(guest?'/public/st/new':'/st/new')+'?previous='+r.id}>{t('Buat pengajuan perbaikan')}</Link>}
+        {mine&&r.approval==='rejected'&&<Link className="button" href={(guest?'/public/st/new':'/layanan/surat-tugas/baru')+'?previous='+r.id}>{t('Buat pengajuan perbaikan')}</Link>}
     </div>;
 }

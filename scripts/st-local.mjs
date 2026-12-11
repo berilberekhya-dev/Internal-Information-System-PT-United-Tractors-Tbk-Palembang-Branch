@@ -28,19 +28,22 @@ const pidFile = name => path.join(folder, name + '.pid');
 const exists = file => fs.access(file).then(() => true, () => false);
 const execute = (file, argv, env) => runHidden(file, argv, {cwd: root, env, maxBuffer: 8 * 1024 * 1024});
 
+// Windows PowerShell 5.1 ships with Windows; PowerShell 7 does not exist on every host (this one has none), and both run these two -Command calls.
+const shell = process.platform === 'win32' ? 'powershell.exe' : 'pwsh';
+
 async function ownedPid(name) {
     const pid = Number(await fs.readFile(pidFile(name), 'utf8').catch(() => ''));
     if (!Number.isSafeInteger(pid) || pid <= 0) return null;
     const quote = value => "'" + value.replaceAll("'", "''") + "'";
     const query = `$service = Get-CimInstance Win32_Process -Filter "ProcessId=${pid}"; if ($service.ExecutablePath -eq ${quote(php)} -and $service.CommandLine -like ('*' + ${quote(tempMarker)} + '*')) { $service.ProcessId }`;
-    const result = await execute('pwsh', ['-NoProfile', '-Command', query], process.env);
+    const result = await execute(shell, ['-NoProfile', '-Command', query], process.env);
     return Number(result.stdout.trim()) === pid ? pid : null;
 }
 
 async function stopProfile() {
     for (const name of services) {
         const pid = await ownedPid(name);
-        if (pid) await execute('pwsh', ['-NoProfile', '-Command', 'Stop-Process -Id ' + pid], process.env);
+        if (pid) await execute(shell, ['-NoProfile', '-Command', 'Stop-Process -Id ' + pid], process.env);
     }
     console.log('Preview Surat Tugas ' + profile + ' dihentikan. Database simulasi tersedia untuk sesi berikutnya.');
 }

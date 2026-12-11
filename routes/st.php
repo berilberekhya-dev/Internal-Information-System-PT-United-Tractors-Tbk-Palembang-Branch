@@ -12,9 +12,11 @@ Route::prefix('public/st')->middleware(['throttle:120,1,st-public', PrivateStRes
     Route::get('history', 'history');
     Route::get('history/{id}', 'detail')->whereNumber('id');
 });
+// The workspace form lives under Layanan (DEC-073); the old address answers 301 for one release and keeps ?previous. The POST keeps /st/new.
+Route::middleware(['auth', 'portal', PrivateStResponse::class])->get('/layanan/surat-tugas/baru', [StEmployeeController::class, 'form']);
 Route::prefix('st')->middleware(['auth', 'portal', PrivateStResponse::class])->group(function () {
+    Route::get('new', fn (\Illuminate\Http\Request $request) => redirect('/layanan/surat-tugas/baru'.($request->getQueryString() ? '?'.$request->getQueryString() : ''), 301));
     Route::controller(StEmployeeController::class)->group(function () {
-        Route::get('new', 'form');
         Route::post('new', 'store')->middleware('throttle:12,1,st-submit');
         Route::get('mine', 'history');
         Route::get('mine/{id}', 'detail')->whereNumber('id');

@@ -340,6 +340,16 @@ textarea.ut-input { min-height: 7.5rem; resize: vertical; }
   .ut-inbox-meta { grid-column: 3; flex-direction: column; align-items: flex-end; }
 }
 
+/* Forms (spec 03): groups of fields, the review facts and the plain lists inside a block */
+.ut-form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3) var(--space-4); }
+.ut-block-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.ut-block-subtitle { font: var(--judul-item-weight) var(--judul-item-size)/var(--judul-item-line) var(--font-sans); }
+.ut-check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--target-sentuh); }
+.ut-check input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 2px; accent-color: var(--teks); }
+.ut-plain-list { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); list-style: decimal; }
+.ut-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (min-width: 640px) { .ut-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Concentric corners (DEC-075; design/tokens/concentric.mjs is the reference). A rounded child inside a rounded, padded parent
    follows the parent's corner: radius = outer - border - padding, never below half of outer, easing back to the child's own radius
    (--radius-sendiri, default radius-kontrol) and fully there at a gap of twice the outer radius. The parent sets --konsentris-luar

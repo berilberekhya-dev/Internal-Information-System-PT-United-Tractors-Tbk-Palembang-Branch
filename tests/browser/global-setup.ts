@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 
 export default async function globalSetup(){
  if(process.env.PORTAL_RESEED==='false')return;
+ if(process.env.PORTAL_ST_BROWSER==='true')return; // the Surat Tugas runtime (8097, scripts/st-local.mjs) has its own database and lifecycle
  const current=JSON.parse(await fs.readFile('.runtime/browser-current.json','utf8'));
  if(!/^ut_portal_browser_\d+$/.test(current.database)||!['http://127.0.0.1:8090','http://127.0.0.1:8091'].includes(process.env.PORTAL_BASE_URL??''))throw Error('Reseed only runs against the isolated QA database.');
  if(process.env.PORTAL_BASE_URL?.endsWith(':8091'))return; // container runtime has its own lifecycle
