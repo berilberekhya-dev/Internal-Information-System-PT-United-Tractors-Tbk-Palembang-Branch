@@ -21,7 +21,7 @@ class StEmployeeController extends Controller
     private function verify(Request $r)
     {
         if (! $r->isMethod('GET')) {
-            throw ValidationException::withMessages(['identity' => 'Sesi verifikasi berakhir. Verifikasi kembali identitas Anda sebelum mengirim.']);
+            throw ValidationException::withMessages(['identity' => 'Sesi verifikasi berakhir. Verifikasi kembali identitasmu sebelum mengirim.']);
         }
         if (! $r->is('public/*')) {
             return Inertia::render('StEnrollment');
@@ -37,9 +37,9 @@ class StEmployeeController extends Controller
         $r->session()->put('public_return', $destination);
         $grant = $r->session()->get('st_grant');
         if ($grant && $grant['expires'] <= now()->timestamp) {
-            PublicSession::notice($r, 'Sesi pemohon berakhir', 'Verifikasi email berlaku 2 jam. Masukkan email Anda lagi untuk melihat atau mengajukan Surat Tugas; pengajuan yang sudah dikirim tetap tersimpan.');
+            PublicSession::notice($r, 'Sesi pemohon berakhir', 'Verifikasi email berlaku 2 jam. Masukkan emailmu lagi untuk melihat atau mengajukan Surat Tugas; pengajuan yang sudah dikirim tetap tersimpan.');
         } elseif ($grant && $scope === 'submit') {
-            PublicSession::notice($r, 'Lengkapi identitas untuk mengajukan', 'Sesi Anda saat ini hanya untuk melacak pengajuan. Untuk membuat Surat Tugas baru, verifikasi lagi dengan nama, NRP dan email yang terdaftar.');
+            PublicSession::notice($r, 'Lengkapi identitas untuk mengajukan', 'Sesimu saat ini hanya untuk melacak pengajuan. Untuk membuat Surat Tugas baru, verifikasi lagi dengan nama, NRP dan email yang terdaftar.');
         }
 
         return redirect('/public/identity');

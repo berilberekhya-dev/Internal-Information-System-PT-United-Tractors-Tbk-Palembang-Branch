@@ -188,7 +188,7 @@ class Notices
                         'at' => $now->setTimezone(config('st.timezone'))->format('d/m/Y H:i').' WIB',
                         'url' => rtrim(config('public_services.url'), '/').$path, 'banner' => 'Pengajuan Surat Tugas',
                         'action' => $stream ? 'Buka Tugas Saya' : 'Lacak Pengajuan',
-                        'guidance' => $stream ? 'Masuk ke portal untuk melihat tugas Anda.' : 'Verifikasi email Anda untuk melihat riwayat pengajuan.',
+                        'guidance' => $stream ? 'Masuk ke portal untuk melihat tugas kamu.' : 'Verifikasi email kamu untuk melihat riwayat pengajuan.',
                         'footer' => 'Pesan otomatis dari Portal Operasional Internal.',
                     ]));
                     $state = config('mail.mailers.public_services.transport') === 'smtp' ? 'accepted' : 'test_transport';
