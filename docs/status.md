@@ -15,9 +15,9 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Ditandai |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Ditandai |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Ditandai |
-| `gz-public` | Pintu publik dan Lacak pengajuan | Belum |
+| `gz-public` | Pintu publik dan Lacak pengajuan | Belum (spesifikasi 04 ditulis, menunggu dua jawaban Cryo) |
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Ditandai |
-| `gz-kelola` | Kelola di shell baru | Belum |
+| `gz-kelola` | Kelola di shell baru | Belum (halaman Kelola sudah berada di bingkai baru sejak `gz-shell`; isi tiap halaman belum dirancang ulang) |
 
 - Catatan `gz-home`: pada tag itu strip tab Kotak masuk melebar 6 px di layar 320 px; diperbaiki di commit `db48b55` setelah tag (tag tidak dipindah). Commit sesudah `gz-home` (sudut konsentris, tiga bagian `gz-st`, perbaikan tab) belum bertag; `gz-st` baru ditandai setelah bagian yang tersisa selesai.
 - Melihat keadaan sebelum redesign: `git checkout gz-base`. Kembali ke satu langkah: `git checkout gz-home` dan seterusnya. Kembali ke pekerjaan terbaru: `git switch ux-plan`.
