@@ -16,7 +16,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Ditandai |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Ditandai |
 | `gz-public` | Pintu publik dan Lacak pengajuan | Belum |
-| `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Belum |
+| `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Ditandai |
 | `gz-kelola` | Kelola di shell baru | Belum |
 
 - Catatan `gz-home`: pada tag itu strip tab Kotak masuk melebar 6 px di layar 320 px; diperbaiki di commit `db48b55` setelah tag (tag tidak dipindah). Commit sesudah `gz-home` (sudut konsentris, tiga bagian `gz-st`, perbaikan tab) belum bertag; `gz-st` baru ditandai setelah bagian yang tersisa selesai.
@@ -24,6 +24,12 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Langkah 5 (`gz-pos`) - bukti 30 menit, empat alasan dan layar Pos baru
+
+- Selesai: bukti keluar berlaku 30 menit dan sekali pakai dari konfigurasi `portal.gate_proof_seconds` (DEC-079, tes 29:59 sah dan 30:00 tidak); penolakan kode menyebut alasannya (tidak dikenal, sudah dipakai, sudah diganti kode baru, lewat 30 menit) lewat migrasi `gate_tokens.superseded_at` dengan `down()` yang dites; hitung mundur pengemudi dalam menit:detik. Kunci idempotensi Catat keluar dan Catat masuk ternyata sudah ada (`submission_key`, dites pada percobaan ulang dengan kunci sama), jadi tidak ada kode baru untuk butir itu. Layar Pos baru (`PosLayout`, `Gate.tsx`): kamera terbuka langsung, "Ketik kode" selalu ada, satu pita vonis (Bukti sah, Tidak sah dengan alasannya, Tidak dapat diverifikasi dengan Coba lagi dan SOP), kecocokan plat dan kartu pegawai dikonfirmasi sebelum Catat keluar, Data tidak cocok memilih plat atau identitas, Tercatat lalu kembali ke pindai dalam 3 detik (sentuhan menjeda), Catat masuk dengan daftar kendaraan di luar, dan percobaan ulang dengan kunci yang sama setelah balasan hilang.
+- Tes: PHPUnit 236/236 di `ut_portal_test`, Concurrency 16/16, `npm run check`; `notifications-letters-gate.spec.ts` (Chromium, empat tes) lulus termasuk pairing, PIN, offline, vonis, balasan hilang, Catat masuk dan kode terpakai ditolak; pindaian axe bersih pada aktivasi, shift, pindai dan vonis tidak sah di 390 px, terang dan gelap, tanpa luapan.
+- Belum diuji: pemeriksaan di luar ruangan siang dan malam pada ponsel gerbang nyata (rencana 14.3), kamera sungguhan (probe berjalan tanpa kamera), WebKit, dan layar vonis Bukti sah di ponsel (tercakup spesifikasi fungsional, tangkapan layarnya hanya lewat galeri komponen). Terjemahan Inggris "Kode lewat 30 menit." hanya untuk nilai bawaan.
 
 ### Langkah 4 (`gz-cashier`) - antrean, dua konfirmasi, surel berkelompok dan sisa percobaan
 

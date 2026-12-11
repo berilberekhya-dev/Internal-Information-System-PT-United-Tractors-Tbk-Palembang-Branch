@@ -9,6 +9,7 @@ installHistoryGuard();
 import {createRoot} from 'react-dom/client';
 import {createInertiaApp,router,usePage} from '@inertiajs/react';
 import {createElement,useLayoutEffect,type ReactNode,type ComponentType} from 'react';
+import PosLayout from './layouts/PosLayout';
 import WorkspaceLayout from './layouts/WorkspaceLayout';
 import PortalEntry,{shouldPlayIntro} from './components/PortalEntry';
 import PageRenderBoundary from './components/PageRenderBoundary';
@@ -38,6 +39,7 @@ createInertiaApp({title:title=>title+', Portal UT Palembang',resolve:async name=
  recordPageLoad(name,loadFailed);
  const Localized:PageComponent=(props)=>{const {locale}=usePreferences();const url=usePage().url;return <><PageRenderBoundary key={url}>{createElement(Original,{...props,_locale:locale})}</PageRenderBoundary><FlashNotice/></>;};
  if(!loadFailed&&!name.startsWith('Public/')&&!name.startsWith('Dev/')&&name!=='Login'&&name!=='Error'&&name!=='Gate')Localized.layout=(page:ReactNode)=><WorkspaceLayout>{page}</WorkspaceLayout>;
+ if(!loadFailed&&name==='Gate')Localized.layout=(page:ReactNode)=><PosLayout>{page}</PosLayout>;
  if(!loadFailed)resolvedPages.set(name,Localized);
  return Localized;
 },setup({el,App,props}){
