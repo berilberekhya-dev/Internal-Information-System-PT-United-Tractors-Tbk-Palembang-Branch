@@ -1,5 +1,6 @@
 import {test, expect, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {concentricRadius} from '../../design/tokens/concentric.mjs';
 
 // Look and accessibility of the 14 design system components (plan 14.2, spec 01): the gallery at phone and desktop width
 // in both themes. Screenshots are kept as evidence in docs/evidence/ground-zero (they are not pixel baselines: fonts and
@@ -71,3 +72,30 @@ test('ReasonDialog keeps typed text, checks the length on send and busy buttons 
   await dialog.getByRole('button', {name: 'Tolak pengajuan'}).click();
   await expect(dialog).toBeHidden();
 });
+
+test('concentric corners: the CSS helper gives the radius the rule gives, at four paddings and for the action bar buttons', async ({page}) => {
+  await open(page, 1440, 900, 'light');
+  const measured = await page.evaluate(() => {
+    const px = (value: string) => parseFloat(value);
+    const own = px(getComputedStyle(document.documentElement).getPropertyValue('--radius-kontrol'));
+    const pairs = Array.from(document.querySelectorAll<HTMLElement>('[data-konsentris]')).map((parent) => {
+      const child = parent.firstElementChild as HTMLElement;
+      const style = getComputedStyle(parent);
+      return {name: parent.dataset.konsentris, outer: px(style.borderTopLeftRadius), border: px(style.borderTopWidth), padding: px(style.paddingTop), actual: px(getComputedStyle(child).borderTopLeftRadius)};
+    });
+    const bar = document.querySelector<HTMLElement>('.ut-action-bar:not([data-form="bottom"])');
+    const button = bar?.querySelector<HTMLElement>('.ut-action-bar-buttons .ut-button');
+    const barStyle = bar ? getComputedStyle(bar) : null;
+    return {own, pairs, bar: bar && button && barStyle ? {outer: px(barStyle.borderTopLeftRadius), border: px(barStyle.borderTopWidth), padding: px(barStyle.paddingTop), actual: px(getComputedStyle(button).borderTopLeftRadius)} : null};
+  });
+  expect(measured.pairs).toHaveLength(4);
+  for (const pair of measured.pairs) {
+    expect(pair.actual, pair.name).toBeCloseTo(concentricRadius({outer: pair.outer, border: pair.border, padding: pair.padding, own: measured.own}), 1);
+  }
+  // The smallest padding follows the plain subtraction (12 - 1 - 4 = 7); the widest is back at the button's own radius.
+  expect(measured.pairs[0].actual).toBeCloseTo(7, 1);
+  expect(measured.pairs[3].actual).toBeCloseTo(measured.own, 1);
+  expect(measured.bar).not.toBeNull();
+  expect(measured.bar!.actual).toBeCloseTo(concentricRadius({...measured.bar!, own: measured.own}), 1);
+});
+

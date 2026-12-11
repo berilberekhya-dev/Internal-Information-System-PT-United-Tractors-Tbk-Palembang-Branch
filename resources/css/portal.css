@@ -340,6 +340,21 @@ textarea.ut-input { min-height: 7.5rem; resize: vertical; }
   .ut-inbox-meta { grid-column: 3; flex-direction: column; align-items: flex-end; }
 }
 
+/* Concentric corners (DEC-075; design/tokens/concentric.mjs is the reference). A rounded child inside a rounded, padded parent
+   follows the parent's corner: radius = outer - border - padding, never below half of outer, easing back to the child's own radius
+   (--radius-sendiri, default radius-kontrol) and fully there at a gap of twice the outer radius. The parent sets --konsentris-luar
+   (its radius), --konsentris-garis (its border width) and --konsentris-isi (the padding between its edge and the child). */
+.ut-konsentris, .ut-action-bar-buttons .ut-button {
+  --jarak: calc(var(--konsentris-garis, 0px) + var(--konsentris-isi, 0px));
+  --lantai: calc(var(--konsentris-luar, var(--radius-panel)) / 2);
+  --lerp: clamp(0, tan(atan2(var(--jarak) - var(--lantai), var(--konsentris-luar, var(--radius-panel)) * 1.5)), 1);
+  border-radius: calc(max(var(--lantai), var(--konsentris-luar, var(--radius-panel)) - var(--jarak)) + (var(--radius-sendiri, var(--radius-kontrol)) - var(--lantai)) * var(--lerp) * var(--lerp) * (3 - 2 * var(--lerp)));
+}
+.ut-action-bar { --konsentris-luar: var(--radius-panel); --konsentris-garis: 1px; --konsentris-isi: var(--space-6); }
+.ut-action-bar[data-form="bottom"] { --konsentris-luar: 0px; --konsentris-isi: var(--space-3); }
+.ut-konsentris-demo { padding: var(--konsentris-isi); }
+.ut-konsentris-demo > .ut-konsentris { min-height: 3rem; background: var(--cekung); }
+
 /* Component gallery (Dev/Components): local and test environments only */
 .ut-gallery { min-height: 100vh; }
 .ut-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }

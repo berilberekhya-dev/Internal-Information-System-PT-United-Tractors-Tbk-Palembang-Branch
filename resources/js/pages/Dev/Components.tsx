@@ -1,5 +1,5 @@
 import {Head} from '@inertiajs/react';
-import {useState} from 'react';
+import {useState, type CSSProperties} from 'react';
 import {
   ActionBar, ApprovalRoute, Button, EmptyState, Field, Flag, InlineAlert, NavBar, ReasonDialog, ReminderLine, ScanResult, StatusChip, Timeline,
   WorkItemList, WorkItemRow, statusLabels, type Status,
@@ -161,6 +161,16 @@ export default function Components() {
             <div className="ut-gallery-pos"><ScanResult result="valid" direction="keluar" plate="BG 1234 AB" borrower="Rudi Hartono" nrp="80123456" unit="Service" expiresText="08.42 WIB (sisa 18 menit)" onRecord={async () => undefined} onMismatch={() => undefined} /></div>
             <div className="ut-gallery-pos"><ScanResult result="invalid" plate="BG 1234 AB" reason="Bukti sudah dipakai." onRetry={() => undefined} onShowSop={() => undefined} /></div>
             <div className="ut-gallery-pos"><ScanResult result="unverified" reason="Server tidak menjawab. Tidak ada izin yang disimpan di perangkat ini." onRetry={() => undefined} onShowSop={() => undefined} /></div>
+          </div>
+        </Section>
+
+        <Section id="konsentris" title="Sudut konsentris">
+          <div className="ut-gallery-row ut-gallery-top">
+            {['space-1', 'space-2', 'space-4', 'space-8'].map((space) => (
+              <div key={space} className="ut-panel ut-konsentris-demo" data-konsentris={space} style={{'--konsentris-luar': 'var(--radius-panel)', '--konsentris-garis': '1px', '--konsentris-isi': `var(--${space})`} as CSSProperties}>
+                <div className="ut-konsentris ut-gallery-pos" style={{width: '8rem'}} />
+              </div>
+            ))}
           </div>
         </Section>
       </main>

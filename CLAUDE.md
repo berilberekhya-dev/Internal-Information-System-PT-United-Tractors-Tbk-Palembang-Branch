@@ -35,6 +35,7 @@ Sources, in this order: AGENTS.md, docs/status.md, docs/decisions.md, the spec f
 
 - Tokens only. Colors, type, space, radius and sizes come from resources/css/tokens.css, generated from design/tokens/tokens.json. No raw hex outside tokens.css; type in rem, never px, so the text size setting works.
 - Kuning means "act here" and nothing else: the one primary button on a screen, the Giliran kamu flag, the active navigation item and the count badge. A list never carries a yellow button.
+- Concentric corners (DEC-075): a rounded child inside a rounded, padded parent has radius = parent radius minus border minus padding, never below half the parent radius, easing back to its own radius and fully there at a gap of twice the parent radius. Use `.ut-konsentris` with `--konsentris-luar`, `--konsentris-garis` and `--konsentris-isi` (resources/css/portal.css); `design/tokens/concentric.mjs` is the reference and `tests/frontend/concentric.test.mjs` holds the numbers.
 - One primary action per screen. No dead ends: every state, error included, offers a way forward.
 - Status is never color alone: a word and an icon, always.
 - Text size per account (DEC-055): Kecil, Sedang, Besar at 90, 100 and 120 percent; text of 12 px or less does not shrink and nothing else goes under 12 px; inputs stay at 16 px or more; logos, icons, QR codes, emails and exports do not scale.
