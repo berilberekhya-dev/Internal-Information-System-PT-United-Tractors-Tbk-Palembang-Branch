@@ -41,7 +41,7 @@ class StTaskController extends Controller
     {
         $f = $r->validate(['q' => 'nullable|string|max:160', 'status' => 'nullable|in:pending,approved,rejected,ready,awaiting_cashout,completed',
             'department' => 'nullable|string|max:80', 'stage' => 'nullable|in:SUPERVISOR,SDH,PDH,BM,ADH', 'approver' => 'nullable|string|max:160',
-            'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d', 'sort' => 'nullable|in:departure,oldest,newest',
+            'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d', 'sort' => 'nullable|in:departure,oldest,newest,target',
             'urgency' => 'nullable|in:overdue,near,delayed,target', 'age' => 'nullable|in:1,2,3,4']);
         $today = Clock::now(config('st.timezone'))->startOfDay();
         $close = $today->addDays(config('st.approval_target_days'))->toDateString();
@@ -103,8 +103,12 @@ class StTaskController extends Controller
             $q->whereHas('steps', fn ($s) => $s->where('status', 'pending')->when($f['stage'] ?? null, fn ($s, $v) => $s->where('role', $v))
                 ->when($f['approver'] ?? null, fn ($s, $v) => $s->where('assigned_name', 'ilike', '%'.$v.'%')));
         }
-        $sort = $f['sort'] ?? ($mode === 'mine' ? 'newest' : 'departure');
-        if ($sort === 'departure') {
+        $sort = $f['sort'] ?? ($mode === 'mine' ? 'newest' : ($mode === 'cashier' ? 'target' : 'departure'));
+        if ($sort === 'target') {
+            // The Cashier works what is past its target first, then what departs next (spec 03): unresolved and past departure before the rest.
+            $q->orderByRaw("case when execution not in ('completed', 'not_applicable') and approval <> 'rejected' and departure < ? then 0 else 1 end", [$today->toDateString()]);
+        }
+        if (in_array($sort, ['departure', 'target'], true)) {
             $q->orderBy('departure');
         }
         $page = $q->with('steps')->orderBy('submitted_at', $sort === 'newest' ? 'desc' : 'asc')->orderBy('id')->paginate(20)->withQueryString();

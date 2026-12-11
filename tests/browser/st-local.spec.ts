@@ -219,12 +219,12 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
                 await fs.writeFile(info.outputPath(code + '.pdf'), bytes);
                 await expect(cashier.getByText('Siap diproses Cashier', {exact: true})).toBeVisible();
-                await expect(cashier.getByRole('button', {name: 'Konfirmasi kas keluar selesai'})).toHaveCount(0);
+                await expect(cashier.getByRole('button', {name: 'Catat kas keluar'})).toHaveCount(0);
 
-                await cashier.getByLabel('Referensi eksternal (opsional)').fill('SIM-' + record.reference);
-                await confirm(cashier, 'Konfirmasi ST telah diproses', 'Ya, sudah dilaksanakan');
+                await cashier.getByLabel('Nomor ST resmi (opsional)').fill('SIM-' + record.reference);
+                await cashier.getByRole('button', {name: 'Konfirmasi ST diproses', exact: true}).click();
                 await expect(cashier.getByText(/ST telah diproses · Menunggu kas keluar/).first()).toBeVisible();
-                await confirm(cashier, 'Konfirmasi kas keluar selesai', 'Ya, sudah dilaksanakan');
+                await cashier.getByRole('button', {name: 'Catat kas keluar', exact: true}).click();
                 await expectAdministrationDone(cashier);
                 await park(cashier);
                 await applicantPage.reload();

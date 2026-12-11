@@ -217,6 +217,18 @@ class StWorkflowTest extends TestCase
         $this->actingAs($this->staff[$first->role])->post('/st/tasks/'.$st->id.'/decision', ['step' => $first->id, 'decision' => 'approved', 'confirmed' => true])->assertRedirect('/pekerjaan/'.$nomor);
     }
 
+    public function test_the_cashier_queue_lists_what_is_past_its_target_first_then_the_nearest_departure(): void
+    {
+        $make = fn (string $departure, string $execution, string $approval = 'approved') => StRequest::where('id', $this->submit()->id)->tap(fn ($q) => $q->update(['departure' => $departure, 'return_date' => $departure, 'approval' => $approval, 'execution' => $execution]))->first();
+        $done = $make(now('Asia/Jakarta')->subDays(5)->toDateString(), 'completed');
+        $late = $make(now('Asia/Jakarta')->subDays(1)->toDateString(), 'ready');
+        $soon = $make(now('Asia/Jakarta')->addDays(1)->toDateString(), 'ready');
+        $later = $make(now('Asia/Jakarta')->addDays(4)->toDateString(), 'awaiting_cashout');
+        $order = fn (string $query) => collect($this->actingAs($this->staff['CASHIER'])->get('/st/tasks'.$query)->viewData('page')['props']['records']['data'])->pluck('id')->all();
+        $this->assertSame([$late->id, $done->id, $soon->id, $later->id], $order(''), 'the default for the Cashier: past target first, then the nearest departure');
+        $this->assertSame([$done->id, $late->id, $soon->id, $later->id], $order('?sort=departure'), 'the plain departure order is still there');
+    }
+
     public static function routes(): array
     {
         return array_map(fn ($k, $v) => [$k, $v], array_keys(Directory::ROUTES), array_values(Directory::ROUTES));

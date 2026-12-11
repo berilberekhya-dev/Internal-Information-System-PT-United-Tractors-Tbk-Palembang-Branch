@@ -1716,5 +1716,19 @@
   "Total rincian": "Itemised total",
   "Setelah dikirim, pengajuan masuk ke :name (:role) dan bisa kamu lacak dengan Gmail ini.": "Once sent, the request goes to :name (:role) and you can track it with this Gmail.",
   "Setelah dikirim, pengajuan masuk ke :name (:role) dan bisa kamu lacak di Pekerjaan.": "Once sent, the request goes to :name (:role) and you can track it in Work.",
-  "Lanjut ke periksa jawaban": "Continue to check answers"
+  "Lanjut ke periksa jawaban": "Continue to check answers",
+  "Catat dua hal sebelum keberangkatan, berurutan.": "Record two things before departure, in order.",
+  "1. ST diproses di aplikasi internal": "1. ST processed in the internal application",
+  "Nomor ST resmi (opsional)": "Official ST number (optional)",
+  "Konfirmasi hanya setelah ST benar-benar diproses di aplikasi internal. Portal ini tidak menerbitkan ST.": "Confirm only after the ST has really been processed in the internal application. This portal does not issue STs.",
+  "Konfirmasi ST diproses": "Confirm ST processed",
+  "2. Kas keluar": "2. Cash out",
+  "Nomor referensi (opsional)": "Reference number (optional)",
+  "Catat hanya setelah kas benar-benar keluar. Portal ini tidak memindahkan uang.": "Record only after the cash has really gone out. This portal does not move money.",
+  "Terkunci": "Locked",
+  "Bisa dicatat setelah ST diproses.": "Can be recorded once the ST is processed.",
+  "Belum": "Not yet",
+  "Tercatat :time oleh :name": "Recorded :time by :name",
+  "Administrasi selesai. Pengingat berhenti :time.": "Administration complete. Reminders stopped :time.",
+  "Estimasi dari pemohon, bukan jumlah yang dibayarkan.": "Estimate from the requester, not the amount paid."
 }
