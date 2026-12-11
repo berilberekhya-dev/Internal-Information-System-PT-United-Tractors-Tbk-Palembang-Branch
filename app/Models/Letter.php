@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Letter extends Model
 {
+    use \App\Models\Concerns\HasWorkReference;
+
     protected $guarded = [];
 
     protected $hidden = ['submission_key', 'submission_hash'];
@@ -18,5 +20,10 @@ class Letter extends Model
     public function events()
     {
         return $this->hasMany(LetterEvent::class);
+    }
+
+    public function workKind(): string
+    {
+        return 'nomor-surat';
     }
 }

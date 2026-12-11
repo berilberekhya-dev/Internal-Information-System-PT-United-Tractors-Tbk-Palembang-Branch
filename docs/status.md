@@ -12,7 +12,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-step0` | Spesifikasi dan keputusan masuk repositori, utang tes dilunasi | Ditandai |
 | `gz-tokens` | Token, kontras, font, 14 komponen | Ditandai |
 | `gz-shell` | Bingkai ruang kerja, navigasi dan hitungan, peta 301, Bantuan | Ditandai |
-| `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Belum |
+| `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Ditandai |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Belum |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Belum |
 | `gz-public` | Pintu publik dan Lacak pengajuan | Belum |
@@ -23,6 +23,13 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Langkah 2 (`gz-home`) - model baca Pekerjaan, Beranda dan Kotak masuk
+
+- Backend (DEC-074): nomor referensi pendek `TK-2612-0318` (migrasi `2026_12_11_000015`, `WorkReference`, sifat `HasWorkReference` di enam model), tampilan `work_items_v` (migrasi `2026_12_11_000016`, `down()` bekerja), `WorkItems` (daftar, hitungan, `policyAllows`), `RoleBlock`, `WorkController` (`/beranda`, `/beranda/data`, `/kotak-masuk`, `/pekerjaan/{nomor}`). Hitungan navigasi kini satu kueri atas tampilan yang sama.
+- Frontend: `Home.tsx` (Perlu tindakan, Sedang berjalan, Lanjutkan draf, blok peran, keadaan koneksi), `Notifications.tsx` (dua tab dengan pola tab, kelompok hari WIB), `lib/status.ts` (satu-satunya tempat kode tahap menjadi kalimat), `lib/live.ts` (jajak 15 detik tanpa toast), gaya di `portal.css`.
+- Tes: `WorkItemsTest` (kesepakatan tampilan dan kebijakan untuk 26 keadaan dan 10 orang, urutan, Sedang berjalan, nomor, alamat kanonik, Kotak masuk keluar saat pekerjaan selesai), `WorkReferenceConcurrencyTest` (enam pengajuan serentak, enam nomor berbeda; bulan WIB), tes lama yang membaca properti Beranda lama diadaptasi, `workspace-home.spec.ts` (axe nol temuan serius di 390 dan 1440 px, terang dan gelap, tiga ukuran teks).
+- Runtime QA baru `ut_portal_browser_1796975292352` (runtime lama masih ada dan tidak dipakai lagi); fixture feedback "Demo E2E" kini ada di benih sehingga matriks halaman feedback punya rekaman.
 
 ### Langkah 1b (`gz-shell`) - bingkai ruang kerja, navigasi per peran, peta 301
 

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class AssetClaim extends Model
 {
+    use \App\Models\Concerns\HasWorkReference;
+
     protected $guarded = [];
 
     protected function casts(): array
@@ -21,5 +23,10 @@ class AssetClaim extends Model
     public function asset()
     {
         return $this->belongsTo(Asset::class);
+    }
+
+    public function workKind(): string
+    {
+        return 'klaim-aset';
     }
 }

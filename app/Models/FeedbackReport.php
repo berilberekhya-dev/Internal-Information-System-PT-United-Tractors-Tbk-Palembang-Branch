@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class FeedbackReport extends Model
 {
+    use \App\Models\Concerns\HasWorkReference;
+
     protected $guarded = [];
 
     public const STATUSES = ['backlog' => 'Backlog', 'in_progress' => 'In progress', 'dev_done' => 'Dev Done', 'ready_for_test' => 'Ready for Test', 'closed' => 'Closed', 'blocked' => 'Blocked', 're_open' => 'Re-Open'];
@@ -62,5 +64,10 @@ class FeedbackReport extends Model
     public function attachments()
     {
         return $this->hasMany(Attachment::class, 'owner_id')->where('owner_type', 'feedback');
+    }
+
+    public function workKind(): string
+    {
+        return 'feedback';
     }
 }

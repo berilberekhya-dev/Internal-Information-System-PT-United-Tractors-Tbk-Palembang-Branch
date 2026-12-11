@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class CaseRecord extends Model
 {
+    use \App\Models\Concerns\HasWorkReference;
+
     protected $guarded = [];
 
     protected function casts(): array
@@ -46,5 +48,10 @@ class CaseRecord extends Model
     public function attachments()
     {
         return $this->hasMany(Attachment::class, 'owner_id')->where('owner_type', 'case');
+    }
+
+    public function workKind(): string
+    {
+        return $this->kind === 'it' ? 'tiket-it' : 'temuan';
     }
 }

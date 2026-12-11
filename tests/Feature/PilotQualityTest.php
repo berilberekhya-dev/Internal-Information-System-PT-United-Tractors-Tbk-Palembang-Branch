@@ -11,6 +11,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Services\OperationalDiagnostics;
+use App\Services\WorkReference;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -79,7 +80,7 @@ class PilotQualityTest extends TestCase
         foreach (['in_progress', 'awaiting_verification'] as $stage) {
             CaseRecord::create(['kind' => 'it', 'title' => $stage, 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $reporter->id, 'pic_id' => $u->id, 'status' => 'open', 'stage' => $stage]);
         }
-        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('stats.tasks', 1));
+        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('perluTindakan.total', 1)->where('perluTindakan.items.0.title', 'in_progress')->where('perluTindakan.items.0.tahap.code', 'dikerjakan'));
         $this->get('/cases?kind=all&scope=team&assigned=me&actionable=1&sort=oldest')->assertInertia(fn (Assert $p) => $p->where('records.total', 1)->where('records.data.0.stage', 'in_progress'));
     }
 
@@ -94,9 +95,9 @@ class PilotQualityTest extends TestCase
         $older->forceFill(['created_at' => now()->subDays(5)])->save();
         $mine = CaseRecord::create(['kind' => 'it', 'title' => 'My ticket', 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $u->id, 'pic_id' => $reporter->id, 'status' => 'open', 'stage' => 'in_progress']);
         $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p
-            ->where('actions.0.key', 'ca'.$older->id)->where('actions.0.type', 'Temuan menunggu PIC')->where('actions.0.who', $reporter->name)
-            ->where('actions.1.key', 'ct'.$newer->id)->where('actions.1.href', '/cases/'.$newer->id)
-            ->where('mine.0.key', 'c'.$mine->id)->where('mine.0.step', 'in_progress')->where('mine.0.who', $reporter->name));
+            ->where('perluTindakan.items.0.key', 'temuan:'.$older->id)->where('perluTindakan.items.0.tahap.code', 'menunggu-pic')->where('perluTindakan.items.0.holder.name', 'PQ home')
+            ->where('perluTindakan.items.1.key', 'tiket-it:'.$newer->id)->where('perluTindakan.items.1.href', '/pekerjaan/'.WorkReference::for('tiket-it', $newer->id))
+            ->where('sedangBerjalan.items.0.key', 'tiket-it:'.$mine->id)->where('sedangBerjalan.items.0.tahap.code', 'dikerjakan')->where('sedangBerjalan.items.0.holder.name', $reporter->name));
         // Queues read oldest first by default; the reporter's own list stays newest first.
         $this->get('/cases?kind=all&scope=team')->assertInertia(fn (Assert $p) => $p->where('records.data.0.id', $older->id));
     }

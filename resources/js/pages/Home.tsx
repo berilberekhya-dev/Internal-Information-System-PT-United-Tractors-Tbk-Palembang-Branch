@@ -1,22 +1,153 @@
-import {Head,Link,usePage,router} from '@inertiajs/react';import {useState,type ReactNode} from 'react';import {ArrowUpRight,CheckCheck,Award,Building2,CalendarDays} from 'lucide-react';import {PageHeading,Modal} from '../components/UI';import type {SharedProps,Info,Achievement} from '../types';import {date,age,label,caseStage} from '../lib/display';import {t} from '../lib/i18n';import {draftRequest,type DraftRecord} from '../lib/drafts';
-type Item={key:string;type:string;title:string;who:string|null;href:string;since:string|null;step?:string};
-type Props={departments:{name:string;allowed:boolean}[];stats:Record<string,number>;information:Info[];canApprove:boolean;showcase:Achievement[];drafts:DraftRecord[];actions?:Item[];mine?:Item[]};
-// DEC-067 Beranda order: what waits on me now (actual items, oldest first) → what I submitted that is still moving → drafts → a compact strip of references.
-export default function Home({departments,stats,information,canApprove,showcase=[],drafts=[],actions=[],mine=[]}:Props){
- const user=usePage<SharedProps>().props.auth.user!;const [allDrafts,setAllDrafts]=useState(false),[remove,setRemove]=useState<DraftRecord|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);const has=(cap:string)=>user.capabilities.includes(cap);
- const queues=[{href:'/cases?kind=all&scope=mine&stage=awaiting_verification&sort=oldest',title:'Periksa hasil pekerjaan',count:stats.verification},...(canApprove?[{href:'/vehicles?status=pending&scope=approvals&sort=oldest',title:'Persetujuan kendaraan',count:stats.approvals}]:[]),{href:'/cases?kind=all&scope=team&assigned=me&status=open&actionable=1&sort=oldest',title:'Tugas saya',count:stats.tasks},...(has('manage_assets')?[{href:'/aset?scope=manage&claim_status=pending',title:'Verifikasi alokasi aset',count:stats.asset_claims}]:[]),...(user.team_ids.length?[{href:'/cases?kind=finding&scope=team&status=open',title:'Penanganan temuan',count:stats.team_findings}]:[]),...(user.team_codes.includes('IT')?[{href:'/cases?kind=it&scope=team&status=open',title:'Tangani tiket IT',count:stats.it_tasks}]:[])].filter(q=>q.count>0);
- // Queue links only where the list above does not already show every item of that kind.
- const more=queues.filter(q=>q.count>actions.filter(a=>a.type===q.title).length);
- const waitsOn=(who:string|null)=>who===user.name?t('Anda'):who??'—';
- const row=(item:Item,extra?:ReactNode)=><li key={item.key}><Link href={item.href} className="home-row"><span className="home-row-main"><small>{t(item.type)}</small><strong>{item.title}</strong></span>{extra}<span className="home-row-meta">{item.who&&<span>{t(item.step?'Menunggu':'Dari')}: <b>{waitsOn(item.who)}</b></span>}{item.since&&<time dateTime={item.since} title={date(item.since)}>{age(item.since)}</time>}</span><ArrowUpRight size={16} aria-hidden="true"/></Link></li>;
- return <><Head title={t('Beranda')}/><PageHeading title={t('Selamat datang kembali, :name!',{name:user.name.split(' ')[0]})} description={date(new Date().toISOString(),false)} action={<Link className="button primary" href="/layanan">{t('Ajukan layanan')}<ArrowUpRight size={18}/></Link>}/>
- <section className="home-block" aria-labelledby="home-actions"><div className="section-heading"><h2 id="home-actions">{t('Perlu tindakan')}</h2></div>{actions.length?<><ul className="home-list panel">{actions.map(item=>row(item))}</ul>{more.length>0&&<p className="home-queues"><span>{t('Lihat semua')}:</span>{more.map(q=><Link key={q.href} href={q.href}>{t(q.title)} <b>{q.count}</b></Link>)}</p>}</>:queues.length?<ul className="home-list panel">{queues.map(q=><li key={q.href}><Link href={q.href} className="home-row"><span className="home-row-main"><strong>{t(q.title)}</strong></span><span className="home-row-meta"><b>{q.count}</b></span><ArrowUpRight size={16} aria-hidden="true"/></Link></li>)}</ul>:<div className="quiet-summary"><CheckCheck size={22}/><div><strong>{t('Tidak ada tindakan yang menunggu Anda')}</strong><p>{t('Ajukan layanan baru dari tombol di atas.')}</p></div></div>}</section>
- {mine.length>0&&<section className="home-block" aria-labelledby="home-mine"><div className="section-heading"><h2 id="home-mine">{t('Pengajuan saya yang berjalan')}</h2></div><ul className="home-list panel">{mine.map(item=>row(item,<span className={'badge home-row-step '+(item.step==='stale'||item.step==='awaiting_verification'?'warning':'')}>{item.type==='Pengajuan kendaraan'?label(item.step!):caseStage(item.step!)}</span>))}</ul></section>}
- {drafts.length>0&&<section className="home-block"><div className="section-heading"><h2>{t('Lanjutkan draft')}</h2><span className="muted">{drafts.length}/10</span>{drafts.length>3&&<button type="button" className="text-button" aria-expanded={allDrafts} onClick={()=>setAllDrafts(v=>!v)}>{t(allDrafts?'Tampilkan lebih sedikit':'Lihat semua draft')}</button>}</div><p className="draft-help">{t('Privat untuk akun Anda · kedaluwarsa setelah 7 hari tidak aktif.')}</p><div className="draft-list">{(allDrafts?drafts:drafts.slice(0,3)).map(d=><div key={d.id} className="draft-row"><Link href={d.resume_url}><strong>{String(d.payload.title??d.payload.purpose??t('Draft baru'))||t('Draft baru')}</strong><small>{t(d.type==='vehicle'||d.type==='vehicle_refresh'?'Pengajuan kendaraan':d.type==='it'?'Tiket IT':d.type==='resolution'?'Hasil pekerjaan':'Temuan')}{' · '+date(d.updated_at)}</small><span>{t('Berlaku sampai')} {date(d.expires_at)}</span></Link><button className="button" onClick={()=>setRemove(d)}>{t('Hapus')}</button></div>)}</div></section>}
- <section className="home-strip" aria-label={t('Lainnya')}>
-  <Link href="/showcase" className="home-strip-item"><Award size={18} aria-hidden="true"/><span><strong>{t('Pelatihan & pencapaian')}</strong><small>{showcase[0]?.title??t('Belum ada pencapaian yang ditampilkan')}</small></span></Link>
-  <Link href="/information" className="home-strip-item"><CalendarDays size={18} aria-hidden="true"/><span><strong>{t('Informasi terbaru')}</strong><small>{information[0]?information[0].title+(information[0].starts_at?' · '+date(information[0].starts_at,false):''):t('Belum ada informasi terbaru')}</small></span></Link>
-  {user.is_head&&<div className="home-strip-item"><Building2 size={18} aria-hidden="true"/><span><strong>{t('Ruang departemen')}</strong><span className="home-strip-links">{departments.map(d=>{const readOnly=user.role_code!=='BM'&&d.name!==user.department;return <Link key={d.name} href={'/departments/'+d.name} className={readOnly?'read-only':undefined} title={t(readOnly?'Lihat informasi':'Buka departemen')}>{d.name}</Link>;})}</span></span></div>}
- </section>
- <Modal open={!!remove} onClose={()=>setRemove(null)} title={t('Hapus draft?')} footer={<><button className="button" onClick={()=>setRemove(null)}>{t('Batal')}</button><button className="button danger" disabled={busy} onClick={async()=>{if(!remove)return;setBusy(true);setError('');try{await draftRequest('/drafts/'+remove.id,'DELETE',{revision:remove.revision});setRemove(null);router.reload({only:['drafts']});}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>{t('Hapus')}</button></>}><p>{t('Isian dan foto draft ini akan dihapus. Bukti transaksi yang sudah dikirim tetap disimpan.')}</p>{error&&<p role="alert">{error}</p>}</Modal></>;
+import {Head, Link, router} from '@inertiajs/react';
+import {useEffect, useRef, useState} from 'react';
+import {Modal} from '../components/UI';
+import {Button, EmptyState, InlineAlert, WorkItemList, WorkItemRow} from '../components/portal';
+import {date} from '../lib/display';
+import {draftRequest, type DraftRecord} from '../lib/drafts';
+import {t} from '../lib/i18n';
+import {wibTime} from '../lib/format';
+import {useLive} from '../lib/live';
+import {clockParts, holderText, overdueLabel, stageSentence, type WorkRow} from '../lib/status';
+
+// Beranda (spec 02): what waits for me first, then where my own requests are, then the block for my role. The server sends
+// codes and numbers; lib/status.ts turns them into sentences. Perlu tindakan holds only rows a server policy allows me to act on.
+type Stat = {label: string; count: number | null; href: string; tone?: 'overdue'};
+type Block = {title: string; lead?: string; stats: Stat[]; links: {label: string; href: string; readOnly?: boolean}[]; action: {label: string; href: string} | null};
+type Lists = {perluTindakan: {items: WorkRow[]; total: number}; sedangBerjalan: {items: WorkRow[]; total: number}; blokPeran: Block | null; diperbarui: string};
+type Props = Lists & {lead: 'approver' | 'other'; drafts: DraftRecord[]};
+
+const draftKind = (d: DraftRecord) => (d.type === 'vehicle' || d.type === 'vehicle_refresh' ? 'Pengajuan kendaraan' : d.type === 'it' ? 'Tiket IT' : d.type === 'resolution' ? 'Hasil pekerjaan' : 'Temuan');
+
+function row(r: WorkRow) {
+  return (
+    <WorkItemRow
+      key={r.key} nomor={r.nomor || '—'} type={r.type} title={r.title} stage={stageSentence(r.tahap, r.holder)} status={r.status}
+      holder={holderText(r.tahap, r.holder)} myTurn={r.myTurn} overdue={overdueLabel(r.overdueDays)} clock={clockParts(r.clock)}
+      href={r.href} action={r.action ? {label: t(r.action), href: r.href} : undefined}
+    />
+  );
+}
+
+export default function Home({perluTindakan, sedangBerjalan, blokPeran, diperbarui, lead, drafts}: Props) {
+  const live = useLive<Lists>('/beranda/data', {perluTindakan, sedangBerjalan, blokPeran, diperbarui}, diperbarui);
+  const waiting = live.data.perluTindakan;
+  const running = live.data.sedangBerjalan;
+  const block = live.data.blokPeran;
+  const [allDrafts, setAllDrafts] = useState(false);
+  const [remove, setRemove] = useState<DraftRecord | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [announce, setAnnounce] = useState('');
+  const previous = useRef(perluTindakan.total);
+
+  // A count that goes up is spoken once; a count that goes down or stays is silent (spec 02 section 9).
+  useEffect(() => {
+    if (waiting.total > previous.current) setAnnounce(t(':n pekerjaan baru menunggu kamu.', {n: waiting.total - previous.current}));
+    previous.current = waiting.total;
+  }, [waiting.total]);
+
+  const nothing = waiting.items.length === 0 && running.items.length === 0 && drafts.length === 0 && !block;
+  const sentence = waiting.total === 0
+    ? t('Tidak ada yang menunggu kamu.')
+    : lead === 'approver' ? t(':n pekerjaan menunggu keputusan kamu. Yang paling dekat waktunya ada di atas.', {n: waiting.total}) : t(':n pekerjaan menunggu kamu. Yang paling lama menunggu ada di atas.', {n: waiting.total});
+
+  return (
+    <div className="ut-page">
+      <Head title={t('Beranda')} />
+      <div className="ut-page-head">
+        <h1 className="ut-page-title">{t('Perlu tindakan')}</h1>
+        <p className="ut-page-lead">{sentence}</p>
+        <p className="ut-sr" role="status" aria-live="polite">{announce}</p>
+      </div>
+
+      {live.failures >= 3 && (
+        <InlineAlert tone="warning" title={t('Koneksi terputus. Daftar ini mungkin belum terbaru.')} text={t('Diperbarui :time', {time: wibTime(live.lastGood)})} action={{label: t('Coba lagi'), onClick: () => live.poll()}} />
+      )}
+
+      {nothing ? (
+        <div className="ut-panel"><EmptyState icon="inbox" title={t('Belum ada pekerjaan')} text={t('Pengajuan dan laporan kamu muncul di sini.')} action={{label: t('Buka Layanan'), href: '/layanan'}} /></div>
+      ) : (
+        <>
+          <section className="ut-section" aria-labelledby="perlu-tindakan">
+            <h2 className="ut-sr" id="perlu-tindakan">{t('Menunggu kamu')}</h2>
+            {waiting.items.length > 0 ? (
+              <>
+                <WorkItemList label={t('Menunggu kamu')}>{waiting.items.map(row)}</WorkItemList>
+                {waiting.total > waiting.items.length && <Link className="ut-more" href="/pekerjaan">{t('Lihat semua di Pekerjaan')}</Link>}
+              </>
+            ) : (
+              <p className="ut-panel ut-quiet">{t('Tidak ada yang menunggu kamu')}</p>
+            )}
+          </section>
+
+          {running.items.length > 0 && (
+            <section className="ut-section" aria-labelledby="sedang-berjalan">
+              <div className="ut-section-head">
+                <h2 className="ut-section-title" id="sedang-berjalan">{t('Sedang berjalan')}</h2>
+                <p className="ut-page-lead">{t('Pengajuan dan laporan kamu yang belum selesai.')}</p>
+              </div>
+              <WorkItemList label={t('Sedang berjalan')}>{running.items.map(row)}</WorkItemList>
+              {running.total > running.items.length && <Link className="ut-more" href="/pekerjaan">{t('Lihat semua')}</Link>}
+            </section>
+          )}
+
+          {drafts.length > 0 && (
+            <section className="ut-section" aria-labelledby="draf-saya">
+              <div className="ut-section-head">
+                <h2 className="ut-section-title" id="draf-saya">{t('Lanjutkan draf')}</h2>
+                <p className="ut-page-lead">{t('Privat untuk akunmu. Kedaluwarsa setelah 7 hari tidak aktif.')}</p>
+              </div>
+              <ul className="ut-list" aria-label={t('Lanjutkan draf')}>
+                {(allDrafts ? drafts : drafts.slice(0, 3)).map((d) => (
+                  <li key={d.id} className="ut-row draft-row">
+                    <div className="ut-row-main">
+                      <Link className="ut-row-title" href={d.resume_url}>{String(d.payload.title ?? d.payload.purpose ?? '') || t('Draf baru')}</Link>
+                      <p className="ut-row-stage">{t(draftKind(d))} · {t('Disimpan')} {date(d.updated_at)} · {t('Berlaku sampai')} {date(d.expires_at)}</p>
+                    </div>
+                    <button type="button" className="ut-button ut-row-action" data-variant="quiet" onClick={() => setRemove(d)}>{t('Hapus')}</button>
+                  </li>
+                ))}
+              </ul>
+              {drafts.length > 3 && <button type="button" className="ut-more" aria-expanded={allDrafts} onClick={() => setAllDrafts((v) => !v)}>{t(allDrafts ? 'Tampilkan lebih sedikit' : 'Lihat semua draf')}</button>}
+            </section>
+          )}
+
+          {block && (
+            <section className="ut-section" aria-labelledby="blok-peran">
+              <div className="ut-section-head">
+                <h2 className="ut-section-title" id="blok-peran">{t(block.title)}</h2>
+                {block.lead && <p className="ut-page-lead">{t(block.lead)}</p>}
+              </div>
+              {block.stats.length > 0 && (
+                <ul className="ut-stats">
+                  {block.stats.map((s) => (
+                    <li key={s.label}><Link className="ut-stat" href={s.href} data-tone={s.tone}><span className="ut-stat-count">{s.count ?? '—'}</span><span className="ut-stat-label">{t(s.label)}</span></Link></li>
+                  ))}
+                </ul>
+              )}
+              {block.links.length > 0 && (
+                <ul className="ut-link-row" aria-label={t('Ruang departemen')}>
+                  {block.links.map((l) => (
+                    <li key={l.label}><Link className={'ut-button' + (l.readOnly ? ' read-only' : '')} data-variant="secondary" href={l.href} title={t(l.readOnly ? 'Lihat informasi' : 'Buka departemen')}>{l.label}</Link></li>
+                  ))}
+                </ul>
+              )}
+              {block.action && <div><Button variant="secondary" href={block.action.href}>{t(block.action.label)}</Button></div>}
+            </section>
+          )}
+        </>
+      )}
+
+      <Modal open={!!remove} onClose={() => setRemove(null)} title={t('Hapus draf?')} footer={<>
+        <button type="button" className="button" onClick={() => setRemove(null)}>{t('Batal')}</button>
+        <button type="button" className="button danger" disabled={busy} onClick={async () => {
+          if (!remove) return;
+          setBusy(true); setError('');
+          try { await draftRequest('/drafts/' + remove.id, 'DELETE', {revision: remove.revision}); setRemove(null); router.reload({only: ['drafts']}); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+        }}>{t('Hapus')}</button></>}>
+        <p>{t('Isian dan foto draf ini akan dihapus. Bukti transaksi yang sudah dikirim tetap disimpan.')}</p>
+        {error && <p role="alert">{error}</p>}
+      </Modal>
+    </div>
+  );
 }

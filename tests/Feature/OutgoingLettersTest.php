@@ -113,8 +113,12 @@ class OutgoingLettersTest extends TestCase
         $legacy = Letter::create(['number' => 'MEMO/9/1300-A/2026', 'normalized_number' => 'MEMO/9/1300-A/2026', 'on' => '2026-01-01', 'subject' => 'Legacy QA', 'recipient' => 'Legacy recipient', 'created_by' => $u->id]);
         // Reproduce the migration's reservation pass over existing manual data.
         $migration = require database_path('migrations/2026_10_22_000012_add_outgoing_letter_numbering.php');
+        // A newer migration (work_items_v) reads these columns, so it goes first, as a real rollback would.
+        $view = require database_path('migrations/2026_12_11_000016_create_work_items_view.php');
+        $view->down();
         $migration->down();
         $migration->up();
+        $view->up();
         $this->assertSame('MEMO/9/1300-A/2026', $legacy->fresh()->number);
         $this->assertNull($legacy->fresh()->applicant_name);
         $this->actingAs($u)->post('/letters', $this->payload())->assertSessionHasNoErrors();

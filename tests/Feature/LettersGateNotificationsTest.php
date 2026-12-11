@@ -229,8 +229,8 @@ class LettersGateNotificationsTest extends TestCase
         [$u,$a,$v,$r] = $this->vehicle();
         $v->update(['kind' => 'official', 'portal_enabled' => false]);
         $r->update(['status' => 'pending']);
-        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('stats.requests_pending', 0));
-        $this->actingAs($a)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('stats.approvals', 0));
+        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('sedangBerjalan.total', 0)->where('perluTindakan.total', 0));
+        $this->actingAs($a)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('perluTindakan.total', 0));
         $this->get('/dasbor')->assertInertia(fn (Assert $p) => $p->where('metrics.vehicles', 0)->where('metrics.pending', 0));
         $this->assertSame('pending', $r->fresh()->status);
     }

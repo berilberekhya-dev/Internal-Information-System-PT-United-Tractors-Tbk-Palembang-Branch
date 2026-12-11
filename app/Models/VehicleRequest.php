@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class VehicleRequest extends Model
 {
+    use \App\Models\Concerns\HasWorkReference;
+
     protected $guarded = [];
 
     protected function casts(): array
@@ -46,5 +48,10 @@ class VehicleRequest extends Model
     public function attachments()
     {
         return $this->hasMany(Attachment::class, 'owner_id')->where('owner_type', 'vehicle_request');
+    }
+
+    public function workKind(): string
+    {
+        return 'pinjam-kendaraan';
     }
 }

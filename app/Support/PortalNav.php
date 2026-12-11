@@ -82,6 +82,7 @@ final class PortalNav
                 $more[$group][] = compact('label', 'icon', 'href');
             }
         };
+        $add('Layanan dan pekerjaan', 'Layanan', 'square-plus', '/layanan', ! in_array('layanan', $inPrimary, true));
         $add('Layanan dan pekerjaan', 'Pengajuan Surat Tugas', 'briefcase-business', '/st/mine', ! in_array('surat-tugas', $inPrimary, true) && $stDuty !== 'CASHIER');
         $add('Layanan dan pekerjaan', 'Antrean Surat Tugas', 'briefcase-business', '/st/tasks', $stDuty !== null && ! in_array('surat-tugas', $inPrimary, true));
         $add('Layanan dan pekerjaan', 'Register nomor surat', 'file-text', '/surat', ! in_array('surat', $inPrimary, true));

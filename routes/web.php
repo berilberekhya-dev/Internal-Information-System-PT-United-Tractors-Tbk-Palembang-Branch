@@ -15,6 +15,7 @@ use App\Http\Controllers\PortalController;
 use App\Http\Controllers\PreferenceController;
 use App\Http\Controllers\PublicServicesController;
 use App\Http\Controllers\ShowcaseController;
+use App\Http\Controllers\WorkController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Middleware\GuestSession;
 use Illuminate\Session\Middleware\AuthenticateSession;
@@ -112,8 +113,10 @@ Route::middleware(['auth', 'portal'])->group(function () {
     Route::delete('/drafts/{draft}', [DraftController::class, 'destroy']);
     Route::post('/drafts/{draft}/photos', [DraftController::class, 'photo']);
     Route::delete('/drafts/{draft}/photos/{attachment}', [DraftController::class, 'deletePhoto']);
-    Route::get('/beranda', [PortalController::class, 'home']);
+    Route::get('/beranda', [WorkController::class, 'home']);
+    Route::get('/beranda/data', [WorkController::class, 'homeData']);
     Route::get('/pekerjaan', [PortalController::class, 'work']);
+    Route::get('/pekerjaan/{nomor}', [WorkController::class, 'resolve'])->where('nomor', '[A-Za-z]{2}-[0-9]{4}-[0-9]{4,}');
     Route::get('/departments/{department}', [PortalController::class, 'department']);
     Route::get('/dasbor', [PortalController::class, 'dashboard']);
     Route::get('/vehicles', [VehicleController::class, 'index']);
@@ -154,7 +157,7 @@ Route::middleware(['auth', 'portal'])->group(function () {
     Route::post('/information', [PortalController::class, 'storeInformation']);
     Route::patch('/information/{information}', [PortalController::class, 'updateInformation']);
     Route::get('/notifications', [PortalController::class, 'notifications']);
-    Route::get('/kotak-masuk', [PortalController::class, 'notificationPage']);
+    Route::get('/kotak-masuk', [WorkController::class, 'inbox']);
     Route::post('/notifications/read-all', [PortalController::class, 'readAllNotifications']);
     Route::post('/notifications/{notification}/read', [PortalController::class, 'readNotification']);
     Route::post('/broadcasts', [PortalController::class, 'broadcast']);

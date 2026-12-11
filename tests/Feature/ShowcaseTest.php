@@ -37,7 +37,6 @@ class ShowcaseTest extends TestCase
         $this->actingAs($editor)->post('/showcase', $this->data($employee, ['published' => true]))->assertRedirect();
         $row = EmployeeAchievement::firstOrFail();
         $this->actingAs($reader)->get('/showcase')->assertInertia(fn (Assert $page) => $page->component('Showcase')->has('records.data', 1)->where('canManage', false)->missing('records.data.0.employee.capabilities')->missing('records.data.0.employee.employee_id'));
-        $this->get('/beranda')->assertInertia(fn (Assert $page) => $page->has('showcase', 1)->where('showcase.0.id', $row->id));
         $this->get('/showcase/'.$row->id)->assertOk();
     }
 
@@ -72,7 +71,7 @@ class ShowcaseTest extends TestCase
         $this->get('/attachments/'.$file->id.'?download=1')->assertOk();
         $this->actingAs($editor)->patch('/showcase/'.$row->id, $this->data($reader))->assertRedirect();
         $this->actingAs($reader)->get('/attachments/'.$file->id)->assertForbidden();
-        $this->get('/beranda')->assertInertia(fn (Assert $page) => $page->has('showcase', 0));
+        $this->get('/showcase')->assertInertia(fn (Assert $page) => $page->has('records.data', 0));
         Storage::disk('local')->assertExists($file->path);
         $this->assertDatabaseHas('audit_events', ['action' => 'showcase.published', 'actor_id' => $editor->id]);
         $this->assertDatabaseHas('audit_events', ['action' => 'showcase.withdrawn', 'actor_id' => $editor->id]);
@@ -117,7 +116,6 @@ class ShowcaseTest extends TestCase
         $this->get('/showcase')->assertRedirect('/masuk');
         $this->actingAs($subject)->get('/showcase?q=Rekan&department=Service&kind=training')->assertInertia(fn (Assert $page) => $page->has('records.data', 12)->where('records.total', 14)->where('records.last_page', 2));
         $this->get('/showcase?department=ADM')->assertInertia(fn (Assert $page) => $page->has('records.data', 0));
-        $this->get('/beranda')->assertInertia(fn (Assert $page) => $page->has('showcase', 3));
         $this->get('/showcase?kind=invalid')->assertSessionHasErrors('kind');
     }
 

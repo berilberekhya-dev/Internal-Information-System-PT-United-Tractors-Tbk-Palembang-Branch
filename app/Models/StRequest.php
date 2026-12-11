@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class StRequest extends Model
 {
+    use \App\Models\Concerns\HasWorkReference;
+
     public $timestamps = false;
 
     protected $guarded = [];
@@ -27,5 +29,10 @@ class StRequest extends Model
     public function steps()
     {
         return $this->hasMany(StStep::class, 'request_id')->orderBy('sequence');
+    }
+
+    public function workKind(): string
+    {
+        return 'surat-tugas';
     }
 }

@@ -305,6 +305,41 @@ textarea.ut-input { min-height: 7.5rem; resize: vertical; }
   .ut-detail-aside { position: sticky; top: var(--space-6); }
 }
 
+/* Beranda and Kotak masuk (spec 02) */
+.ut-more { justify-self: start; display: inline-flex; align-items: center; min-height: var(--target-sentuh); padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); border: 0; background: none; color: var(--teks); font: 600 var(--isi-kecil-size)/var(--isi-kecil-line) var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.ut-more:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; border-radius: var(--radius-kontrol); }
+.ut-quiet { padding: var(--space-4); color: var(--teks-redup); }
+.ut-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-3); }
+.ut-stat { display: grid; gap: 2px; min-height: var(--target-sentuh); padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--garis); border-radius: var(--radius-panel); color: var(--teks); text-decoration: none; }
+.ut-stat:hover { background: var(--cekung); }
+.ut-stat:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.ut-stat-count { font: var(--judul-bagian-weight) var(--judul-bagian-size)/var(--judul-bagian-line) var(--font-sans); font-variant-numeric: tabular-nums; }
+.ut-stat[data-tone="overdue"] .ut-stat-count { color: var(--bahaya); }
+.ut-stat-label { font: var(--isi-kecil-weight) var(--isi-kecil-size)/var(--isi-kecil-line) var(--font-sans); color: var(--teks-redup); }
+.ut-link-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ut-button.read-only { color: var(--teks-redup); border-style: dashed; }
+.ut-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.ut-tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--garis); overflow-x: auto; }
+.ut-tab { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-sentuh); padding: 0 var(--space-3); margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--teks-redup); text-decoration: none; font: 600 var(--isi-size)/var(--isi-line) var(--font-sans); white-space: nowrap; }
+.ut-tab[aria-selected="true"] { color: var(--teks); border-bottom-color: var(--teks); }
+.ut-tab:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; border-radius: var(--radius-kontrol); }
+.ut-count { min-width: 1.5rem; padding: 0 var(--space-2); border-radius: 999px; background: var(--kuning); color: var(--teks-di-kuning); text-align: center; font: 700 var(--isi-kecil-size)/1.5rem var(--font-sans); font-variant-numeric: tabular-nums; }
+.ut-count[data-empty] { background: var(--cekung); color: var(--teks-redup); }
+.ut-group-label { font: var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans); color: var(--teks-redup); }
+.ut-inbox-row { padding: 0; }
+.ut-inbox-open { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-3); align-items: start; width: 100%; padding: var(--space-3) var(--space-4); border: 0; background: none; color: var(--teks); text-align: left; cursor: pointer; font: inherit; }
+.ut-inbox-open:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.ut-inbox-open > .ut-icon { margin-top: 2px; color: var(--teks-redup); }
+.ut-inbox-copy { display: grid; gap: 2px; min-width: 0; }
+.ut-inbox-meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font: var(--isi-kecil-weight) var(--isi-kecil-size)/var(--isi-kecil-line) var(--font-sans); color: var(--teks-redup); font-variant-numeric: tabular-nums; }
+.ut-unread { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--teks); font-weight: 600; }
+.ut-unread::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--teks); }
+.ut-inbox-row[data-unread] .ut-row-title { font-weight: 700; }
+@media (min-width: 720px) {
+  .ut-inbox-open { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ut-inbox-meta { grid-column: 3; flex-direction: column; align-items: flex-end; }
+}
+
 /* Component gallery (Dev/Components): local and test environments only */
 .ut-gallery { min-height: 100vh; }
 .ut-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
