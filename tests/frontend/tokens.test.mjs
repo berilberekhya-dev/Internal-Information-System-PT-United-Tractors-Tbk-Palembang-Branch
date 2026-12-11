@@ -46,6 +46,8 @@ test('every var(--token) in portal.css is defined by the generated tokens or the
   const tokens = fs.readFileSync(path.join(root, 'resources/css/tokens.css'), 'utf8');
   const defined = new Set([...tokens.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((match) => match[1]));
   defined.add('--font-scale'); // set by data-font-size in legacy-tokens.css until the last legacy page moves
+  // Concentric corners (DEC-075): the parent sets the three --konsentris-* values and a child may set --radius-sendiri; the rest are computed inside the helper.
+  for (const name of ['--konsentris-luar', '--konsentris-garis', '--konsentris-isi', '--radius-sendiri', '--jarak', '--lantai', '--lerp']) defined.add(name);
   const used = [...fs.readFileSync(path.join(root, 'resources/css/portal.css'), 'utf8').matchAll(/var\((--[a-z0-9-]+)/g)].map((match) => match[1]);
   assert.deepEqual([...new Set(used)].filter((name) => !defined.has(name)), []);
 });
