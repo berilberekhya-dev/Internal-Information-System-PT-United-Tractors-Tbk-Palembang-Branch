@@ -14,7 +14,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-shell` | Bingkai ruang kerja, navigasi dan hitungan, peta 301, Bantuan | Ditandai |
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Ditandai |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Ditandai |
-| `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Belum |
+| `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Ditandai |
 | `gz-public` | Pintu publik dan Lacak pengajuan | Belum |
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Belum |
 | `gz-kelola` | Kelola di shell baru | Belum |
@@ -25,10 +25,11 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
 
-### Langkah 4 (`gz-cashier`) - sebagian, belum ditandai
+### Langkah 4 (`gz-cashier`) - antrean, dua konfirmasi, surel berkelompok dan sisa percobaan
 
-- Selesai: antrean Cashier berurut "lewat target dulu, lalu keberangkatan terdekat" (`sort=target`, bawaan untuk Cashier, tes); panel Cashier dengan dua langkah berurutan memakai kata-kata spesifikasi (ST diproses dengan nomor resmi dan catatan, Kas keluar terkunci beserta alasannya sampai langkah 1 tercatat, garis konfirmasi di atas tombol sebagai pengganti dialog, catatan bahwa portal tidak menerbitkan ST dan tidak memindahkan uang, PDF dan cetak); sisa percobaan pada kode email (DEC-077, tes). Spesifikasi Surat Tugas terpisah lulus dengan panel baru (1,8 menit).
-- Belum: tampilan Cashier di `/pekerjaan?jenis=surat-tugas` dengan tombol hitungan sebagai filter, tabel mulai 1024 px dan tampilan tersimpan; surel Cashier berkelompok (keputusan Cryo: ya, perlu perubahan `Notices`); templat Detail untuk jenis lain. Tag `gz-cashier` belum dipasang.
+- Selesai: daftar Surat Tugas di bingkai baru untuk tiga pembaca; untuk Cashier tombol hitungan sekaligus filter (Menunggu persetujuan, Siap diproses, Menunggu kas keluar, Lewat target, Selesai 7 hari terakhir, Ditolak), pencarian nama, NRP atau nomor pendek, tabel mulai 1024 px dengan kolom spesifikasi (Nomor, Pemohon, Tujuan, Berangkat dengan H-n atau bendera Lewat target, Tahap, Belum selesai, Umur, Proses) dan baris bertumpuk di bawahnya, urutan bawaan lewat target dulu lalu keberangkatan terdekat (yang selesai dan ditolak di akhir); panel Cashier dengan dua langkah berurutan memakai kata-kata spesifikasi (garis konfirmasi di atas tombol menggantikan dialog, kas keluar terkunci sampai ST diproses); surel Cashier berkelompok (DEC-078); sisa percobaan pada kode email (DEC-077).
+- Tes: PHPUnit 234/234 di `ut_portal_test`, Concurrency 16/16, `npm run check`; spesifikasi Surat Tugas terpisah lulus dengan daftar dan panel baru; pindaian axe pada daftar Cashier di 1440 dan 390 px bersih tanpa luapan.
+- Penyimpangan jujur: daftar Cashier tinggal di `/st/tasks` (menu Surat Tugas dan Pekerjaan sudah menuju ke sana) dan barisnya membuka `/pekerjaan/{nomor}`; tampilan tersimpan dan alamat `/pekerjaan?jenis=surat-tugas&tampilan=siap-diproses` belum ada karena Pekerjaan lintas jenis memakai Beranda dan Kotak masuk; templat Detail untuk jenis lain dan halaman PDF/cetak tetap seperti sebelumnya.
 
 ### Langkah 3 (`gz-st`) - pelacak, keputusan, formulir pegawai dan detail di alamat kanonik
 

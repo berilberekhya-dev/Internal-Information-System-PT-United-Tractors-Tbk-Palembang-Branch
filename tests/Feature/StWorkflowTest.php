@@ -262,6 +262,69 @@ class StWorkflowTest extends TestCase
         $this->assertNotContains($open->id, collect($page['records']['data'])->pluck('id')->all());
     }
 
+    public function test_requests_due_for_one_cashier_leave_as_one_email_and_each_keeps_its_own_records(): void
+    {
+        $this->employee->update(['classification' => 'Staff Adm']);
+        StPerson::where('user_id', $this->staff['CASHIER']->id)->update(['email' => 'cashier@qa.invalid']);
+        config(['st.email_enabled' => true, 'public_services.mail_enabled' => true, 'public_services.mail_from' => 'sender@qa.invalid',
+            'public_services.url' => 'https://qa.invalid', 'mail.mailers.public_services.transport' => 'array', 'cache.default' => 'array']);
+        $this->clock('2026-11-23 08:01');
+        $made = [];
+        foreach (['2026-11-30', '2026-11-24', '2026-11-22'] as $departure) {
+            $st = $this->submit();
+            $st->update(['departure' => $departure, 'return_date' => $departure]);
+            $this->act($st)->assertRedirect();
+            $made[$departure] = $st->fresh();
+        }
+        $this->assertSame(3, DB::table('st_deliveries')->where('kind', 'execution')->where('recipient', 'cashier@qa.invalid')->count());
+        $sent = [];
+        Mail::shouldReceive('mailer')->with('public_services')->once()->andReturnSelf();
+        Mail::shouldReceive('send')->once()->with(\Mockery::on(function ($mail) use (&$sent) {
+            $sent = $mail->content()->with;
+
+            return true;
+        }));
+        app(Notices::class)->tick();
+        $this->assertSame('3 Surat Tugas perlu kamu proses', $sent['notice']['title']);
+        $lines = array_values(array_filter(explode("\n", $sent['notice']['body']), fn ($line) => preg_match('/^\d\. /', $line)));
+        $this->assertCount(3, $lines);
+        $this->assertStringContainsString('lewat target 1 hari', $lines[0], 'past target first');
+        $this->assertStringContainsString('(H-1)', $lines[1]);
+        $this->assertStringContainsString('(H-7)', $lines[2]);
+        $this->assertStringContainsString('berangkat 22 Nov 2026', $lines[0]);
+        $this->assertStringContainsString('/st/tasks', $sent['url']);
+        foreach ($made as $st) {
+            $delivery = DB::table('st_deliveries')->where('request_id', $st->id)->where('kind', 'execution')->first();
+            $this->assertSame('test_transport', $delivery->state, 'each request keeps its own delivery row, settled by the one email');
+            $this->assertSame(1, DB::table('st_mail_attempts')->where('delivery_id', $delivery->id)->count());
+            $items = \App\Models\PortalNotification::where('user_id', $this->staff['CASHIER']->id)->get()->filter(fn ($n) => ($n->payload['href'] ?? null) === '/st/tasks/'.$st->id);
+            $this->assertNotEmpty($items, 'and its own Kotak masuk item, not folded into the email');
+        }
+        $this->assertSame(3, DB::table('st_mail_attempts')->count());
+    }
+
+    public function test_one_request_due_for_a_cashier_still_gets_its_own_email_with_the_ordinary_words(): void
+    {
+        $this->employee->update(['classification' => 'Staff Adm']);
+        StPerson::where('user_id', $this->staff['CASHIER']->id)->update(['email' => 'cashier@qa.invalid']);
+        config(['st.email_enabled' => true, 'public_services.mail_enabled' => true, 'public_services.mail_from' => 'sender@qa.invalid',
+            'public_services.url' => 'https://qa.invalid', 'mail.mailers.public_services.transport' => 'array', 'cache.default' => 'array']);
+        $this->clock('2026-11-23 08:01');
+        $st = $this->submit();
+        $this->act($st)->assertRedirect();
+        $sent = [];
+        Mail::shouldReceive('mailer')->with('public_services')->once()->andReturnSelf();
+        Mail::shouldReceive('send')->once()->with(\Mockery::on(function ($mail) use (&$sent) {
+            $sent = $mail->content()->with;
+
+            return true;
+        }));
+        app(Notices::class)->tick();
+        $this->assertSame('Surat Tugas siap diproses', $sent['notice']['title']);
+        $this->assertSame('Buka Tugas Saya', $sent['action']);
+        $this->assertStringContainsString('/st/tasks/'.$st->id, $sent['url']);
+    }
+
     public static function routes(): array
     {
         return array_map(fn ($k, $v) => [$k, $v], array_keys(Directory::ROUTES), array_values(Directory::ROUTES));
