@@ -19,9 +19,9 @@ class PortalNotice extends Mailable
 
     public function content(): Content
     {
-        $href = $this->outbox->payload['href'] ?? '/notification-center';
+        $href = $this->outbox->payload['href'] ?? '/kotak-masuk';
         if (! str_starts_with($href, '/') || str_starts_with($href, '//') || str_contains($href, '/gate')) {
-            $href = '/notification-center';
+            $href = '/kotak-masuk';
         }
 
         return new Content(view: 'mail.portal-notice', text: 'mail.portal-notice-text', with: ['notice' => $this->outbox->payload, 'reference' => 'NOTIF-'.$this->outbox->id, 'at' => $this->outbox->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i').' WIB', 'url' => rtrim(config('notification_channels.portal_url'), '/').$href]);

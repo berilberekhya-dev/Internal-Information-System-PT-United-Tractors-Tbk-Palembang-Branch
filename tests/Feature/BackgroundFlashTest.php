@@ -19,10 +19,10 @@ class BackgroundFlashTest extends TestCase
         $letter = ['applicant_name' => 'QA', 'department' => 'ADM', 'letter_type' => 'LUT', 'submission_key' => (string) Str::uuid(), 'on' => '2026-10-21', 'subject' => 'Fictitious letter', 'recipient' => 'Fictitious recipient'];
         $this->actingAs($user)->post('/letters', $letter)->assertRedirect();
         $this->getJson('/notifications')->assertOk()->assertSessionHas('success');
-        $this->get('/letters')->assertOk()->assertInertia(fn (Assert $page) => $page->where('flash.success', 'Register surat keluar tersimpan. LUT/1/1300-A/2026')->where('registered.number', 'LUT/1/1300-A/2026'));
-        $this->get('/letters')->assertOk()->assertInertia(fn (Assert $page) => $page->where('flash.success', null));
+        $this->get('/surat')->assertOk()->assertInertia(fn (Assert $page) => $page->where('flash.success', 'Register surat keluar tersimpan. LUT/1/1300-A/2026')->where('registered.number', 'LUT/1/1300-A/2026'));
+        $this->get('/surat')->assertOk()->assertInertia(fn (Assert $page) => $page->where('flash.success', null));
         $this->post('/letters', [...$letter, 'number' => 'CUSTOM'])->assertRedirect();
         $this->getJson('/notifications?after=0')->assertOk();
-        $this->get('/letters')->assertOk()->assertInertia(fn (Assert $page) => $page->has('errors.number'));
+        $this->get('/surat')->assertOk()->assertInertia(fn (Assert $page) => $page->has('errors.number'));
     }
 }

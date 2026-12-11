@@ -106,7 +106,7 @@ test('public home exposes five services with assets, keyboard controls and adapt
         await expect(page.locator('.landing-search-results').getByRole('link', {name: 'Feedback & Bug'})).toHaveAttribute('href', '/public/services/feedback');
     }
     await page.getByRole('link', {name: 'Sign In', exact: true}).click();
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/masuk$/);
 });
 
 test('guest forms accept finding evidence and feedback, and open the shared vehicle inspection', async ({page}) => {
@@ -168,8 +168,8 @@ test('guest sends an IT ticket, recovers it in another session and cannot enter 
         await identify(second, email, false);
         await second.getByRole('link', {name: /Komputer browser tidak menyala/}).click();
         await expect(second).toHaveURL(url);
-        await second.goto('/adm/dashboard');
-        await expect(second).toHaveURL(/\/login$/);
+        await second.goto('/dasbor');
+        await expect(second).toHaveURL(/\/masuk$/);
     } finally {
         await other.close();
     }
@@ -363,7 +363,7 @@ test('a fresh visit can skip the intro, deep links open directly, and reduced mo
     // The intro belongs to the front door: a direct /login in a fresh browser opens the form at once.
     const direct = await browser.newContext();
     const login = await direct.newPage();
-    await login.goto('/login');
+    await login.goto('/masuk');
     await expect(login.getByLabel(/ID pegawai|Employee ID/)).toBeEditable();
     await expect(login.locator('.portal-entry-intro')).toHaveCount(0);
     await direct.close();
@@ -390,7 +390,7 @@ test('intro is a short brand moment once per 12 hours and Sign In opens the form
     await expect(page.locator('#portal-boot-status')).toHaveCount(0);
     await expect(intro).toHaveCount(0);
     await page.getByRole('link',{name:'Sign In',exact:true}).click();
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/masuk$/);
     await expect(page.getByLabel(/ID pegawai|Employee ID/)).toBeEditable();
     await expect(intro).toHaveCount(0);
 
@@ -402,10 +402,10 @@ test('intro is a short brand moment once per 12 hours and Sign In opens the form
     await expect(intro).toHaveCount(0);
     await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);
     await submit.click();
-    await expect(page).toHaveURL(/\/home$/);
-    await expect(page.locator('.topbar')).toBeVisible({timeout:2800});
+    await expect(page).toHaveURL(/\/beranda$/);
+    await expect(page.locator('.ut-body')).toBeVisible({timeout:2800});
     await expect(intro).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('.topbar')).toBeVisible();
+    await expect(page.locator('.ut-body')).toBeVisible();
     await expect(intro).toHaveCount(0);
 });

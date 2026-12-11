@@ -11,7 +11,7 @@ export default class PageRenderBoundary extends Component<{children:ReactNode},{
    <h1>{t('Halaman belum dapat dimuat')}</h1>
    <p>{t('Periksa koneksi, lalu coba lagi. Draft yang sudah tersimpan tetap dapat dilanjutkan dari beranda.')}</p>
    <button type="button" className="button primary" onClick={retryPage}>{t('Coba lagi')}</button>
-   <a className="button" href="/home">{t('Ke beranda')}</a>
+   <a className="button" href="/beranda">{t('Ke beranda')}</a>
   </section>;
  }
 }

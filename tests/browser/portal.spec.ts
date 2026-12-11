@@ -1,4 +1,5 @@
 import {chooseLocale,chooseTheme} from './helpers/preferences';
+import {openAccount,openInbox} from './helpers/portal-actions';
 import {test,expect,type Page} from '@playwright/test';
 import fs from 'node:fs';
 const env=fs.readFileSync('.env','utf8');
@@ -6,23 +7,23 @@ const password=process.env.DEMO_PASSWORD??env.match(/^DEMO_PASSWORD=(.+)$/m)?.[1
 if(!password)throw Error('DEMO_PASSWORD wajib, server local demo khusus pengujian.');
 const evidence='storage/app/demo-evidence.jpg';
 async function login(page:Page,id:string){
- await page.goto('/login');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(id+'.demo');
- await page.getByLabel('Password',{exact:true}).fill(password!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/home');
+ await page.goto('/masuk');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(id+'.demo');
+ await page.getByLabel('Password',{exact:true}).fill(password!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/beranda');
  await chooseLocale(page,'id');
  await expect(page.getByRole('dialog')).not.toBeVisible();
 }
-test('home opens directly and closing notifications preserves unread state',async({page})=>{
+test('home opens directly and opening Kotak masuk preserves unread state',async({page})=>{
  await login(page,'adh');await expect(page.getByRole('heading',{name:'Perlu tindakan'})).toBeVisible();
  const before=(await(await page.request.get('/notifications')).json()).count;
- await page.getByRole('button',{name:'Buka notifikasi',exact:true}).click();await expect(page.getByRole('dialog',{name:'Notifikasi',exact:true})).toBeVisible();await page.keyboard.press('Escape');
+ await openInbox(page);await page.waitForURL('**/kotak-masuk');await expect(page.getByRole('heading',{name:'Pusat notifikasi'})).toBeVisible();
  expect((await(await page.request.get('/notifications')).json()).count).toBe(before);
 });
 test('halaman per peran, pembatasan URL dan tidak ada error JavaScript',async({browser})=>{
  test.setTimeout(120000);
- const roles=[['adh',['/adm/dashboard','/vehicles','/cases?kind=finding','/letters']],['it_officer',['/admin/users','/assets','/stocktakes','/cases?kind=it']],['ga_officer',['/admin/vehicles','/cases?kind=finding']],['secretary',['/information','/letters']],['security',['/security/vehicles']],['mechanic',['/home','/departments/Service','/profile']]] as const;
+ const roles=[['adh',['/dasbor','/vehicles','/cases?kind=finding','/surat']],['it_officer',['/kelola/akun','/aset','/aset/stock-opname','/cases?kind=it']],['ga_officer',['/kelola/kendaraan','/cases?kind=finding']],['secretary',['/information','/surat']],['security',['/security/vehicles']],['mechanic',['/beranda','/departments/Service','/profile']]] as const;
  for(const[id,urls]of roles){const context=await browser.newContext();const page=await context.newPage();const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await login(page,id);
  for(const url of urls){const r=await page.goto(url);expect(r?.status(),id+url).toBe(200);await expect(page.locator('main h1'),id+url+' '+errors.join('; ')).toBeVisible();}
- if(id==='mechanic'){expect((await page.goto('/admin/users'))?.status()).toBe(403);await expect(page.getByRole('heading',{name:'Akses terbatas'})).toBeVisible();}
+ if(id==='mechanic'){expect((await page.goto('/kelola/akun'))?.status()).toBe(403);await expect(page.getByRole('heading',{name:'Akses terbatas'})).toBeVisible();}
  expect(errors).toEqual([]);await context.close();}
 });
 test('P2H dari HP, approval ADH dan status Security',async({page,browser})=>{
@@ -65,16 +66,16 @@ test('Security menandai koneksi gagal sebagai belum terverifikasi',async({page})
 test('edit master membatalkan izin Security dan mempertahankan penanggung jawab',async({browser})=>{
  const sec=await browser.newContext();const security=await sec.newPage();await login(security,'security');await security.goto('/security/vehicles');
  const card=security.locator('.security-card').filter({hasText:'BG 2010 UT'});await expect(card).toContainText('Diizinkan');await expect(card).toContainText('Budi Santoso');
- const manager=await browser.newContext();const ga=await manager.newPage();await login(ga,'ga_officer');await ga.goto('/admin/vehicles');await ga.getByRole('button',{name:'Edit BG 2010 UT',exact:true}).click();await ga.getByRole('button',{name:'Simpan unit',exact:true}).click();await expect(ga.getByRole('dialog')).not.toBeVisible();
+ const manager=await browser.newContext();const ga=await manager.newPage();await login(ga,'ga_officer');await ga.goto('/kelola/kendaraan');await ga.getByRole('button',{name:'Edit BG 2010 UT',exact:true}).click();await ga.getByRole('button',{name:'Simpan unit',exact:true}).click();await expect(ga.getByRole('dialog')).not.toBeVisible();
  await security.reload();await expect(card).toContainText('Belum ada izin hari ini');await expect(card).toContainText('Budi Santoso');const data=await(await security.request.get('/security/vehicles',{headers:{Accept:'application/json'}})).json();const unit=data.vehicles.find((v:{plate:string})=>v.plate==='BG 2010 UT');expect(unit.valid_p2h_on).toBeNull();expect(unit.current_request.status).toBe('approved');
  await security.screenshot({path:'work/security-master-invalidated.png',fullPage:true});await manager.close();await sec.close();
 });
 
 test('keyboard modal, kontras teks bantuan, dan layout HP',async({page})=>{
- await page.goto('/login');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('adh.demo');await page.getByLabel('Password',{exact:true}).fill(password!);await page.getByRole('button',{name:'Masuk',exact:true}).focus();await page.keyboard.press('Enter');await page.waitForURL('**/home');
- await page.getByRole('button',{name:'Buka notifikasi',exact:true}).click();await expect(page.getByRole('dialog',{name:'Notifikasi',exact:true})).toBeVisible();for(let i=0;i<24;i++){await page.keyboard.press('Tab');expect(await page.evaluate(()=>Boolean(document.activeElement?.closest('dialog[open]')))).toBe(true);}
+ await page.goto('/masuk');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('adh.demo');await page.getByLabel('Password',{exact:true}).fill(password!);await page.getByRole('button',{name:'Masuk',exact:true}).focus();await page.keyboard.press('Enter');await page.waitForURL('**/beranda');
+ await openAccount(page);for(let i=0;i<24;i++){await page.keyboard.press('Tab');expect(await page.evaluate(()=>Boolean(document.activeElement?.closest('dialog[open]')))).toBe(true);}
  for(let i=0;i<8;i++){await page.keyboard.press('Shift+Tab');expect(await page.evaluate(()=>Boolean(document.activeElement?.closest('dialog[open]')))).toBe(true);}
- await page.keyboard.press('Escape');await expect(page.getByRole('dialog',{name:'Notifikasi',exact:true})).not.toBeVisible();
- const ratios=await page.evaluate(()=>{const parse=(s:string)=>s.match(/[\d.]+/g)!.slice(0,3).map(Number);const lum=(c:number[])=>c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);return ['.page-heading p','.quiet-summary p','.home-row-main small','.home-row-meta','.home-strip-item small','.home-queues','.service-card p','.information-card p','.main-footer'].flatMap(selector=>Array.from(document.querySelectorAll(selector)).map(el=>{let bg=el as Element|null;while(bg&&getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)')bg=bg.parentElement;const f=lum(parse(getComputedStyle(el).color)),b=lum(parse(bg?getComputedStyle(bg).backgroundColor:'rgb(255,255,255)'));return {selector,ratio:(Math.max(f,b)+.05)/(Math.min(f,b)+.05)};}));});expect(ratios.length).toBeGreaterThan(3);for(const sample of ratios)expect(sample.ratio,sample.selector).toBeGreaterThanOrEqual(4.5);
- await page.screenshot({path:'work/home-desktop.png',fullPage:true});await page.goto('/adm/dashboard');await page.screenshot({path:'work/dashboard-desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.goto('/vehicles');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog',{name:'Akun',exact:true})).not.toBeVisible();
+ const ratios=await page.evaluate(()=>{const parse=(s:string)=>{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d',{willReadFrequently:true})!;x.fillStyle='#000000';x.fillStyle=s;x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;return [d[0],d[1],d[2]];};const lum=(c:number[])=>c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);return ['.page-heading p','.quiet-summary p','.home-row-main small','.home-row-meta','.home-strip-item small','.home-queues','.service-card p','.information-card p','.main-footer'].flatMap(selector=>Array.from(document.querySelectorAll(selector)).map(el=>{let bg=el as Element|null;while(bg&&getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)')bg=bg.parentElement;const f=lum(parse(getComputedStyle(el).color)),b=lum(parse(bg?getComputedStyle(bg).backgroundColor:'rgb(255,255,255)'));return {selector,ratio:(Math.max(f,b)+.05)/(Math.min(f,b)+.05)};}));});expect(ratios.length).toBeGreaterThan(3);for(const sample of ratios)expect(sample.ratio,sample.selector).toBeGreaterThanOrEqual(4.5);
+ await page.screenshot({path:'work/home-desktop.png',fullPage:true});await page.goto('/dasbor');await page.screenshot({path:'work/dashboard-desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.goto('/vehicles');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });

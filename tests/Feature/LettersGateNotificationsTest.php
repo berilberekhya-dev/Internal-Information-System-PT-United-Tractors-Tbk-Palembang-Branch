@@ -93,7 +93,7 @@ class LettersGateNotificationsTest extends TestCase
         $this->postJson('/gate/shift', ['guard_id' => $g->id, 'pin' => '592618'])->assertStatus(429);
         config(['portal.demo' => false]);
         $this->getJson('/gate/state')->assertForbidden();
-        $this->actingAs(User::factory()->create(['capabilities' => ['manage_users']]))->get('/admin/gate')->assertForbidden();
+        $this->actingAs(User::factory()->create(['capabilities' => ['manage_users']]))->get('/kelola/pos')->assertForbidden();
     }
 
     public function test_exit_entry_repeat_same_day_token_replay_and_lost_response_retry(): void
@@ -229,9 +229,9 @@ class LettersGateNotificationsTest extends TestCase
         [$u,$a,$v,$r] = $this->vehicle();
         $v->update(['kind' => 'official', 'portal_enabled' => false]);
         $r->update(['status' => 'pending']);
-        $this->actingAs($u)->get('/home')->assertInertia(fn (Assert $p) => $p->where('stats.requests_pending', 0));
-        $this->actingAs($a)->get('/home')->assertInertia(fn (Assert $p) => $p->where('stats.approvals', 0));
-        $this->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p->where('metrics.vehicles', 0)->where('metrics.pending', 0));
+        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('stats.requests_pending', 0));
+        $this->actingAs($a)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('stats.approvals', 0));
+        $this->get('/dasbor')->assertInertia(fn (Assert $p) => $p->where('metrics.vehicles', 0)->where('metrics.pending', 0));
         $this->assertSame('pending', $r->fresh()->status);
     }
 
@@ -263,7 +263,7 @@ class LettersGateNotificationsTest extends TestCase
         $admin = User::factory()->create(['role_code' => 'SUPERADMIN']);
         $this->actingAs($admin)->patch('/admin/users/'.$secretary->id, $data)->assertRedirect()->assertSessionHasNoErrors();
         $this->assertTrue($secretary->fresh()->hasCapability('manage_letters'));
-        $this->actingAs($secretary->fresh())->get('/letters?until=2026-10-15')->assertOk();
+        $this->actingAs($secretary->fresh())->get('/surat?until=2026-10-15')->assertOk();
     }
 
     public function test_email_acceptance_and_missing_credentials_do_not_affect_web_notification(): void

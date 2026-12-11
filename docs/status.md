@@ -11,7 +11,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-base` | `ux-plan` apa adanya sebelum redesign | Ditandai |
 | `gz-step0` | Spesifikasi dan keputusan masuk repositori, utang tes dilunasi | Ditandai |
 | `gz-tokens` | Token, kontras, font, 14 komponen | Ditandai |
-| `gz-shell` | Tiga layout, navigasi dan hitungan, peta 301, Pengaturan | Belum |
+| `gz-shell` | Bingkai ruang kerja, navigasi dan hitungan, peta 301, Bantuan | Ditandai |
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Belum |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Belum |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Belum |
@@ -23,6 +23,14 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Langkah 1b (`gz-shell`) - bingkai ruang kerja, navigasi per peran, peta 301
+
+- Bingkai baru `resources/js/layouts/WorkspaceLayout.tsx` menggantikan `Layout.tsx` dan `NavigationGroup.tsx`: rel 88 px mulai 1024 px, bilah bawah di bawahnya, bilah atas hanya di ponsel, menu Akun dan lembar Lainnya memakai `Modal` yang sama. Fokus pindah ke judul halaman setelah kunjungan, tautan lewati ke konten, jajak 15 detik untuk notifikasi dan hitungan, kerangka muat DEC-066, ulang saat jaringan putus.
+- Navigasi dipilih server (`app/Support/PortalNav.php`): paling banyak lima tujuan per orang menurut tabel rencana, sisanya di Lainnya. Hitungan Beranda dan Kotak masuk dari `app/Services/WorkCounts.php`. Kode peran hanya memilih baris tabel; kebijakan server tetap memutuskan setiap tindakan.
+- Alamat baru dan peta 301 (`routes/web.php`, `routes/legacy.php`, DEC-073): `/masuk`, `/beranda`, `/pekerjaan`, `/layanan`, `/kotak-masuk`, `/pengaturan`, `/bantuan`, `/dasbor`, `/surat`, `/aset`, `/aset/stock-opname`, `/kelola/...`. Alamat lama menjawab 301 dengan string kueri utuh; endpoint tulis (POST, PATCH, PUT) tetap di alamat lama sebagai alias karena 301 mengubah POST menjadi GET. Notifikasi lama yang menyimpan alamat lama tetap ditandai terbaca lewat `resources/js/lib/legacy-paths.ts`.
+- Tes: PHPUnit 217/217 dan `tests/Concurrency` 12/12 (`NavigationTest` 6 dan `LegacyPathsTest` 4 baru), `npm run check` lulus. Chromium: semua berkas browser diadaptasi ke bingkai baru lewat pembantu `tests/browser/helpers/portal-actions.ts` dan dijalankan; sisa temuan nyata diperbaiki di kode: alamat lama di notifikasi tersimpan (`lib/legacy-paths.ts`), kueri ganda per permintaan (staf Surat Tugas dan tim kini dicari sekali di bingkai; `QueryCountTest` kini mengukur halaman sebenarnya dan lulus di anggaran 35), dan properti bersama `notification_count` yang tidak dipakai dihapus. Sisanya perbaikan spesifikasi: alamat lama, pemilih lonceng dan sidebar lama, pembacaan warna `oklch()` pada probe kontras.
+- Belum dijalankan ulang: matriks 20 menit `font-size.spec.ts` ("all page families reflow") dan matriks `responsive-showcase.spec.ts` delapan lebar; keduanya dijalankan pada regresi akhir. `st-local.spec.ts` berjalan di runtime ST terpisah dan tidak terpengaruh. Dua tes browser goyah di mesin yang sedang lambat (CPU 65% dari aplikasi lain; `/health` 0,1 sampai 0,8 detik): `prepilot-adm` siklus feedback (lulus sendiri 51 detik) dan `quality-drafts` pilihan tema cepat (jendela tunggu dilebarkan ke 30 detik).
 
 ### Langkah 1a (`gz-tokens`) - token, kontras, font dan 14 komponen
 

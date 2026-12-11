@@ -1,13 +1,13 @@
-import {answerDiscard} from './helpers/portal-actions';
+import {answerDiscard,mainNav} from './helpers/portal-actions';
 import {test,expect,type Page,type Route} from '@playwright/test';
 import {chooseLocale,chooseTheme} from './helpers/preferences';
 
 if(process.env.PORTAL_BROWSER_ENGINE!=='webkit')test.use({launchOptions:{executablePath:process.env.PORTAL_CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--host-resolver-rules=MAP qa-http.test 127.0.0.1','--no-proxy-server']}});
 const evidence='storage/app/demo-evidence.jpg';
 async function login(page:Page,role='it_officer',origin=''){
- await page.goto(origin+'/login');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(role+'.demo');
+ await page.goto(origin+'/masuk');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(role+'.demo');
  await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);
- await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/home');
+ await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/beranda');
  if(!origin)await chooseLocale(page,'id');
 }
 async function createTicket(page:Page){
@@ -31,7 +31,7 @@ async function assignSelf(page:Page){
 test('shared vehicle submits from insecure HTTP without randomUUID and keeps its submission key',async({page})=>{test.skip(process.env.PORTAL_BROWSER_ENGINE==='webkit','Insecure hostname resolver override is Chromium only.');
  // The hostname is resolved locally by Chromium; QA stays bound to loopback.
  await page.setViewportSize({width:390,height:844});const origin='http://qa-http.test:8090';
- await login(page);await page.goto(origin+'/login');
+ await login(page);await page.goto(origin+'/masuk');
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await login(page,'it_officer',origin);
  expect(await page.evaluate(()=>({secure:isSecureContext,uuid:typeof crypto.randomUUID}))).toEqual({secure:false,uuid:'undefined'});
@@ -110,7 +110,7 @@ test('PIC assignment becomes reassignment and duplicate requests do not create h
  await expect(page.locator('.timeline')).toContainText('PIC dialihkan');await expect(page.locator('.timeline')).toContainText(record.pic.name+' → '+next.name);
 });
 
-test('Account, Notifications and Transfer dialogs use viewport width and restore focus/scroll',async({page})=>{
+test('Account and Transfer dialogs use viewport width and restore focus/scroll',async({page})=>{
  test.setTimeout(120000);
  await login(page);await createTicket(page);
  for(const locale of ['id','en'] as const){
@@ -119,13 +119,13 @@ test('Account, Notifications and Transfer dialogs use viewport width and restore
    await chooseTheme(page,theme);
    for(const width of [320,390,430,768,1366]){
     await page.setViewportSize({width,height:844});
-    for(const name of [...(width<760?[locale==='id'?'Akun:':'Account:']:[]),locale==='id'?'Buka notifikasi':'Open notifications',locale==='id'?'Alihkan tim':'Reassign team']){
-     const scope=name===(locale==='id'?'Buka notifikasi':'Open notifications')?page.locator(width<760?'.mobile-bottom-nav':'.topbar'):page;const trigger=scope.getByRole('button',{name:name.endsWith(':')?new RegExp('^'+name):name,exact:!name.endsWith(':')});await trigger.click();
+    for(const name of [locale==='id'?'Akun':'Account',locale==='id'?'Alihkan tim':'Reassign team']){
+     const account=name===(locale==='id'?'Akun':'Account');const trigger=account?page.locator('.ut-account:visible'):page.getByRole('button',{name,exact:true});await trigger.click();
      const dialog=page.locator('dialog[open]');await expect(dialog).toBeVisible();
      const box=await dialog.boundingBox();expect(box!.width).toBeCloseTo(Math.min(580,width-24),0);expect(box!.x).toBeGreaterThanOrEqual(11);
      expect(await dialog.evaluate(el=>el.parentElement===document.body)).toBe(true);
      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-     if(width===390&&locale==='id')await page.screenshot({path:'work/phone-feedback-'+(name.endsWith(':')?'account':name==='Buka notifikasi'?'notifications':'transfer')+'-'+theme+'.png'});
+     if(width===390&&locale==='id')await page.screenshot({path:'work/phone-feedback-'+(account?'account':'transfer')+'-'+theme+'.png'});
      await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
      expect(await page.evaluate(()=>getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
     }
@@ -157,7 +157,7 @@ test('resolution timeout and double submit recover, while actual unsaved navigat
  await page.route('**/drafts/**',route=>route.abort());await page.getByLabel('Pekerjaan yang diselesaikan').fill('Perubahan offline tetap harus dipertahankan');
  await expect(page.locator('.draft-status')).toContainText('Belum tersimpan');
  let dialogs=0;page.on('dialog',async d=>{dialogs++;await d.dismiss();});
- await page.locator('.sidebar').getByRole('link',{name:'Beranda',exact:true}).click();await answerDiscard(page,false);
+ await mainNav(page).getByRole('link',{name:/^(Beranda|Home)/}).click();await answerDiscard(page,false);
  expect(dialogs).toBe(0);await expect(page).toHaveURL(new RegExp(path+'$'));
  await page.unroute('**/drafts/**');await page.locator('.draft-status').getByRole('button',{name:'Coba lagi',exact:true}).click();
  await expect(page.locator('.draft-status')).toContainText('Tersimpan');
@@ -174,7 +174,7 @@ test('a form render failure shows recovery instead of a blank page',async({page}
  });
  await page.goto('/vehicles/11/request');await expect(page.getByRole('heading',{name:'Halaman belum dapat dimuat',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Coba lagi',exact:true})).toBeVisible();await page.getByRole('link',{name:'Ke beranda',exact:true}).click();
- await page.waitForURL('**/home');await expect(page.getByRole('heading',{level:1})).toBeVisible();
+ await page.waitForURL('**/beranda');await expect(page.getByRole('heading',{level:1})).toBeVisible();
 });
 
 test('finding result without photos is clearly rejected and preserves completed work',async({page})=>{

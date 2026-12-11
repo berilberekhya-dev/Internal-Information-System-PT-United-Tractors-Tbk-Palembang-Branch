@@ -25,6 +25,26 @@ class User extends Authenticatable
         return $this->belongsToMany(Team::class);
     }
 
+    private ?\Illuminate\Support\Collection $teamRows = null;
+
+    /** The person's teams, read once per request: the frame, the counts and the pages all ask. */
+    public function teamRows(): \Illuminate\Support\Collection
+    {
+        return $this->teamRows ??= $this->teams()->get(['teams.id', 'teams.code']);
+    }
+
+    /** @return list<int> */
+    public function teamIds(): array
+    {
+        return $this->teamRows()->pluck('id')->all();
+    }
+
+    /** @return list<string> */
+    public function teamCodes(): array
+    {
+        return $this->teamRows()->pluck('code')->all();
+    }
+
     public function hasCapability(string $cap): bool
     {
         return in_array($cap, $this->effectiveCapabilities(), true);

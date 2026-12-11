@@ -347,7 +347,7 @@ class StWorkflowTest extends TestCase
         $this->verifyTracking($this->employee->email, '/public/st/history/'.$st->id);
         $this->get('/public/st/history/'.$st->id)->assertOk();
         $this->act($st)->assertRedirect();
-        $this->post('/logout')->assertRedirect('/login');
+        $this->post('/logout')->assertRedirect('/masuk');
         $this->assertGuest();
         $this->get('/public/st/history/'.$st->id)->assertOk();
         $this->get('/public/requests')->assertOk();
@@ -376,7 +376,7 @@ class StWorkflowTest extends TestCase
         $this->get('/public/st/history')->assertOk();
         $this->actingAs($this->staff['ADH'])->get('/')->assertInertia(fn (Page $p) => $p->component('Public/Landing'));
         $this->clock('2026-11-23 10:01');
-        $this->get('/', ['referer' => 'http://localhost/home'])->assertRedirect('/home');
+        $this->get('/', ['referer' => 'http://localhost/home'])->assertRedirect('/beranda');
         $this->get('/', ['referer' => 'http://localhost/public/st/history'])->assertInertia(fn (Page $p) => $p->component('Public/Landing'));
         $this->get('/public/st/history')->assertRedirect('/public/identity');
         $this->get('/public/identity')->assertInertia(fn (Page $p) => $p->where('flash.notice.title', 'Sesi pemohon berakhir'));

@@ -16,7 +16,7 @@ class EnsurePortalUser
             $r->session()->invalidate();
             $r->session()->regenerateToken();
 
-            return redirect('/login')->withErrors(['employee_id' => UiText::translate('Akun tidak aktif.')]);
+            return redirect('/masuk')->withErrors(['employee_id' => UiText::translate('Akun tidak aktif.')]);
         }
         if ($r->user()->must_change_password && ! $r->is('profile', 'profile/password', 'logout', 'notifications*')) {
             return redirect('/profile')->with('warning', UiText::translate('Ganti password awal sebelum melanjutkan.'));

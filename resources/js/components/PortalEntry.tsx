@@ -21,7 +21,7 @@ export function shouldPlayIntro(): boolean {
 }
 
 export function SignInLink({children, className, label}: {children: ReactNode; className: string; label?: string}) {
-    return <Link href="/login" className={className} aria-label={label}>{children}</Link>;
+    return <Link href="/masuk" className={className} aria-label={label}>{children}</Link>;
 }
 
 /** Brand composition shared with the server boot screen in app.blade.php. */

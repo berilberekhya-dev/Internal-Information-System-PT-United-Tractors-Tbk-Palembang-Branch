@@ -133,7 +133,7 @@ class LetterController extends Controller
             return $letter;
         }, 3);
 
-        return redirect('/letters')->with('registered_letter', ['id' => $letter->id, 'number' => $letter->number])->with('success', UiText::translate('Register surat keluar tersimpan.').' '.$letter->number);
+        return redirect('/surat')->with('registered_letter', ['id' => $letter->id, 'number' => $letter->number])->with('success', UiText::translate('Register surat keluar tersimpan.').' '.$letter->number);
     }
 
     private function correct(Request $r, Letter $letter)

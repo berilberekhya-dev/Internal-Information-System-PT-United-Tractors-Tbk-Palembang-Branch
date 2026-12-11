@@ -3,13 +3,13 @@ import {test,expect} from '@playwright/test';
 test('wheel over desktop record lists scrolls the page',async({page})=>{
  if(process.env.PORTAL_BROWSER_ISOLATED!=='true')throw Error('Requires the isolated browser runtime.');
  await page.setViewportSize({width:1366,height:450});
- await page.goto('/login');
+ await page.goto('/masuk');
  await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('it_officer.demo');
  await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);
  await page.getByRole('button',{name:'Masuk',exact:true}).click();
- await page.waitForURL('**/home');
+ await page.waitForURL('**/beranda');
 
- for(const path of ['/cases?kind=it&scope=team','/assets?scope=manage','/admin/users']){
+ for(const path of ['/cases?kind=it&scope=team','/aset?scope=manage','/kelola/akun']){
   await page.goto(path);
   const list=page.locator('.record-table-wrap:visible').first();
   await expect(list).toBeVisible();

@@ -58,7 +58,7 @@ class PrepilotCrudTest extends TestCase
         $this->post('/stocktakes', $campaign)->assertRedirect();
         $s = Stocktake::firstOrFail();
         $this->post('/stocktakes', [...$campaign, 'asset_ids' => [$a->id, $a->id]])->assertSessionHasErrors('asset_ids.0');
-        $this->get('/stocktakes/'.$s->id)->assertOk();
+        $this->get('/aset/stock-opname/'.$s->id)->assertOk();
         $this->post('/stocktakes/'.$s->id.'/confirm', ['asset_id' => $a->id, 'condition' => 'suboptimal', 'location' => 'Lokasi baru'])->assertRedirect();
         $snapshot = $s->targets()->firstOrFail()->snapshot;
         $this->post('/stocktakes/'.$s->id.'/confirm', ['asset_id' => $a->id, 'condition' => 'normal', 'location' => 'Ditimpa'])->assertRedirect();

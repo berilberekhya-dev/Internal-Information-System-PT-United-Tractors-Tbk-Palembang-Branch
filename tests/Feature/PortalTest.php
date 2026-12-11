@@ -135,12 +135,12 @@ class PortalTest extends TestCase
     public function test_all_23_roles_can_login_and_public_content_requires_login(): void
     {
         $this->assertCount(23, Organization::ROLES);
-        $this->get('/home')->assertRedirect('/login');
+        $this->get('/beranda')->assertRedirect('/masuk');
         foreach (Organization::ROLES as $code => [$name,$dept]) {
             $u = $this->user(['role_code' => $code, 'department' => $dept]);
-            $this->post('/login', ['employee_id' => $u->employee_id, 'password' => 'Test-only-password!'])->assertRedirect('/home');
+            $this->post('/login', ['employee_id' => $u->employee_id, 'password' => 'Test-only-password!'])->assertRedirect('/beranda');
             $this->assertAuthenticatedAs($u);
-            $this->post('/logout')->assertRedirect('/login');
+            $this->post('/logout')->assertRedirect('/masuk');
         }
     }
 
@@ -149,19 +149,19 @@ class PortalTest extends TestCase
         $u = $this->user(['active' => false]);
         $this->post('/login', ['employee_id' => $u->employee_id, 'password' => 'Test-only-password!'])->assertSessionHasErrors('employee_id');
         $u->update(['active' => true, 'must_change_password' => true]);
-        $this->actingAs($u)->get('/home')->assertRedirect('/profile');
+        $this->actingAs($u)->get('/beranda')->assertRedirect('/profile');
         $this->get('/profile')->assertOk();
-        $this->put('/profile/password', ['current_password' => 'Test-only-password!', 'password' => 'A-new-test-password!', 'password_confirmation' => 'A-new-test-password!'])->assertRedirect('/home');
+        $this->put('/profile/password', ['current_password' => 'Test-only-password!', 'password' => 'A-new-test-password!', 'password_confirmation' => 'A-new-test-password!'])->assertRedirect('/beranda');
         $this->assertFalse($u->fresh()->must_change_password);
         $u->update(['active' => false]);
-        $this->get('/home')->assertRedirect('/login');
+        $this->get('/beranda')->assertRedirect('/masuk');
     }
 
     public function test_staff_cannot_enter_other_department_or_admin_and_head_is_read_only(): void
     {
         $u = $this->user();
         $this->actingAs($u)->get('/departments/ADM')->assertForbidden();
-        $this->get('/admin/users')->assertForbidden();
+        $this->get('/kelola/akun')->assertForbidden();
         $this->actingAs($this->approver)->get('/departments/Service')->assertOk();
         $this->post('/admin/assets', [])->assertForbidden();
     }
@@ -534,7 +534,7 @@ class PortalTest extends TestCase
         $team = $this->team($pic);
         $this->finding($this->user(), $team);
         $request = $this->submit($this->user(), $this->vehicle());
-        $this->actingAs($this->approver)->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p->component('Dashboard')->where('metrics.vehicles', 3)->where('metrics.finding_open', 1)->where('metrics.finding_close', 0)
+        $this->actingAs($this->approver)->get('/dasbor')->assertInertia(fn (Assert $p) => $p->component('Dashboard')->where('metrics.vehicles', 3)->where('metrics.finding_open', 1)->where('metrics.finding_close', 0)
             ->where('metrics.finding_new_7d', 1)->where('metrics.finding_new_prev_7d', 0)
             ->where('decisions.0.key', 'vr'.$request->id)->where('decisions.0.href', '/vehicle-requests/'.$request->id.'#next'));
     }

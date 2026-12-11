@@ -27,7 +27,7 @@ class QueryCountTest extends TestCase
         $_ENV['DEMO_PASSWORD'] = $_SERVER['DEMO_PASSWORD'] = 'query-budget-only';
         $this->seed(DemoSeeder::class);
         $this->app['env'] = 'testing';
-        $routes = ['/home', '/adm/dashboard', '/cases', '/cases?kind=it', '/vehicles', '/vehicle-requests', '/letters', '/notification-center', '/services', '/cases/1', '/vehicle-requests/1'];
+        $routes = ['/beranda', '/dasbor', '/cases', '/cases?kind=it', '/vehicles', '/vehicle-requests', '/surat', '/kotak-masuk', '/layanan', '/cases/1', '/vehicle-requests/1'];
         // Lazy loading inside a request is an N+1; fail loudly instead of counting it.
         \Illuminate\Database\Eloquent\Model::preventLazyLoading();
         $budget = (int) (getenv('QUERY_BUDGET') ?: 35);

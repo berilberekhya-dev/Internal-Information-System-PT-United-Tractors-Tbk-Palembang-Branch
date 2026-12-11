@@ -1,5 +1,5 @@
 import {expect,type Page} from '@playwright/test';
-async function settled(page:Page){await page.locator('.login-form,.topbar').first().waitFor();await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));}
+async function settled(page:Page){await page.locator('.login-form,.ut-main').first().waitFor();await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));}
 // Matrix/fixture setup configures preferences before entering a workflow.
 // User-facing preference tests use the real Settings controls below.
 async function configure(page:Page,patch:{theme?:'light'|'dark';locale?:'id'|'en'}){

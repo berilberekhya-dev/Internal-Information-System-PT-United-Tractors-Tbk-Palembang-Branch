@@ -57,8 +57,8 @@ class PublicServicesTest extends TestCase
         $this->postJson('/public/identity/verify', ['code' => $code])->assertUnprocessable();
         $this->assertGuest();
         $this->assertDatabaseCount('guest_applicants', 1);
-        $this->get('/home')->assertRedirect('/login');
-        $this->get('/letters')->assertRedirect('/login');
+        $this->get('/beranda')->assertRedirect('/masuk');
+        $this->get('/surat')->assertRedirect('/masuk');
         $this->post('/public/identity/end')->assertRedirect('/');
         $this->get('/public/requests')->assertRedirect('/public/identity');
     }

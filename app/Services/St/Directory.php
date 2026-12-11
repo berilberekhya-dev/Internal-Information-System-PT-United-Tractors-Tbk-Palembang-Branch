@@ -6,6 +6,7 @@ use App\Models\StPerson;
 use App\Models\User;
 use App\Services\EventService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
 class Directory
@@ -13,6 +14,14 @@ class Directory
     public const ROUTES = ['Mekanik' => ['SUPERVISOR', 'SDH', 'ADH'], 'Staff Part' => ['PDH', 'ADH'], 'Staff Adm' => ['ADH'], 'Business Consultant' => ['BM', 'ADH']];
 
     public const CATEGORIES = ['UPD', 'BBM', 'HOTEL', 'TIKET', 'TAXI', 'LAIN-LAIN'];
+
+    /** True once the Surat Tugas tables exist; the answer cannot go back to false, so it is asked once per process. */
+    public static function enabled(): bool
+    {
+        static $ready = false;
+
+        return $ready = $ready || Schema::hasTable('st_people');
+    }
 
     public static function staff(?User $user): ?StPerson
     {
@@ -52,6 +61,6 @@ class Directory
     public static function reportIssue(StPerson $person): void
     {
         app(EventService::class)->notify(User::where('active', true)->where('role_code', 'SUPERADMIN')->pluck('id'),
-            'st-config:'.$person->id.':'.now()->toDateString(), 'Periksa penugasan Surat Tugas', 'Periksa master pegawai dan penugasan cabang.', '/admin/users');
+            'st-config:'.$person->id.':'.now()->toDateString(), 'Periksa penugasan Surat Tugas', 'Periksa master pegawai dan penugasan cabang.', '/kelola/akun');
     }
 }

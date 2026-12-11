@@ -96,7 +96,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
         const known = staff.get(account);
         if (known) return known;
         const page = await newPage();
-        await page.goto('/login', {waitUntil: 'domcontentloaded'});
+        await page.goto('/masuk', {waitUntil: 'domcontentloaded'});
         const signIn = page.getByRole('button', {name: 'Masuk', exact: true});
         await expect(signIn).toBeVisible();
         await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(account);

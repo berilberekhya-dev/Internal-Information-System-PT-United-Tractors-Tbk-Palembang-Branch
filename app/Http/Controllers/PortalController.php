@@ -21,6 +21,8 @@ use App\Models\VehicleRequest;
 use App\Services\AuditService;
 use App\Services\DraftService;
 use App\Services\EventService;
+use App\Services\St\Directory;
+use App\Services\WorkCounts;
 use App\Support\Access;
 use App\Support\ListQuery;
 use App\Support\Organization;
@@ -28,6 +30,7 @@ use App\Support\UiText;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
@@ -51,7 +54,7 @@ class PortalController extends Controller
             ->merge(CaseRecord::with(['reporter', 'guestApplicant'])->where('status', 'open')->where('stage', 'assigned')->whereIn('team_id', $teamIds)->oldest()->limit(5)->get()
                 ->map(fn ($c) => $item('ca'.$c->id, $c->kind === 'it' ? 'Tiket IT menunggu PIC' : 'Temuan menunggu PIC', $c->title, $who($c), '/cases/'.$c->id, $c->created_at)))
             ->merge($u->hasCapability('manage_assets') ? AssetClaim::with(['asset', 'user'])->where('status', 'pending')->oldest()->limit(5)->get()
-                ->map(fn ($a) => $item('ac'.$a->id, 'Verifikasi alokasi aset', trim(($a->asset?->brand ?? '').' '.($a->asset?->material ?? '')) ?: ($a->asset_number ?? 'Aset'), $a->user?->name, '/assets?scope=manage&claim_status=pending', $a->created_at)) : [])
+                ->map(fn ($a) => $item('ac'.$a->id, 'Verifikasi alokasi aset', trim(($a->asset?->brand ?? '').' '.($a->asset?->material ?? '')) ?: ($a->asset_number ?? 'Aset'), $a->user?->name, '/aset?scope=manage&claim_status=pending', $a->created_at)) : [])
             ->sortBy('since')->values()->take(8);
         // Pengajuan saya: what I submitted that is still moving, with its step and who it waits on.
         $mine = collect()
@@ -74,11 +77,25 @@ class PortalController extends Controller
             'information' => Information::where('published', true)->orderByDesc('starts_at')->limit(6)->get()]);
     }
 
+    /** Interim Pekerjaan until the read model of gz-home: the first queue that applies to this person. */
+    public function work(Request $r)
+    {
+        $u = $r->user();
+        $target = match (true) {
+            Schema::hasTable('st_people') && Directory::staff($u) !== null => '/st/tasks',
+            $u->teams()->exists() => '/cases?kind=all&scope=team&assigned=me&status=open&actionable=1',
+            $u->isHead() => '/cases?kind=all&scope=all',
+            default => '/cases?kind=all&scope=mine',
+        };
+
+        return redirect($target);
+    }
+
     public function department(Request $r, string $department)
     {
         abort_unless(in_array($department, Organization::DEPARTMENTS, true) && $r->user()->canEnterDepartment($department), 403);
         if ($department === 'ADM' && $r->user()->isHead()) {
-            return redirect('/adm/dashboard');
+            return redirect('/dasbor');
         }
 
         return Inertia::render('Department', ['department' => $department]);
@@ -178,7 +195,10 @@ class PortalController extends Controller
         }
         $page = $q->orderByDesc('id')->paginate($r->integer('per_page', 50), ['id', 'payload', 'read_at', 'created_at'])->withQueryString();
 
-        return response()->json(['user_id' => $r->user()->id, 'items' => $page->items(), 'count' => $count, 'latest_id' => (int) PortalNotification::visibleTo($r->user())->max('id'), 'pagination' => ['current_page' => $page->currentPage(), 'last_page' => $page->lastPage(), 'total' => $page->total(), 'per_page' => $page->perPage()]]);
+        // The workspace frame polls this endpoint every 15 seconds; the two navigation counts ride along instead of a second request.
+        $counts = $r->has('per_page') ? ['counts' => WorkCounts::for($r->user())] : [];
+
+        return response()->json(['user_id' => $r->user()->id, 'items' => $page->items(), 'count' => $count, ...$counts, 'latest_id' => (int) PortalNotification::visibleTo($r->user())->max('id'), 'pagination' => ['current_page' => $page->currentPage(), 'last_page' => $page->lastPage(), 'total' => $page->total(), 'per_page' => $page->perPage()]]);
     }
 
     public function readAllNotifications(Request $r)
@@ -219,7 +239,7 @@ class PortalController extends Controller
                 $q->where('department', $u->department);
             }
             $audit = AuditEvent::create(['actor_id' => $u->id, 'action' => 'broadcast.created', 'subject_type' => 'User', 'subject_id' => $u->id, 'data' => ['scope' => $u->role_code === 'BM' ? 'branch' : $u->department, 'title' => $d['title']]]);
-            $events->notify($q->pluck('id'), 'broadcast:'.$audit->id, $d['title'], $d['body'], '/home');
+            $events->notify($q->pluck('id'), 'broadcast:'.$audit->id, $d['title'], $d['body'], '/beranda');
         });
 
         return back()->with('success', UiText::translate('Broadcast dikirim.'));

@@ -38,7 +38,7 @@ class PilotQualityTest extends TestCase
         PortalNotification::create(['user_id' => $other->id, 'dedupe_key' => 'other', 'payload' => ['title' => 'Private', 'body' => 'Private', 'href' => '/home']]);
         $this->actingAs($u)->getJson('/notifications?per_page=10')->assertOk()->assertJsonCount(10, 'items')->assertJsonPath('count', 1)->assertJsonPath('pagination.total', 61);
         $this->getJson('/notifications?per_page=25&page=3')->assertJsonCount(11, 'items')->assertJsonPath('items.10.payload.title', 'Notice 0');
-        $this->get('/notification-center?unread=1')->assertInertia(fn (Assert $p) => $p->where('records.total', 1)->where('records.data.0.payload.title', 'Notice 0'));
+        $this->get('/kotak-masuk?unread=1')->assertInertia(fn (Assert $p) => $p->where('records.total', 1)->where('records.data.0.payload.title', 'Notice 0'));
     }
 
     public function test_allocation_history_and_asset_search_are_paginated_and_permission_scoped(): void
@@ -49,10 +49,10 @@ class PilotQualityTest extends TestCase
             AssetClaim::create(['user_id' => $it->id, 'asset_number' => 'PQ-'.$i, 'serial_number' => 'SN-'.$i]);
         }
         $asset = Asset::create(['asset_number' => 'SEARCH-PQ', 'serial_number' => 'SERIAL-PQ', 'material' => 'laptop', 'brand' => 'Device', 'condition' => 'normal', 'location' => 'Palembang', 'pic_id' => $it->id, 'user_id' => $staff->id]);
-        $this->actingAs($it)->get('/assets?scope=manage&claims_page=3')->assertInertia(fn (Assert $p) => $p->where('claimsPage.total', 61)->has('claims', 11));
-        $this->get('/assets?scope=manage&q=SERIAL-PQ')->assertInertia(fn (Assert $p) => $p->where('assets.total', 1)->where('assets.data.0.id', $asset->id));
-        $this->actingAs($staff)->get('/assets?scope=mine')->assertInertia(fn (Assert $p) => $p->where('claimsPage.total', 0)->where('assets.total', 1));
-        $this->get('/assets?scope=manage')->assertForbidden();
+        $this->actingAs($it)->get('/aset?scope=manage&claims_page=3')->assertInertia(fn (Assert $p) => $p->where('claimsPage.total', 61)->has('claims', 11));
+        $this->get('/aset?scope=manage&q=SERIAL-PQ')->assertInertia(fn (Assert $p) => $p->where('assets.total', 1)->where('assets.data.0.id', $asset->id));
+        $this->actingAs($staff)->get('/aset?scope=mine')->assertInertia(fn (Assert $p) => $p->where('claimsPage.total', 0)->where('assets.total', 1));
+        $this->get('/aset?scope=manage')->assertForbidden();
     }
 
     public function test_stocktake_sql_scope_keeps_personal_denominators_and_detail_pages_bounded(): void
@@ -64,10 +64,10 @@ class PilotQualityTest extends TestCase
             $a = Asset::create(['asset_number' => 'PQ-ST-'.$i, 'serial_number' => 'PQ-SN-'.$i, 'material' => 'laptop', 'brand' => 'Device', 'condition' => 'normal', 'location' => 'Palembang', 'pic_id' => $it->id, 'user_id' => $i < 2 ? $staff->id : null]);
             $c->targets()->create(['asset_id' => $a->id, 'confirmed_at' => $i === 0 ? now() : null]);
         }
-        $this->actingAs($staff)->get('/stocktakes')->assertInertia(fn (Assert $p) => $p->where('campaigns.0.targets_count', 2)->where('campaigns.0.confirmed_count', 1)->missing('campaigns.0.targets'));
-        $this->get('/stocktakes/'.$c->id)->assertInertia(fn (Assert $p) => $p->where('targets.total', 2)->where('campaign.targets_count', 2));
-        $this->actingAs($it)->get('/stocktakes/'.$c->id)->assertInertia(fn (Assert $p) => $p->where('targets.total', 31)->has('targets.data', 25)->where('campaign.targets_count', 31));
-        $this->get('/stocktakes/'.$c->id.'?confirmation=pending')->assertInertia(fn (Assert $p) => $p->where('targets.total', 30)->where('campaign.targets_count', 31));
+        $this->actingAs($staff)->get('/aset/stock-opname')->assertInertia(fn (Assert $p) => $p->where('campaigns.0.targets_count', 2)->where('campaigns.0.confirmed_count', 1)->missing('campaigns.0.targets'));
+        $this->get('/aset/stock-opname/'.$c->id)->assertInertia(fn (Assert $p) => $p->where('targets.total', 2)->where('campaign.targets_count', 2));
+        $this->actingAs($it)->get('/aset/stock-opname/'.$c->id)->assertInertia(fn (Assert $p) => $p->where('targets.total', 31)->has('targets.data', 25)->where('campaign.targets_count', 31));
+        $this->get('/aset/stock-opname/'.$c->id.'?confirmation=pending')->assertInertia(fn (Assert $p) => $p->where('targets.total', 30)->where('campaign.targets_count', 31));
     }
 
     public function test_home_pic_action_count_excludes_work_awaiting_reporter_verification(): void
@@ -79,7 +79,7 @@ class PilotQualityTest extends TestCase
         foreach (['in_progress', 'awaiting_verification'] as $stage) {
             CaseRecord::create(['kind' => 'it', 'title' => $stage, 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $reporter->id, 'pic_id' => $u->id, 'status' => 'open', 'stage' => $stage]);
         }
-        $this->actingAs($u)->get('/home')->assertInertia(fn (Assert $p) => $p->where('stats.tasks', 1));
+        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p->where('stats.tasks', 1));
         $this->get('/cases?kind=all&scope=team&assigned=me&actionable=1&sort=oldest')->assertInertia(fn (Assert $p) => $p->where('records.total', 1)->where('records.data.0.stage', 'in_progress'));
     }
 
@@ -93,7 +93,7 @@ class PilotQualityTest extends TestCase
         $older = CaseRecord::create(['kind' => 'finding', 'title' => 'Older unassigned', 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $reporter->id, 'status' => 'open', 'stage' => 'assigned']);
         $older->forceFill(['created_at' => now()->subDays(5)])->save();
         $mine = CaseRecord::create(['kind' => 'it', 'title' => 'My ticket', 'description' => 'Test', 'team_id' => $team->id, 'reporter_id' => $u->id, 'pic_id' => $reporter->id, 'status' => 'open', 'stage' => 'in_progress']);
-        $this->actingAs($u)->get('/home')->assertInertia(fn (Assert $p) => $p
+        $this->actingAs($u)->get('/beranda')->assertInertia(fn (Assert $p) => $p
             ->where('actions.0.key', 'ca'.$older->id)->where('actions.0.type', 'Temuan menunggu PIC')->where('actions.0.who', $reporter->name)
             ->where('actions.1.key', 'ct'.$newer->id)->where('actions.1.href', '/cases/'.$newer->id)
             ->where('mine.0.key', 'c'.$mine->id)->where('mine.0.step', 'in_progress')->where('mine.0.who', $reporter->name));
@@ -106,9 +106,9 @@ class PilotQualityTest extends TestCase
         $ga = User::factory()->create(['capabilities' => ['manage_vehicles']]);
         $inactive = User::factory()->create(['active' => false]);
         $v = Vehicle::create(['plate' => 'PQ-READY', 'name' => 'Vehicle', 'kind' => 'shared', 'holder_id' => null, 'approver_id' => $ga->id, 'current_borrower_id' => $inactive->id, 'optional_equipment' => []]);
-        $this->actingAs($ga)->get('/admin/data-readiness')->assertInertia(fn (Assert $p) => $p->has('groups.vehicles')->missing('groups.accounts')->missing('groups.assets')->where('groups.vehicles.total', 1));
+        $this->actingAs($ga)->get('/kelola/kesiapan-data')->assertInertia(fn (Assert $p) => $p->has('groups.vehicles')->missing('groups.accounts')->missing('groups.assets')->where('groups.vehicles.total', 1));
         $this->assertSame($inactive->id, $v->fresh()->current_borrower_id);
-        $this->actingAs(User::factory()->create())->get('/admin/data-readiness')->assertForbidden();
+        $this->actingAs(User::factory()->create())->get('/kelola/kesiapan-data')->assertForbidden();
     }
 
     public function test_diagnostics_detects_stopped_worker_scheduler_stale_backup_and_failed_jobs(): void

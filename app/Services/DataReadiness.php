@@ -30,20 +30,20 @@ class DataReadiness
             User::orderBy('id')->chunkById(100, function ($users) use ($add) {
                 foreach ($users as $u) {
                     if (! isset(Organization::roles()[$u->role_code]) || $u->department !== Organization::roles()[$u->role_code][1]) {
-                        $add('accounts', $u->name, 'Jabatan atau departemen tidak sesuai.', '/admin/users?editor=user&record='.$u->id);
+                        $add('accounts', $u->name, 'Jabatan atau departemen tidak sesuai.', '/kelola/akun?editor=user&record='.$u->id);
                     }
                 }
             });
             Team::with(['users' => fn ($q) => $q->where('active', false)])->orderBy('id')->chunkById(100, function ($teams) use ($add) {
                 foreach ($teams as $team) {
                     foreach ($team->users as $u) {
-                        $add('accounts', $team->name.' · '.$u->name, 'Anggota tim sudah nonaktif. Tinjau pekerjaan sebelum mengubah anggota.', '/admin/users?editor=team&record='.$team->id);
+                        $add('accounts', $team->name.' · '.$u->name, 'Anggota tim sudah nonaktif. Tinjau pekerjaan sebelum mengubah anggota.', '/kelola/akun?editor=team&record='.$team->id);
                     }
                 }
             });
             CaseRecord::where('status', 'open')->whereNotNull('pic_id')->whereHas('pic', fn ($q) => $q->where('active', false))->with('pic')->chunkById(100, function ($cases) use ($add) {
                 foreach ($cases as $c) {
-                    $add('accounts', $c->title.' · '.$c->pic->name, 'PIC nonaktif; tim perlu menetapkan pengganti.', '/admin/users?editor=team&record='.$c->team_id);
+                    $add('accounts', $c->title.' · '.$c->pic->name, 'PIC nonaktif; tim perlu menetapkan pengganti.', '/kelola/akun?editor=team&record='.$c->team_id);
                 }
             });
         }
@@ -51,7 +51,7 @@ class DataReadiness
             $groups['vehicles'] = ['total' => 0, 'issues' => []];
             Vehicle::inPortal()->where('active', true)->with(['holder', 'approver', 'backupApprover'])->chunkById(100, function ($vehicles) use ($add) {
                 foreach ($vehicles as $v) {
-                    $href = '/admin/vehicles?editor=vehicle&record='.$v->id;
+                    $href = '/kelola/kendaraan?editor=vehicle&record='.$v->id;
                     if (! $v->approver?->active) {
                         $add('vehicles', $v->plate, 'Approver utama tidak tersedia atau nonaktif.', $href);
                     }
@@ -71,7 +71,7 @@ class DataReadiness
             $groups['assets'] = ['total' => 0, 'issues' => []];
             Asset::with(['pic', 'user'])->chunkById(100, function ($assets) use ($add) {
                 foreach ($assets as $a) {
-                    $href = '/assets?scope=manage&editor=asset&record='.$a->id;
+                    $href = '/aset?scope=manage&editor=asset&record='.$a->id;
                     if (! $a->pic?->active) {
                         $add('assets', $a->asset_number, 'PIC UT tidak tersedia atau nonaktif.', $href);
                     }

@@ -29,7 +29,7 @@ class OutgoingLettersTest extends TestCase
     {
         $u = User::factory()->create();
         foreach (['LUT', 'MEMO', 'SK', 'SP', 'SD'] as $i => $type) {
-            $this->actingAs($u)->post('/letters', $this->payload(['letter_type' => $type, 'department' => ['ADM', 'PARTS', 'SERVICE', 'OTHERS'][$i % 4]]))->assertRedirect('/letters')->assertSessionHasNoErrors();
+            $this->actingAs($u)->post('/letters', $this->payload(['letter_type' => $type, 'department' => ['ADM', 'PARTS', 'SERVICE', 'OTHERS'][$i % 4]]))->assertRedirect('/surat')->assertSessionHasNoErrors();
             $this->assertDatabaseHas('letters', ['number' => $type.'/'.($i + 1).'/1300-A/2026', 'created_by' => $u->id]);
         }
         $this->post('/letters', $this->payload(['on' => '2027-01-01']))->assertSessionHasNoErrors();
@@ -59,16 +59,16 @@ class OutgoingLettersTest extends TestCase
         foreach (['SECRETARY', 'ADH', 'BM', 'PDH', 'SDH', 'SUPERADMIN', 'DEVELOPER', 'IT_OFFICER'] as $role) {
             $user = User::factory()->create(['role_code' => $role, 'capabilities' => ['manage_letters']]);
             $all = in_array($role, ['SECRETARY', 'ADH']);
-            $this->actingAs($user)->get('/letters')->assertOk()->assertInertia(fn (Assert $p) => $p->where('canReadAll', $all)->where('canManage', $role === 'SECRETARY')->where('records.total', $all ? 1 : 0));
-            $this->get('/letters/'.$letter->id)->assertStatus($all ? 200 : 403);
-            $this->getJson('/letters/'.$letter->id)->assertStatus($all ? 200 : 403);
-            $this->get('/letters/create')->assertOk();
+            $this->actingAs($user)->get('/surat')->assertOk()->assertInertia(fn (Assert $p) => $p->where('canReadAll', $all)->where('canManage', $role === 'SECRETARY')->where('records.total', $all ? 1 : 0));
+            $this->get('/surat/'.$letter->id)->assertStatus($all ? 200 : 403);
+            $this->getJson('/surat/'.$letter->id)->assertStatus($all ? 200 : 403);
+            $this->get('/surat/baru')->assertOk();
             if ($role !== 'SECRETARY') {
                 $this->patch('/letters/'.$letter->id, [])->assertForbidden();
                 $this->post('/letters/'.$letter->id.'/void', [])->assertForbidden();
             }
         }
-        $this->actingAs($owner)->get('/letters/'.$letter->id)->assertOk();
+        $this->actingAs($owner)->get('/surat/'.$letter->id)->assertOk();
         $this->patch('/letters/'.$letter->id, [])->assertForbidden();
     }
 
@@ -102,9 +102,9 @@ class OutgoingLettersTest extends TestCase
         $this->post('/letters', $this->payload())->assertSessionHasNoErrors();
         $other = User::factory()->create();
         $this->actingAs($other)->post('/letters', $this->payload(['department' => 'PARTS', 'letter_type' => 'MEMO']))->assertSessionHasNoErrors();
-        $this->actingAs($u)->get('/letters?scope=all&q=QA&year=2026&type=LUT&department=ADM&status=active')->assertInertia(fn (Assert $p) => $p->where('records.total', 1));
-        $this->get('/letters?department=PARTS')->assertInertia(fn (Assert $p) => $p->where('records.total', 0));
-        $this->get('/letters?type=INVALID')->assertSessionHasErrors('type');
+        $this->actingAs($u)->get('/surat?scope=all&q=QA&year=2026&type=LUT&department=ADM&status=active')->assertInertia(fn (Assert $p) => $p->where('records.total', 1));
+        $this->get('/surat?department=PARTS')->assertInertia(fn (Assert $p) => $p->where('records.total', 0));
+        $this->get('/surat?type=INVALID')->assertSessionHasErrors('type');
     }
 
     public function test_legacy_history_and_reservations_survive_additive_migration(): void
@@ -126,7 +126,7 @@ class OutgoingLettersTest extends TestCase
     {
         $owner = User::factory()->create();
         $adh = User::factory()->create(['role_code' => 'ADH']);
-        $this->actingAs($adh)->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p->has('letters', 0));
+        $this->actingAs($adh)->get('/dasbor')->assertInertia(fn (Assert $p) => $p->has('letters', 0));
         $this->actingAs($owner);
         for ($i = 0; $i < 7; $i++) {
             $this->post('/letters', $this->payload(['subject' => 'Dashboard '.$i]))->assertSessionHasNoErrors();
@@ -134,14 +134,14 @@ class OutgoingLettersTest extends TestCase
         DB::table('letters')->update(['created_at' => '2026-10-22 01:00:00']);
         $last = Letter::latest('id')->firstOrFail();
         $last->update(['voided_at' => now(), 'void_reason' => 'QA cancelled']);
-        $this->actingAs($adh)->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p
+        $this->actingAs($adh)->get('/dasbor')->assertInertia(fn (Assert $p) => $p
             ->has('letters', 5)->where('letters.0.id', $last->id)->where('letters.4.id', $last->id - 4)
             ->where('letters.0.subject', 'Dashboard 6')->where('letters.0.voided_at', fn ($v) => $v !== null)
             ->missing('letters.0.created_by')->missing('letters.0.submission_key')->missing('letters.0.recipient'));
         foreach (['BM', 'PDH', 'SDH'] as $role) {
             $head = User::factory()->create(['role_code' => $role]);
-            $this->actingAs($head)->get('/adm/dashboard')->assertInertia(fn (Assert $p) => $p->missing('letters'));
+            $this->actingAs($head)->get('/dasbor')->assertInertia(fn (Assert $p) => $p->missing('letters'));
         }
-        $this->actingAs($owner)->get('/adm/dashboard')->assertForbidden();
+        $this->actingAs($owner)->get('/dasbor')->assertForbidden();
     }
 }

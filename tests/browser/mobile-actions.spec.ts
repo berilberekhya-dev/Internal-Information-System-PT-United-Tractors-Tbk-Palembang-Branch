@@ -3,7 +3,7 @@ import {chooseLocale} from './helpers/preferences';
 
 test('mobile submit stays under the pointer when input blur restores bottom navigation',async({page})=>{
  test.setTimeout(90000);await page.setViewportSize({width:390,height:844});
- await page.goto('/login');await chooseLocale(page,'id');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('ga_maintenance.demo');await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/home');await chooseLocale(page,'id');
+ await page.goto('/masuk');await chooseLocale(page,'id');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('ga_maintenance.demo');await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/beranda');await chooseLocale(page,'id');
  for(const attach of [false,true]){
   await page.goto('/feedback/create');await page.getByLabel('Jenis',{exact:true}).focus();await page.getByLabel('Jenis',{exact:true}).selectOption('idea');await expect(page.getByLabel('Langkah reproduksi')).toHaveCount(0);
   await page.getByLabel('Judul',{exact:true}).fill('QA mobile action '+Date.now());await page.getByLabel('Halaman / modul',{exact:true}).selectOption('/services');await page.getByLabel('Uraian',{exact:true}).fill('Isian fiktif untuk regresi tombol HP.');
@@ -15,6 +15,6 @@ test('mobile submit stays under the pointer when input blur restores bottom navi
   await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   const held=(await button.boundingBox())!;expect(Math.abs(held.y-initial.y)).toBeLessThan(2);
   await page.mouse.up();await page.waitForURL(/\/feedback\/\d+$/);await expect(page.getByText('Isian fiktif untuk regresi tombol HP.',{exact:true})).toBeVisible();
-  await expect(page.locator('html')).not.toHaveAttribute('data-text-entry');await expect(page.locator('.mobile-bottom-nav')).toHaveCSS('position','fixed');
+  await expect(page.locator('html')).not.toHaveAttribute('data-text-entry');await expect(page.locator('.ut-bottombar')).toHaveCSS('position','fixed');
  }
 });

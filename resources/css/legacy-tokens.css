@@ -53,4 +53,4 @@
  --highlight-from:#f4c400;--highlight-to:#f4c400;--on-highlight:#141413;
  color-scheme:dark;
 }
-@media(max-width:1023.98px){:root{--bottom-nav-height:calc(68px + env(safe-area-inset-bottom,0px))}:root[data-text-entry]{--bottom-nav-height:0px}}
+@media(max-width:1023.98px){:root{--bottom-nav-height:calc(var(--tinggi-bilah,64px) + env(safe-area-inset-bottom,0px))}:root[data-text-entry]{--bottom-nav-height:0px}}

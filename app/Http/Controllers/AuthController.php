@@ -36,7 +36,7 @@ class AuthController extends Controller
         $r->session()->regenerate();
         AuditService::record($r->user(), 'auth.login', $r->user());
 
-        return redirect()->intended('/home');
+        return redirect()->intended('/beranda');
     }
 
     public function logout(Request $r)
@@ -51,7 +51,7 @@ class AuthController extends Controller
             $r->session()->put($key, $value);
         }
 
-        return redirect('/login');
+        return redirect('/masuk');
     }
 
     public function profile(Request $r)
@@ -83,6 +83,6 @@ class AuthController extends Controller
         });
         $r->session()->regenerate();
 
-        return redirect('/home')->with('success', UiText::translate('Password diperbarui.'));
+        return redirect('/beranda')->with('success', UiText::translate('Password diperbarui.'));
     }
 }

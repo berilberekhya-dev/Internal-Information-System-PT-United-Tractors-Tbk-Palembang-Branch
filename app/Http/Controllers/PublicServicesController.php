@@ -41,7 +41,7 @@ class PublicServicesController extends Controller
         // A staff login in another tab must not hijack an applicant tab that returns to the public home.
         $fromPublic = str_starts_with((string) parse_url((string) $r->headers->get('referer'), PHP_URL_PATH), '/public/');
         if ($r->user() && ! PublicSession::active($r) && ! $fromPublic) {
-            return redirect('/home');
+            return redirect('/beranda');
         }
 
         return Inertia::render('Public/Landing', ['services' => self::SERVICES]);

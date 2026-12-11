@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 require __DIR__.'/st.php';
+require __DIR__.'/legacy.php';
 
 Route::patch('/preferences', [PreferenceController::class, 'update'])->middleware('throttle:60,1');
 if (app()->environment(['local', 'testing'])) {
@@ -83,16 +84,17 @@ Route::get('/health', function () {
     }
 })->withoutMiddleware('web'); // DEC-069 P3.3: a readiness probe needs the database, not a session, cookies or Inertia props.
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'loginPage'])->name('login');
+    Route::get('/masuk', [AuthController::class, 'loginPage'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
 });
 Route::middleware(['auth', 'portal'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/settings', fn () => Inertia::render('Settings'));
+    Route::get('/pengaturan', fn () => Inertia::render('Settings'));
+    Route::get('/bantuan', fn () => Inertia::render('Help'));
     Route::get('/profile', [AuthController::class, 'profile']);
     Route::patch('/profile', [AuthController::class, 'updateProfile']);
     Route::put('/profile/password', [AuthController::class, 'password']);
-    Route::get('/services', fn () => Inertia::render('Services'));
+    Route::get('/layanan', fn () => Inertia::render('Services'));
     Route::get('/feedback', [FeedbackController::class, 'index']);
     Route::get('/feedback/create', [FeedbackController::class, 'create']);
     Route::get('/feedback/export', [FeedbackController::class, 'export']);
@@ -110,9 +112,10 @@ Route::middleware(['auth', 'portal'])->group(function () {
     Route::delete('/drafts/{draft}', [DraftController::class, 'destroy']);
     Route::post('/drafts/{draft}/photos', [DraftController::class, 'photo']);
     Route::delete('/drafts/{draft}/photos/{attachment}', [DraftController::class, 'deletePhoto']);
-    Route::get('/home', [PortalController::class, 'home']);
+    Route::get('/beranda', [PortalController::class, 'home']);
+    Route::get('/pekerjaan', [PortalController::class, 'work']);
     Route::get('/departments/{department}', [PortalController::class, 'department']);
-    Route::get('/adm/dashboard', [PortalController::class, 'dashboard']);
+    Route::get('/dasbor', [PortalController::class, 'dashboard']);
     Route::get('/vehicles', [VehicleController::class, 'index']);
     Route::get('/vehicles/{vehicle}/inspection', [VehicleController::class, 'inspection']);
     Route::get('/vehicles/{vehicle}/request', [VehicleController::class, 'create']);
@@ -134,11 +137,11 @@ Route::middleware(['auth', 'portal'])->group(function () {
     Route::post('/cases/{caseRecord}/reassign', [CaseController::class, 'reassign']);
     Route::post('/cases/{caseRecord}/resolve', [CaseController::class, 'resolve']);
     Route::post('/cases/{caseRecord}/verify', [CaseController::class, 'verify']);
-    Route::get('/assets', [AssetController::class, 'index']);
+    Route::get('/aset', [AssetController::class, 'index']);
     Route::post('/asset-claims', [AssetController::class, 'claim']);
     Route::post('/asset-claims/{assetClaim}/decide', [AssetController::class, 'decide']);
-    Route::get('/stocktakes', [AssetController::class, 'stocktakes']);
-    Route::get('/stocktakes/{stocktake}', [AssetController::class, 'stocktakeDetail']);
+    Route::get('/aset/stock-opname', [AssetController::class, 'stocktakes']);
+    Route::get('/aset/stock-opname/{stocktake}', [AssetController::class, 'stocktakeDetail']);
     Route::post('/stocktakes', [AssetController::class, 'createStocktake']);
     Route::post('/stocktakes/{stocktake}/confirm', [AssetController::class, 'confirm']);
     Route::get('/information', [PortalController::class, 'information']);
@@ -151,32 +154,32 @@ Route::middleware(['auth', 'portal'])->group(function () {
     Route::post('/information', [PortalController::class, 'storeInformation']);
     Route::patch('/information/{information}', [PortalController::class, 'updateInformation']);
     Route::get('/notifications', [PortalController::class, 'notifications']);
-    Route::get('/notification-center', [PortalController::class, 'notificationPage']);
+    Route::get('/kotak-masuk', [PortalController::class, 'notificationPage']);
     Route::post('/notifications/read-all', [PortalController::class, 'readAllNotifications']);
     Route::post('/notifications/{notification}/read', [PortalController::class, 'readNotification']);
     Route::post('/broadcasts', [PortalController::class, 'broadcast']);
     Route::get('/attachments/{attachment}', [PortalController::class, 'attachment']);
-    Route::get('/letters', [LetterController::class, 'index']);
-    Route::get('/letters/create', [LetterController::class, 'create']);
+    Route::get('/surat', [LetterController::class, 'index']);
+    Route::get('/surat/baru', [LetterController::class, 'create']);
     Route::post('/letters', [LetterController::class, 'save']);
-    Route::get('/letters/{letter}', [LetterController::class, 'show']);
+    Route::get('/surat/{letter}', [LetterController::class, 'show']);
     Route::patch('/letters/{letter}', [LetterController::class, 'save']);
     Route::post('/letters/{letter}/void', [LetterController::class, 'void']);
-    Route::get('/admin/gate', [GateController::class, 'management']);
+    Route::get('/kelola/pos', [GateController::class, 'management']);
     Route::post('/admin/gate/devices', [GateController::class, 'createDevice']);
     Route::post('/admin/gate/devices/{device}/revoke', [GateController::class, 'revokeDevice']);
     Route::post('/admin/gate/guards', [GateController::class, 'saveGuard']);
     Route::patch('/admin/gate/guards/{guard}', [GateController::class, 'saveGuard']);
     Route::post('/admin/gate/vehicles/{vehicle}/position', [GateController::class, 'correct']);
-    Route::get('/admin/email-deliveries', [NotificationDeliveryController::class, 'index']);
+    Route::get('/kelola/email', [NotificationDeliveryController::class, 'index']);
     Route::post('/admin/email-deliveries/{delivery}/retry', [NotificationDeliveryController::class, 'retry']);
-    Route::get('/admin/users', [AdminController::class, 'users']);
-    Route::get('/admin/data-readiness', DataReadinessController::class);
+    Route::get('/kelola/akun', [AdminController::class, 'users']);
+    Route::get('/kelola/kesiapan-data', DataReadinessController::class);
     Route::post('/admin/users', [AdminController::class, 'storeUser']);
     Route::get('/admin/users/{user}/dependencies', [AdminController::class, 'dependencies']);
     Route::patch('/admin/users/{user}', [AdminController::class, 'updateUser']);
     Route::post('/admin/teams', [AdminController::class, 'team']);
-    Route::get('/admin/vehicles', [AdminController::class, 'vehicles']);
+    Route::get('/kelola/kendaraan', [AdminController::class, 'vehicles']);
     Route::post('/admin/vehicles', [AdminController::class, 'saveVehicle']);
     Route::patch('/admin/vehicles/{vehicle}', [AdminController::class, 'saveVehicle']);
     Route::post('/admin/assets', [AdminController::class, 'saveAsset']);

@@ -9,7 +9,7 @@ installHistoryGuard();
 import {createRoot} from 'react-dom/client';
 import {createInertiaApp,router,usePage} from '@inertiajs/react';
 import {createElement,useLayoutEffect,type ReactNode,type ComponentType} from 'react';
-import Layout from './components/Layout';
+import WorkspaceLayout from './layouts/WorkspaceLayout';
 import PortalEntry,{shouldPlayIntro} from './components/PortalEntry';
 import PageRenderBoundary from './components/PageRenderBoundary';
 import FlashNotice from './components/FlashNotice';
@@ -30,14 +30,14 @@ let recovery:{component:string;url:string}|null=null;
 try{recovery=JSON.parse(document.getElementById('portal-recovery-module')?.textContent??'null');}catch{/* The regular loader remains available. */}
 // DEC-069 P3.3: navigation links prefetch on hover/press; any change drops the prefetch cache so no page shows stale data.
 router.on('finish',({detail:{visit}})=>{if(visit.method!=='get'&&visit.completed)router.flushAll();});
-createInertiaApp({title:title=>title+' · UT Palembang',resolve:async name=>{
+createInertiaApp({title:title=>title+', Portal UT Palembang',resolve:async name=>{
  const cached=resolvedPages.get(name);if(cached){recordPageLoad(name,false);return cached;}
  let Original:PageComponent;let loadFailed=false;
- try{const url=recovery?.component===name?new URL(recovery.url,location.origin):null;Original=(url&&url.origin===location.origin&&/^\/build\/assets\/[\w-]+\.js$/.test(url.pathname)?await import(/* @vite-ignore */url.href):await pages['./pages/'+name+'.tsx']()).default;}catch{loadFailed=true;Original=()=> <main className="journey-form" style={{padding:'48px 24px'}}><section className="panel panel-body stack" role="alert"><h1>{t('Halaman belum dapat dimuat')}</h1><p>{t('Periksa koneksi, lalu coba lagi. Draft yang sudah tersimpan tetap dapat dilanjutkan dari beranda.')}</p><button type="button" className="button primary" onClick={retryPage}>{t('Coba lagi')}</button><a href="/home" className="button">{t('Ke beranda')}</a></section></main>;}
+ try{const url=recovery?.component===name?new URL(recovery.url,location.origin):null;Original=(url&&url.origin===location.origin&&/^\/build\/assets\/[\w-]+\.js$/.test(url.pathname)?await import(/* @vite-ignore */url.href):await pages['./pages/'+name+'.tsx']()).default;}catch{loadFailed=true;Original=()=> <main className="journey-form" style={{padding:'48px 24px'}}><section className="panel panel-body stack" role="alert"><h1>{t('Halaman belum dapat dimuat')}</h1><p>{t('Periksa koneksi, lalu coba lagi. Draft yang sudah tersimpan tetap dapat dilanjutkan dari beranda.')}</p><button type="button" className="button primary" onClick={retryPage}>{t('Coba lagi')}</button><a href="/beranda" className="button">{t('Ke beranda')}</a></section></main>;}
 
  recordPageLoad(name,loadFailed);
  const Localized:PageComponent=(props)=>{const {locale}=usePreferences();const url=usePage().url;return <><PageRenderBoundary key={url}>{createElement(Original,{...props,_locale:locale})}</PageRenderBoundary><FlashNotice/></>;};
- if(!loadFailed&&!name.startsWith('Public/')&&!name.startsWith('Dev/')&&name!=='Login'&&name!=='Error'&&name!=='Gate')Localized.layout=(page:ReactNode)=><Layout>{page}</Layout>;
+ if(!loadFailed&&!name.startsWith('Public/')&&!name.startsWith('Dev/')&&name!=='Login'&&name!=='Error'&&name!=='Gate')Localized.layout=(page:ReactNode)=><WorkspaceLayout>{page}</WorkspaceLayout>;
  if(!loadFailed)resolvedPages.set(name,Localized);
  return Localized;
 },setup({el,App,props}){

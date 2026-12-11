@@ -51,13 +51,13 @@ class UiPreferencesTest extends TestCase
         $this->assertSame('MECHANIC', $user->fresh()->role_code);
         $this->assertSame([], $user->fresh()->capabilities);
         $this->assertSame('system', $other->fresh()->theme);
-        $this->withCookie('portal_locale', 'id')->get('/home')->assertInertia(fn (Assert $page) => $page
+        $this->withCookie('portal_locale', 'id')->get('/beranda')->assertInertia(fn (Assert $page) => $page
             ->where('preferences.locale', 'en')->where('preferences.theme', 'dark'));
     }
 
     public function test_font_size_defaults_cookie_validation_and_legacy_guest_request(): void
     {
-        $this->get('/login')->assertSee('data-font-size="medium"', false);
+        $this->get('/masuk')->assertSee('data-font-size="medium"', false);
         $this->patchJson('/preferences', ['theme' => 'light', 'locale' => 'id', 'font_size' => 'large'])
             ->assertOk()->assertJsonPath('font_size', 'large')->assertCookie('portal_font_size');
         $this->withCredentials()->withCookie('portal_font_size', 'small')->patchJson('/preferences', ['theme' => 'dark', 'locale' => 'en'])
@@ -78,10 +78,10 @@ class UiPreferencesTest extends TestCase
         $this->assertSame('large', $user->fresh()->font_size);
         $this->assertSame('medium', $other->fresh()->font_size);
         $this->patchJson('/preferences', ['theme' => 'light', 'locale' => 'id'])->assertOk()->assertJsonPath('font_size', 'large');
-        $this->withCookie('portal_font_size', 'small')->get('/home')
+        $this->withCookie('portal_font_size', 'small')->get('/beranda')
             ->assertSee('data-font-size="large"', false)->assertCookie('portal_font_size')
             ->assertInertia(fn (Assert $page) => $page->where('preferences.font_size', 'large'));
-        $this->actingAs($other)->withCookie('portal_font_size', 'large')->get('/home')
+        $this->actingAs($other)->withCookie('portal_font_size', 'large')->get('/beranda')
             ->assertInertia(fn (Assert $page) => $page->where('preferences.font_size', 'medium'));
     }
 
@@ -102,11 +102,11 @@ class UiPreferencesTest extends TestCase
         $staff = User::factory()->create();
         $own = Asset::create(['asset_number' => 'UT-OWN', 'serial_number' => 'SN-OWN', 'material' => 'laptop', 'brand' => 'Lenovo', 'location' => 'ADM', 'user_id' => $manager->id, 'pic_id' => $manager->id]);
         Asset::create(['asset_number' => 'UT-OTHER', 'serial_number' => 'SN-OTHER', 'material' => 'laptop', 'brand' => 'HP', 'location' => 'Service', 'user_id' => $staff->id, 'pic_id' => $staff->id]);
-        $this->actingAs($manager)->get('/assets?scope=mine')->assertInertia(fn (Assert $page) => $page
+        $this->actingAs($manager)->get('/aset?scope=mine')->assertInertia(fn (Assert $page) => $page
             ->has('assets.data', 1)->where('assets.data.0.id', $own->id)->where('scope', 'mine'));
-        $this->get('/assets?scope=manage')->assertInertia(fn (Assert $page) => $page->has('assets.data', 2));
-        $this->actingAs($staff)->get('/assets?scope=manage')->assertForbidden();
-        $this->get('/assets?scope=mine')->assertInertia(fn (Assert $page) => $page->has('assets.data', 1));
+        $this->get('/aset?scope=manage')->assertInertia(fn (Assert $page) => $page->has('assets.data', 2));
+        $this->actingAs($staff)->get('/aset?scope=manage')->assertForbidden();
+        $this->get('/aset?scope=mine')->assertInertia(fn (Assert $page) => $page->has('assets.data', 1));
     }
 
     public function test_case_scopes_separate_personal_team_and_branch_without_granting_access(): void

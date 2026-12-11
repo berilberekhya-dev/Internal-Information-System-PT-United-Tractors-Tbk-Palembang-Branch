@@ -36,7 +36,7 @@ class AssetService
                 AuditService::record($u, 'asset.allocated', $asset, ['claim_id' => $claim->id, 'user_id' => $u->id]);
             } else {
                 $ids = User::where('active', true)->get()->filter(fn ($a) => $a->hasCapability('manage_assets'))->pluck('id');
-                $this->events->notify($ids, 'asset.claim:'.$claim->id, 'Alokasi perlu diverifikasi', $number, '/assets');
+                $this->events->notify($ids, 'asset.claim:'.$claim->id, 'Alokasi perlu diverifikasi', $number, '/aset');
             }
             AuditService::record($u, 'asset.claimed', $claim);
 
@@ -74,7 +74,7 @@ class AssetService
             }
             $c->update(['asset_id' => $asset?->id, 'status' => $approved ? 'approved' : 'rejected', 'decided_by' => $u->id, 'decided_at' => now(), 'reason' => $reason]);
             AuditService::record($u, 'asset.claim_decided', $c, ['accepted' => $approved, 'reason' => $reason]);
-            $this->events->notify([$c->user_id], 'asset.decided:'.$c->id, 'Alokasi '.($approved ? 'disetujui' : 'ditolak'), $c->asset_number, '/assets');
+            $this->events->notify([$c->user_id], 'asset.decided:'.$c->id, 'Alokasi '.($approved ? 'disetujui' : 'ditolak'), $c->asset_number, '/aset');
 
             return null;
         }, 3);

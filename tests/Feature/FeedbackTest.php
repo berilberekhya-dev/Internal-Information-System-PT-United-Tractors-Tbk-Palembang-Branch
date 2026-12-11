@@ -89,7 +89,7 @@ class FeedbackTest extends TestCase
         $this->post('/feedback/'.$f->id.'/archive', ['archived' => false, 'revision' => 2, 'note' => 'Lanjut uji'])->assertRedirect();
         $this->actingAs($u)->get('/attachments/'.$a->id)->assertOk();
         auth()->logout();
-        $this->get('/attachments/'.$a->id)->assertRedirect('/login');
+        $this->get('/attachments/'.$a->id)->assertRedirect('/masuk');
     }
 
     public function test_submission_and_comment_retries_do_not_duplicate_files_history_or_notifications(): void
@@ -232,10 +232,10 @@ class FeedbackTest extends TestCase
             $this->assertFalse($u->isHead());
             $this->assertTrue($u->canManageFeedback());
             $this->assertSame($role === 'SUPERADMIN', $u->hasCapability('manage_users'));
-            $this->actingAs($u)->get('/adm/dashboard')->assertForbidden();
+            $this->actingAs($u)->get('/dasbor')->assertForbidden();
             $this->post('/broadcasts', ['title' => 'Judul', 'body' => 'Pesan'])->assertForbidden();
-            $this->get('/admin/users')->assertStatus($role === 'SUPERADMIN' ? 200 : 403);
-            $this->get('/admin/data-readiness')->assertStatus($role === 'SUPERADMIN' ? 200 : 403);
+            $this->get('/kelola/akun')->assertStatus($role === 'SUPERADMIN' ? 200 : 403);
+            $this->get('/kelola/kesiapan-data')->assertStatus($role === 'SUPERADMIN' ? 200 : 403);
         }
         $this->assertCount(23, Organization::ROLES);
         $this->assertCount(25, Organization::roles());

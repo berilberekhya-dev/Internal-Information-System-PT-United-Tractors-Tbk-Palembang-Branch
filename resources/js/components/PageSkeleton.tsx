@@ -5,8 +5,8 @@ type Kind = 'cards'|'form'|'detail'|'list';
 /** Picks the skeleton shape from the destination path; same shapes as resources/views/partials/page-skeleton.blade.php. */
 export function skeletonKind(href: string): Kind {
     const path = new URL(href, location.origin).pathname;
-    if (/^\/(home|services|showcase|information|adm\/dashboard|departments\/[^/]+)$/.test(path)) return 'cards';
-    if (/^\/(settings|profile)$|\/(create|edit|new|request|inspection)$/.test(path)) return 'form';
+    if (/^\/(beranda|layanan|showcase|information|dasbor|departments\/[^/]+)$/.test(path)) return 'cards';
+    if (/^\/(pengaturan|profile|bantuan)$|\/(create|edit|new|baru|request|inspection)$/.test(path)) return 'form';
     if (/\/(\d+|ST-[\w-]+)$/.test(path)) return 'detail';
     return 'list';
 }

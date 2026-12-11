@@ -4,11 +4,11 @@ import {chooseLocale} from './helpers/preferences';
 test('IT ticket uses device type and preserves Other in a resumed phone draft',async({page})=>{
  if(process.env.PORTAL_BROWSER_ISOLATED!=='true')throw Error('Requires isolated browser database.');
  await page.setViewportSize({width:390,height:844});
- await page.goto('/login');
+ await page.goto('/masuk');
  await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('it_officer.demo');
  await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);
  await page.getByRole('button',{name:'Masuk',exact:true}).click();
- await page.waitForURL('**/home');
+ await page.waitForURL('**/beranda');
  await chooseLocale(page,'id');
  await page.goto('/cases/create?kind=it');
 

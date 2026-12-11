@@ -71,15 +71,15 @@ class AdmScenarioTest extends TestCase
     {
         $u = $this->actor($role);
         $this->actingAs($u);
-        foreach (['/home', '/services', '/settings', '/profile', '/vehicles', '/cases?kind=it&scope=mine', '/cases?kind=finding&scope=mine', '/assets?scope=mine', '/stocktakes', '/information', '/showcase', '/feedback', '/feedback/create', '/notification-center', '/drafts'] as $url) {
+        foreach (['/beranda', '/layanan', '/pengaturan', '/profile', '/vehicles', '/cases?kind=it&scope=mine', '/cases?kind=finding&scope=mine', '/aset?scope=mine', '/aset/stock-opname', '/information', '/showcase', '/feedback', '/feedback/create', '/kotak-masuk', '/drafts'] as $url) {
             $this->get($url)->assertOk();
         }
-        foreach (['/admin/users' => 'manage_users', '/admin/vehicles' => 'manage_vehicles', '/security/vehicles' => 'view_security'] as $url => $cap) {
+        foreach (['/kelola/akun' => 'manage_users', '/kelola/kendaraan' => 'manage_vehicles', '/security/vehicles' => 'view_security'] as $url => $cap) {
             $this->get($url)->assertStatus($u->hasCapability($cap) || ($url === '/security/vehicles' && $u->isHead()) ? 200 : 403);
         }
-        $this->get('/adm/dashboard')->assertStatus($role === 'ADH' ? 200 : 403);
+        $this->get('/dasbor')->assertStatus($role === 'ADH' ? 200 : 403);
         $this->get('/departments/Sparepart')->assertStatus($role === 'ADH' ? 200 : 403);
-        $this->get('/letters')->assertOk();
+        $this->get('/surat')->assertOk();
         $this->get('/feedback/export?format=md')->assertForbidden();
     }
 

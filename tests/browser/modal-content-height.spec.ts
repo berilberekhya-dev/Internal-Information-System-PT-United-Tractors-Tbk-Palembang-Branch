@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test';
 import {chooseLocale} from './helpers/preferences';
+import {openAccount} from './helpers/portal-actions';
 
 test('short dialogs retain content height and long dialogs scroll on both browser engines',async({page,browserName})=>{
  test.setTimeout(90000);
- await page.setViewportSize({width:390,height:844});await page.goto('/login');
+ await page.setViewportSize({width:390,height:844});await page.goto('/masuk');
  await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill('it_officer.demo');await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);
- await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/home');await chooseLocale(page,'id');
+ await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/beranda');await chooseLocale(page,'id');
  await page.goto('/cases/create?kind=it');await page.getByLabel('Judul',{exact:true}).fill('QA modal height '+Date.now());
  await page.getByLabel('Deskripsi',{exact:true}).fill('Pengujian tinggi isi modal Safari.');await page.getByLabel('Jenis Perangkat',{exact:true}).focus();await page.getByLabel('Jenis Perangkat',{exact:true}).selectOption('PC');
  await page.getByRole('button',{name:/^(Kirim laporan|Kirim tiket IT)$/}).click();await page.waitForURL(/\/cases\/\d+$/);
@@ -21,11 +22,10 @@ test('short dialogs retain content height and long dialogs scroll on both browse
   if(size.width===390)await page.screenshot({path:'work/modal-content-height-'+browserName+'.png'});
   await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Alihkan tim',exact:true})).toBeFocused();
  }
- await page.setViewportSize({width:390,height:844});await page.locator('.account-toggle').click();
- await expect.poll(()=>page.locator('dialog[open] .modal-body').evaluate(el=>el.clientHeight)).toBeGreaterThan(70);await page.keyboard.press('Escape');
- await page.locator('.mobile-bottom-nav').getByRole('button',{name:'Buka notifikasi'}).click();
- const notices=page.locator('dialog[open] .modal-body');await expect.poll(()=>notices.evaluate(el=>el.clientHeight)).toBeGreaterThan(200);
- await notices.evaluate(el=>{el.scrollTop=el.scrollHeight;});await expect(page.locator('dialog[open] .modal-footer')).toBeVisible();await page.keyboard.press('Escape');
+ // The account menu is the longest dialog of the frame (identity, every other destination, Pengaturan, Bantuan, Keluar): it must scroll inside the viewport and keep its last action reachable.
+ await page.setViewportSize({width:390,height:844});const account=await openAccount(page);
+ await expect.poll(()=>page.locator('dialog[open] .modal-body').evaluate(el=>el.clientHeight)).toBeGreaterThan(200);
+ await page.locator('dialog[open] .modal-body').evaluate(el=>{el.scrollTop=el.scrollHeight;});await expect(account.getByRole('button',{name:/^(Keluar|Keluar akun)$/})).toBeInViewport();await page.keyboard.press('Escape');
  await page.setViewportSize({width:390,height:400});await page.getByRole('button',{name:'Alihkan tim',exact:true}).click();
  const body=page.locator('dialog[open] .modal-body');await body.evaluate(el=>{el.scrollTop=el.scrollHeight;});
  await page.getByLabel('Alasan pengalihan').fill('Isian tetap ada setelah rotasi dan keyboard');

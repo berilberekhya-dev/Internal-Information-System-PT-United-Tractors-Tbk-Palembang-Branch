@@ -38,7 +38,7 @@ class PilotAccountTest extends TestCase
         $u = User::factory()->create();
         $old = $u->password;
         $this->seedDeviceSession($u, 'another-device');
-        $this->actingAs($u)->put('/profile/password', ['current_password' => 'Test-only-password!', 'password' => 'New-test-password!', 'password_confirmation' => 'New-test-password!'])->assertRedirect('/home');
+        $this->actingAs($u)->put('/profile/password', ['current_password' => 'Test-only-password!', 'password' => 'New-test-password!', 'password_confirmation' => 'New-test-password!'])->assertRedirect('/beranda');
         $this->assertDatabaseMissing('sessions', ['id' => 'another-device']);
         $this->actingAs($u->fresh())->withSession(['password_hash_web' => $old])->getJson('/notifications')->assertUnauthorized();
     }
