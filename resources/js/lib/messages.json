@@ -1675,5 +1675,16 @@
   "Cek hasil": "Check result",
   "Tinjau": "Review",
   "Proses": "Process",
-  "Catat kas keluar": "Record cash out"
+  "Catat kas keluar": "Record cash out",
+  "Posisi pengajuan": "Where the request is",
+  ":n jam menunggu": "waited :n hours",
+  "Disetujui :time": "Approved :time",
+  "Ditolak :time": "Rejected :time",
+  "Menunggu persetujuan sejak :time": "Waiting for approval since :time",
+  "Tidak dilanjutkan": "Not continued",
+  "Belum sampai tahap ini": "Not at this stage yet",
+  "Menunggu persetujuan akhir": "Waiting for the final approval",
+  "Menunggu Cashier": "Waiting for the Cashier",
+  "ST diproses di aplikasi internal": "ST processed in the internal application",
+  "Kas keluar": "Cash out"
 }

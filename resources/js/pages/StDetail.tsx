@@ -4,10 +4,33 @@ import {Badge,Errors,Field,Panel,PageHeading} from '../components/UI';
 import RecordSummary from '../components/RecordSummary';
 import {date,hours,label,money,role,scope,time,days,type Mode,type StRecord} from '../lib/st';
 import {t} from '../lib/i18n';
+import {wibDateTime} from '../lib/format';
+import {ApprovalRoute,type ApprovalStep,type StepState} from '../components/portal';
 
 type Event={kind:string;actor_name:string|null;note:string|null;external_reference:string|null;created_at:string};
 type Delivery={title:string;state:string;attempts:number;created_at:string;attempted_at:string|null;delivered_at:string|null};
 type Props={record:StRecord;mode:Mode;actorId:number|null;events:Event[];deliveries:Delivery[];monitor:{days:number;tier:number;interval:number;window:{open:string;close:string};next:string|null}|null;guest?:boolean};
+
+// The tracker of a request (spec 03): submission, each approval step, then the three milestones. The server's "pending" is the stop the
+// request is at, "waiting" is still ahead and "not_reached" is ahead of a rejection.
+const stopState=(status:string):StepState=>status==='approved'?'approved':status==='pending'?'active':status==='rejected'?'rejected':status==='not_reached'?'not-reached':'upcoming';
+function tracker(r:StRecord,events:Event[],actorId:number|null,mode:Mode):ApprovalStep[]{
+    const stop=(label:string,state:StepState,time?:string,reason?:string):ApprovalStep=>({role:'',person:'',label,state,time,reason});
+    const steps:ApprovalStep[]=[stop(t('Pengajuan diterima'),'approved',wibDateTime(r.submitted_at))];
+    for(const s of r.steps){
+        const state=stopState(s.status),wait=s.activated_at?t(':n jam menunggu',{n:hours(s.activated_at,s.decided_at)}):'';
+        const time=state==='approved'?t('Disetujui :time',{time:wibDateTime(s.decided_at!)})+(wait?' · '+wait:''):state==='rejected'?t('Ditolak :time',{time:wibDateTime(s.decided_at!)}):state==='active'?t('Menunggu persetujuan sejak :time',{time:wibDateTime(s.activated_at!)}):state==='not-reached'?t('Tidak dilanjutkan'):t('Belum sampai tahap ini');
+        steps.push({role:role(s.role),person:s.decider_name||s.assigned_name||'',state,time,reason:s.note??undefined,mine:state==='active'&&mode==='approver'&&s.user_id===actorId});
+    }
+    const rejected=r.approval==='rejected',pending=r.approval==='pending';
+    const processed=events.find(e=>e.kind==='processed'),completed=events.find(e=>e.kind==='completed');
+    const ahead=(time:string):[StepState,string]=>rejected?['not-reached',t('Tidak dilanjutkan')]:pending?['upcoming',t('Menunggu persetujuan akhir')]:['upcoming',time];
+    const [s1,t1]=processed?['approved' as StepState,wibDateTime(processed.created_at)+(processed.actor_name?' · '+processed.actor_name:'')]:r.execution==='ready'?['active' as StepState,t('Menunggu Cashier')]:ahead(t('Belum sampai tahap ini'));
+    const [s2,t2]=completed?['approved' as StepState,wibDateTime(completed.created_at)+(completed.actor_name?' · '+completed.actor_name:'')]:r.execution==='awaiting_cashout'?['active' as StepState,t('Menunggu Cashier')]:ahead(t('Belum sampai tahap ini'));
+    const [s3,t3]=r.execution==='completed'?['approved' as StepState,wibDateTime((completed??processed)!.created_at)]:ahead(t('Belum sampai tahap ini'));
+    steps.push(stop(t('ST diproses di aplikasi internal'),s1,t1,processed?.external_reference?t('Referensi eksternal')+' · '+processed.external_reference:undefined),stop(t('Kas keluar'),s2,t2),stop(t('Administrasi selesai'),s3,t3));
+    return steps;
+}
 
 export default function StDetail({record:r,mode,actorId,events,deliveries,monitor,guest=false}:Props){
     const base=scope(guest,mode), task='/st/tasks/'+r.id;
@@ -43,13 +66,7 @@ export default function StDetail({record:r,mode,actorId,events,deliveries,monito
             'Berangkat':date(r.departure),'Kembali':date(r.return_date),'Tujuan':r.destination,'Customer':r.customer,'SR. Nomor':r.sr_number,'Beban':r.allocation,'Keperluan':r.purpose,
             'Uang muka':money(r.advance),'Estimasi kasar total':r.rough?money(r.advance):t('Tidak digunakan'),'Total estimasi biaya (rincian)':money(r.subtotal)}).map(([k,v])=><div key={k}><dt>{t(k)}</dt><dd>{v||'—'}</dd></div>)}</dl>
             <details className="panel-body"><summary>{t('Rincian estimasi biaya')}</summary><dl>{['UPD','BBM','HOTEL','TIKET','TAXI','LAIN-LAIN'].map(k=><div key={k}><dt>{k}</dt><dd>{r.expenses[k]==null?'—':money(r.expenses[k])}</dd></div>)}</dl></details></Panel>
-        <Panel title={t('Riwayat persetujuan')}><ol className="panel-body stack"><li><strong>{t('Pengajuan diterima')}</strong> · {time(r.submitted_at)}</li>
-            {r.steps.map(s=><li key={s.id} aria-current={s.status==='pending'?'step':undefined}><strong>{role(s.role)} · {s.decider_name||s.assigned_name}</strong> · {label(s.status)}
-                {s.activated_at&&<p>{t('Aktif :time · Waktu tunggu :n jam',{time:time(s.activated_at),n:hours(s.activated_at,s.decided_at)})}</p>}
-                {s.decided_at&&<p>{t('Keputusan :time',{time:time(s.decided_at)})}</p>}{s.note&&<p>{t(s.status==='rejected'?'Alasan penolakan':'Catatan')} · {s.note}</p>}</li>)}
-            {['processed','completed'].map(k=>{const e=events.find(x=>x.kind===k);return <li key={k}><strong>{t(k==='processed'?'Pemrosesan ST di aplikasi internal':'Konfirmasi kas keluar')}</strong> · {e?time(e.created_at)+' · '+e.actor_name:t(r.approval==='rejected'?'Tidak berlaku':'Belum dikonfirmasi')}
-                {e?.external_reference&&<p>{t('Referensi eksternal')} · {e.external_reference}</p>}{e?.note&&<p>{e.note}</p>}</li>;})}
-            {r.execution==='completed'&&<li><strong>{t('Administrasi selesai')}</strong> · {time(events.find(e=>e.kind==='completed')?.created_at??null)}</li>}</ol></Panel>
+        <Panel title={t('Posisi pengajuan')}><div className="panel-body"><ApprovalRoute steps={tracker(r,events,actorId,mode)} label={t('Posisi pengajuan')}/></div></Panel>
         {monitor&&<Panel title={t('Pemantauan pengingat')}><div className="panel-body stack"><p>{t('Usia pengajuan :n jam',{n:hours(r.submitted_at)})} · {monitor.days<0?t('Keberangkatan terlewat :n hari',{n:Math.abs(monitor.days)}):t('Keberangkatan dalam :n hari',{n:monitor.days})}</p>
             <p>{t('Jendela pengiriman :open–:close WIB',{open:monitor.window.open,close:monitor.window.close})} · {monitor.tier===3?t('Setiap :n jam',{n:monitor.interval}):t(':n kali sehari',{n:monitor.tier})}</p>
             <p>{t('Pengingat berikutnya')} · {time(monitor.next)}</p></div></Panel>}
