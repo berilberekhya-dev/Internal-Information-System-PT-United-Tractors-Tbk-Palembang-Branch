@@ -225,7 +225,7 @@ class StWorkflowTest extends TestCase
         $soon = $make(now('Asia/Jakarta')->addDays(1)->toDateString(), 'ready');
         $later = $make(now('Asia/Jakarta')->addDays(4)->toDateString(), 'awaiting_cashout');
         $order = fn (string $query) => collect($this->actingAs($this->staff['CASHIER'])->get('/st/tasks'.$query)->viewData('page')['props']['records']['data'])->pluck('id')->all();
-        $this->assertSame([$late->id, $done->id, $soon->id, $later->id], $order(''), 'the default for the Cashier: past target first, then the nearest departure');
+        $this->assertSame([$late->id, $soon->id, $later->id, $done->id], $order(''), 'the default for the Cashier: past target first, then the nearest departure, finished ones last');
         $this->assertSame([$done->id, $late->id, $soon->id, $later->id], $order('?sort=departure'), 'the plain departure order is still there');
     }
 
@@ -239,6 +239,27 @@ class StWorkflowTest extends TestCase
         }
         $this->post('/public/identity/verify', ['code' => $wrong])->assertSessionHasErrors(['code' => 'Kode tidak cocok. Tidak ada percobaan tersisa, minta kode baru.']);
         $this->post('/public/identity/verify', ['code' => $real])->assertSessionHasErrors(['code' => 'Kode berakhir. Minta kode baru.']);
+    }
+
+    public function test_the_cashier_can_filter_to_what_was_completed_in_the_last_seven_days(): void
+    {
+        $recent = $this->submit();
+        $old = $this->submit();
+        $open = $this->submit();
+        foreach ([[$recent, 3], [$old, 9]] as [$st, $ago]) {
+            $st->update(['approval' => 'approved', 'execution' => 'completed']);
+            DB::table('st_events')->insert(['request_id' => $st->id, 'kind' => 'completed', 'created_at' => now()->subDays($ago), 'state' => '{}']);
+        }
+        $page = $this->actingAs($this->staff['CASHIER'])->get('/st/tasks?status=completed_week')->viewData('page')['props'];
+        $this->assertSame([$recent->id], collect($page['records']['data'])->pluck('id')->all());
+        $this->assertSame(1, $page['counts']['completed_week']);
+        $this->assertSame(2, $page['counts']['completed'], 'the plain completed count still includes the older one');
+        $nomor = \App\Services\WorkReference::for('surat-tugas', $recent->id);
+        $this->assertMatchesRegularExpression('/^ST-\d{4}-\d{4,}$/', (string) $nomor);
+        $found = $this->actingAs($this->staff['CASHIER'])->get('/st/tasks?q='.$nomor)->viewData('page')['props']['records']['data'];
+        $this->assertSame([$recent->id], collect($found)->pluck('id')->all(), 'search finds a request by its short number, and the rows carry it');
+        $this->assertSame($nomor, $found[0]['nomor']);
+        $this->assertNotContains($open->id, collect($page['records']['data'])->pluck('id')->all());
     }
 
     public static function routes(): array

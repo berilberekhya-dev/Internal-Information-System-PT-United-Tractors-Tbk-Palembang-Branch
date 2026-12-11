@@ -123,7 +123,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
     };
     const task = async (page: Page, record: RequestRecord) => {
         await page.goto('/st/tasks?q=' + encodeURIComponent(record.reference), {waitUntil: 'domcontentloaded'});
-        const link = page.locator(`a[href="/st/tasks/${record.id}"]`).first();
+        const link = page.locator('a[href^="/pekerjaan/"]:visible').first();
         await expect(link).toBeVisible();
         await link.click();
         await expectPage(page, 'Detail pengajuan Surat Tugas');

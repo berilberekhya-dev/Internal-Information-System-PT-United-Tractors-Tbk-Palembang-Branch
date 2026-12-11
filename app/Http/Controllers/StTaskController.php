@@ -39,7 +39,7 @@ class StTaskController extends Controller
 
     public function listing(Request $r, Builder $q, string $mode)
     {
-        $f = $r->validate(['q' => 'nullable|string|max:160', 'status' => 'nullable|in:pending,approved,rejected,ready,awaiting_cashout,completed',
+        $f = $r->validate(['q' => 'nullable|string|max:160', 'status' => 'nullable|in:pending,approved,rejected,ready,awaiting_cashout,completed,completed_week',
             'department' => 'nullable|string|max:80', 'stage' => 'nullable|in:SUPERVISOR,SDH,PDH,BM,ADH', 'approver' => 'nullable|string|max:160',
             'from' => 'nullable|date_format:Y-m-d', 'to' => 'nullable|date_format:Y-m-d', 'sort' => 'nullable|in:departure,oldest,newest,target',
             'urgency' => 'nullable|in:overdue,near,delayed,target', 'age' => 'nullable|in:1,2,3,4']);
@@ -63,6 +63,10 @@ class StTaskController extends Controller
         foreach (['ready', 'awaiting_cashout', 'completed'] as $status) {
             $counts[$status] = (clone $q)->where('execution', $status)->count();
         }
+        // Selesai 7 hari terakhir: completed, with the completion event inside the last seven days (spec 03).
+        $week = fn ($b) => $b->where('execution', 'completed')->whereExists(fn ($e) => $e->selectRaw('1')->from('st_events')->whereColumn('st_events.request_id', 'st_requests.id')
+            ->where('st_events.kind', 'completed')->where('st_events.created_at', '>=', now()->subDays(7)));
+        $counts['completed_week'] = (clone $q)->where($week)->count();
         $unresolved = fn ($b) => $b->whereNotIn('execution', ['completed', 'not_applicable']);
         $near = fn ($b) => $unresolved($b)->whereBetween('departure', [$today->toDateString(), $close]);
         $overdue = fn ($b) => $unresolved($b)->where('departure', '<', $today->toDateString());
@@ -74,10 +78,13 @@ class StTaskController extends Controller
             $q->where(['near' => $near, 'overdue' => $overdue, 'delayed' => $delayed, 'target' => $target][$urgency]);
         }
         if ($term = $f['q'] ?? null) {
-            $q->where(fn ($b) => $b->where('reference', 'ilike', '%'.$term.'%')->orWhere('nrp', 'ilike', '%'.$term.'%')->orWhere('name', 'ilike', '%'.$term.'%'));
+            $q->where(fn ($b) => $b->where('reference', 'ilike', '%'.$term.'%')->orWhere('nrp', 'ilike', '%'.$term.'%')->orWhere('name', 'ilike', '%'.$term.'%')
+                ->orWhereIn('id', DB::table('work_refs')->where('kind', 'surat-tugas')->where('nomor', 'ilike', '%'.$term.'%')->select('record_id')));
         }
         if ($status = $f['status'] ?? null) {
-            if (in_array($status, ['ready', 'awaiting_cashout', 'completed'])) {
+            if ($status === 'completed_week') {
+                $q->where($week);
+            } elseif (in_array($status, ['ready', 'awaiting_cashout', 'completed'])) {
                 $q->where('execution', $status);
             } elseif ($mode === 'approver') {
                 $q->whereHas('steps', fn ($s) => $s->where('user_id', $r->user()->id)->where('status', $status));
@@ -105,13 +112,17 @@ class StTaskController extends Controller
         }
         $sort = $f['sort'] ?? ($mode === 'mine' ? 'newest' : ($mode === 'cashier' ? 'target' : 'departure'));
         if ($sort === 'target') {
-            // The Cashier works what is past its target first, then what departs next (spec 03): unresolved and past departure before the rest.
-            $q->orderByRaw("case when execution not in ('completed', 'not_applicable') and approval <> 'rejected' and departure < ? then 0 else 1 end", [$today->toDateString()]);
+            // The Cashier works what is past its target first, then what departs next (spec 03); finished and rejected requests go last.
+            $q->orderByRaw("case when execution in ('completed', 'not_applicable') or approval = 'rejected' then 2 when departure < ? then 0 else 1 end", [$today->toDateString()]);
         }
         if (in_array($sort, ['departure', 'target'], true)) {
             $q->orderBy('departure');
         }
         $page = $q->with('steps')->orderBy('submitted_at', $sort === 'newest' ? 'desc' : 'asc')->orderBy('id')->paginate(20)->withQueryString();
+        if (! $r->is('public/*')) {
+            $refs = \App\Services\WorkReference::forMany($page->getCollection()->map(fn ($m) => ['kind' => 'surat-tugas', 'record_id' => $m->id])->all());
+            $page->getCollection()->each(fn ($m) => $m->setAttribute('nomor', $refs['surat-tugas:'.$m->id] ?? null));
+        }
 
         return Inertia::render($r->is('public/*') ? 'Public/StList' : 'StList', ['records' => $page, 'mode' => $mode, 'counts' => $counts, 'filters' => $f]);
     }

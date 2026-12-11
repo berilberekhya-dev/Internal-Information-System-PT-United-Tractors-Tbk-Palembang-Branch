@@ -17,6 +17,6 @@ export function today(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/J
 export const days=(departure:string)=>Math.round((Date.parse(departure)-Date.parse(today()))/86400000);
 export type Step={id:number;role:string;user_id:number;assigned_name:string;decider_name:string|null;status:string;activated_at:string|null;decided_at:string|null;note:string|null};
 export type StRecord={id:number;reference:string;name:string;nrp:string;department:string;classification:string;branch:string;destination:string;purpose:string;departure:string;return_date:string;
-    advance:number;rough:boolean;expenses:Record<string,number|null>;subtotal:number|null;approval:string;execution:string;submitted_at:string;steps:Step[];customer:string|null;allocation:string|null;sr_number:string|null};
+    advance:number;rough:boolean;expenses:Record<string,number|null>;subtotal:number|null;approval:string;execution:string;submitted_at:string;steps:Step[];customer:string|null;allocation:string|null;sr_number:string|null;nomor?:string|null};
 export type Mode='cashier'|'approver'|'mine';
 export const scope=(guest:boolean,mode:Mode)=>guest?'/public/st/history':mode==='mine'?'/st/mine':'/st/tasks';
