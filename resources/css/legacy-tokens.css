@@ -1,0 +1,56 @@
+/* LEGACY tokens (DEC-067, DEC-069). Replaced page by page by the generated tokens.css of the ground-zero redesign (DEC-070); deleted with the last legacy page. */
+
+:root{font-family:"Segoe UI",Arial,sans-serif;font-synthesis:none;--yellow:#f4c400;--ink:#202124;--muted:#606773;--line:#e1e4e9;--radius:12px;--background:#f5f6f8;--surface:#fff;--surface-soft:#f0f2f5;--accent-soft:#fff8d6;--accent-ink:#705a16;--accent-line:#d7bd4f;--good-soft:#eaf5ef;--good-ink:#36674d;--good-line:#c5dfce;--bad-soft:#fff0ed;--bad-ink:#934536;--bad-line:#f2d6cd;--warning-soft:#fff7df;--warning-ink:#70603b;--warning-line:#eadba6;color:var(--ink);background:var(--background)}
+:root[data-theme="dark"]{--ink:#eef1f5;--muted:#aeb7c5;--line:#3a4350;--background:#13171d;--surface:#1c222b;--surface-soft:#272f3a;--accent-soft:#37331d;--accent-ink:#f1d86c;--accent-line:#8d7830;--good-soft:#20392c;--good-ink:#a8dfbd;--good-line:#41644c;--bad-soft:#402923;--bad-ink:#ffb6a5;--bad-line:#7f4d42;--warning-soft:#3c3422;--warning-ink:#f0d293;--warning-line:#756241}
+:root{--focus:var(--accent-ink);--hover:var(--surface-soft);--motion-hover:150ms;--motion-switch:180ms;--motion-dialog:200ms}
+:root{--font-scale:1;
+--text-12:calc(0.75rem * var(--font-scale));
+--text-14:calc(0.875rem * var(--font-scale));
+--text-16:calc(1rem * var(--font-scale));
+--text-20:calc(1.25rem * var(--font-scale));
+--text-24:calc(1.5rem * var(--font-scale));
+--text-32:calc(2rem * var(--font-scale));
+}
+:root[data-font-size=large]{--font-scale:1.2}
+:root[data-font-size=small]{--font-scale:.9;
+--text-12:0.75rem;
+--text-14:max(.75rem,calc(0.875rem * var(--font-scale)));
+--text-16:max(.75rem,calc(1rem * var(--font-scale)));
+--text-20:max(.75rem,calc(1.25rem * var(--font-scale)));
+--text-24:max(.75rem,calc(1.5rem * var(--font-scale)));
+--text-32:max(.75rem,calc(2rem * var(--font-scale)));
+}
+:root{--viewport-height:100vh;--page-gutter:clamp(12px,2.05vw,28px);--header-offset:0px;--dialog-viewport-height:var(--viewport-height);--dialog-viewport-top:0px;--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px)}
+:root{--panel-space:24px}
+:root{
+ --background:#f4f4f2;--surface:#fff;--surface-soft:#efeeeb;--ink:#1a1a19;--muted:#5b5a56;--line:#e3e2de;
+ --control-border:#86857f;--input-bg:#fff;
+ --yellow:#f4c400;--yellow-hover:#ffd21f;--on-yellow:#1a1a19;
+ --accent-soft:#fcf5d7;--accent-ink:#6b5500;--accent-line:#dcbb3c;
+ --good-soft:#e5f5ec;--good-ink:#0b6b3f;--good-line:#9fd2b4;
+ --bad-soft:#fdecea;--bad-ink:#b3261e;--bad-line:#efb3ad;
+ --warning-soft:#fdf3dc;--warning-ink:#7a5000;--warning-line:#e6cd8c;
+ --sidebar-bg:#fff;--nav-active-bg:#fcf5d7;--nav-active-ink:#1a1a19;
+ --chip-bg:#efeeeb;--chip-ink:#3b3a37;
+ --card-border:#e6e5e1;--card-radius:8px;--control-radius:6px;--radius:8px;
+ --shadow-card:0 1px 2px rgba(26,26,25,.05);--shadow-hover:0 2px 8px rgba(26,26,25,.08);
+ --data-1:#f4c400;--data-2:#5b5a56;--data-3:#cfcdc7;--data-alert:#c62828;
+ --highlight-from:#f4c400;--highlight-to:#f4c400;--on-highlight:#1a1a19;
+ color:var(--ink);background:var(--background);
+}
+:root[data-theme="dark"]{
+ --background:#141413;--surface:#1c1c1a;--surface-soft:#262523;--ink:#f2f1ed;--muted:#b3b1aa;--line:#33322f;
+ --control-border:#7a7872;--input-bg:#171716;
+ --yellow:#f4c400;--yellow-hover:#ffd43b;--on-yellow:#141413;
+ --accent-soft:#2c2712;--accent-ink:#ffd43b;--accent-line:#857020;
+ --good-soft:#10291d;--good-ink:#5fd49a;--good-line:#246b48;
+ --bad-soft:#341716;--bad-ink:#ff8f85;--bad-line:#7a2f2a;
+ --warning-soft:#31280f;--warning-ink:#ffc94d;--warning-line:#77601f;
+ --sidebar-bg:#1a1a18;--nav-active-bg:#2c2712;--nav-active-ink:#ffd43b;
+ --chip-bg:#262523;--chip-ink:#d9d7d0;
+ --card-border:#2f2e2b;--shadow-card:none;--shadow-hover:0 2px 10px rgba(0,0,0,.35);
+ --data-1:#f4c400;--data-2:#a9a7a0;--data-3:#4a4945;--data-alert:#ff6b5e;
+ --highlight-from:#f4c400;--highlight-to:#f4c400;--on-highlight:#141413;
+ color-scheme:dark;
+}
+@media(max-width:1023.98px){:root{--bottom-nav-height:calc(68px + env(safe-area-inset-bottom,0px))}:root[data-text-entry]{--bottom-nav-height:0px}}

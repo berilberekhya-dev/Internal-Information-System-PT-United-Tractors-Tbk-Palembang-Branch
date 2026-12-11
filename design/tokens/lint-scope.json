@@ -1,0 +1,9 @@
+{
+  "include": [
+    "resources/css/portal.css",
+    "resources/js/components/portal",
+    "resources/js/layouts",
+    "resources/js/pages/Dev"
+  ],
+  "exclude": []
+}

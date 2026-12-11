@@ -1,5 +1,7 @@
 @import "tailwindcss";
+@import "./legacy-tokens.css";
 @import "./tokens.css";
+@import "./portal.css";
 @source "../js";
 /* --- from app.css --- */
 

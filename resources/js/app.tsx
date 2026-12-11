@@ -37,7 +37,7 @@ createInertiaApp({title:title=>title+' · UT Palembang',resolve:async name=>{
 
  recordPageLoad(name,loadFailed);
  const Localized:PageComponent=(props)=>{const {locale}=usePreferences();const url=usePage().url;return <><PageRenderBoundary key={url}>{createElement(Original,{...props,_locale:locale})}</PageRenderBoundary><FlashNotice/></>;};
- if(!loadFailed&&!name.startsWith('Public/')&&name!=='Login'&&name!=='Error'&&name!=='Gate')Localized.layout=(page:ReactNode)=><Layout>{page}</Layout>;
+ if(!loadFailed&&!name.startsWith('Public/')&&!name.startsWith('Dev/')&&name!=='Login'&&name!=='Error'&&name!=='Gate')Localized.layout=(page:ReactNode)=><Layout>{page}</Layout>;
  if(!loadFailed)resolvedPages.set(name,Localized);
  return Localized;
 },setup({el,App,props}){

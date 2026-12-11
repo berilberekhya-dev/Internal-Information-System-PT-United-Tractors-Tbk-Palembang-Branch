@@ -581,3 +581,5 @@ P3.3 (DEC-069): WebP landing, pemecahan chunk, prefetch navigasi + pengosongan c
 ## 11 Desember 2026 - Redesign ground-zero, langkah 0
 
 Tag `gz-base` di `39580c1`. Spesifikasi, ekspor rencana (revisi 58) dan CLAUDE.md baru masuk ke repositori; DEC-070 sampai DEC-072 ditulis; daftar permintaan data dibuat. Baseline: PHPUnit 206 tes dengan 4 gagal (PDF ST, Python tanpa ReportLab); setelah ReportLab dipasang `StWorkflowTest` 16/16. Postgres dihidupkan tersembunyi di port 55432 (database tes `ut_portal_test`, dicek dengan `config:show`), runtime QA 8090 dihidupkan dari `.runtime/browser-1796866133262`.
+
+Langkah 1a (`gz-tokens`): pipeline token, skrip kontras dan lint, font swa-host, 14 komponen, galeri komponen, tes token (6), tes browser desain (6, termasuk axe) dan `DesignGalleryTest`. Tes: `npm run check` lulus; Chromium `design-system`, `ux-visual`, `ui-preferences`, `header-branding` 18/18. Commit `gz-tokens`.

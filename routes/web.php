@@ -25,6 +25,10 @@ use Inertia\Inertia;
 require __DIR__.'/st.php';
 
 Route::patch('/preferences', [PreferenceController::class, 'update'])->middleware('throttle:60,1');
+if (app()->environment(['local', 'testing'])) {
+    // Component gallery for design QA (plan 14.5); it does not exist in production.
+    Route::get('/dev/komponen', fn () => Inertia::render('Dev/Components'));
+}
 Route::get('/', [PublicServicesController::class, 'landing']);
 Route::prefix('public')->group(function () {
     Route::controller(GuestIdentityController::class)->group(function () {

@@ -9,8 +9,8 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | Tag | Isi | Status |
 | :- | :- | :- |
 | `gz-base` | `ux-plan` apa adanya sebelum redesign | Ditandai |
-| `gz-step0` | Spesifikasi dan keputusan masuk repositori, utang tes dilunasi | Berjalan |
-| `gz-tokens` | Token, kontras, font, 14 komponen | Belum |
+| `gz-step0` | Spesifikasi dan keputusan masuk repositori, utang tes dilunasi | Ditandai |
+| `gz-tokens` | Token, kontras, font, 14 komponen | Ditandai |
 | `gz-shell` | Tiga layout, navigasi dan hitungan, peta 301, Pengaturan | Belum |
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Belum |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Belum |
@@ -23,6 +23,14 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Langkah 1a (`gz-tokens`) - token, kontras, font dan 14 komponen
+
+- `design/tokens/tokens.json` (dari artifact design system, tidak diubah) dibangun oleh `design/tokens/build.mjs` menjadi `resources/css/tokens.css` dan `resources/js/lib/tokens.ts`; `npm run tokens` menulis, `npm run tokens:check` membandingkan, kontras 62 pasangan (terang dan gelap) dan lint (tanpa warna mentah, tanpa ukuran font px, tanpa `!important` di luar reduced motion) hanya untuk berkas yang sudah pindah (`design/tokens/lint-scope.json`). CSS lama dipertahankan di `legacy-tokens.css` sampai halaman terakhir pindah; ukuran teks baru memakai `rem` dikali `--font-scale` yang sama dengan DEC-055, sehingga tidak ada penskalaan ganda.
+- Font Plus Jakarta Sans swa-host (`public/fonts`, dua berkas woff2 dan OFL) dengan cadangan Arial yang disesuaikan metriknya.
+- 14 komponen di `resources/js/components/portal/` dengan gaya di `resources/css/portal.css` (dipindah dari `bundle.css` design system, hanya token). `ApprovalRoute` adalah pelacak: titik tersambung satu garis, hijau di belakang tahap yang sudah lewat, putus-putus di depan, titik besar bercincin dengan "Di sini" (atau kuning dengan Giliran kamu bagi pemegang). Status tahapnya memakai nama baru `approved`, `active`, `upcoming`, `rejected`, `not-reached`.
+- Galeri `/dev/komponen` hanya ada di lingkungan lokal dan tes. Tes: `tests/frontend/tokens.test.mjs` (6), `tests/browser/design-system.spec.ts` (6: 390 dan 1440 px, terang dan gelap, nol temuan axe serius, tanpa gulir samping, token sampai ke layar) dan `DesignGalleryTest`. Tangkapan galeri ada di `docs/evidence/ground-zero/`.
+- Ditambahkan `@axe-core/playwright` 4.14.1 (DEC-070). `npm audit` melaporkan satu temuan tinggi pada `vite` 8.3.0 sampai 8.3.2 (server pengembangan); itu sudah ada sebelum redesign dan tidak diperbaiki di sini.
 
 ### Langkah 0 - keputusan, spesifikasi dan utang tes
 
