@@ -19,6 +19,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Belum |
 | `gz-kelola` | Kelola di shell baru | Belum |
 
+- Catatan `gz-home`: pada tag itu strip tab Kotak masuk melebar 6 px di layar 320 px; diperbaiki di commit `db48b55` setelah tag (tag tidak dipindah). Commit sesudah `gz-home` (sudut konsentris, tiga bagian `gz-st`, perbaikan tab) belum bertag; `gz-st` baru ditandai setelah bagian yang tersisa selesai.
 - Melihat keadaan sebelum redesign: `git checkout gz-base`. Kembali ke satu langkah: `git checkout gz-home` dan seterusnya. Kembali ke pekerjaan terbaru: `git switch ux-plan`.
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
