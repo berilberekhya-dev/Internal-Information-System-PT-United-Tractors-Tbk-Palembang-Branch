@@ -319,8 +319,8 @@ textarea.ut-input { min-height: 7.5rem; resize: vertical; }
 .ut-link-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ut-button.read-only { color: var(--teks-redup); border-style: dashed; }
 .ut-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
-.ut-tabs { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--garis); overflow-x: auto; }
-.ut-tab { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-sentuh); padding: 0 var(--space-3); margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--teks-redup); text-decoration: none; font: 600 var(--isi-size)/var(--isi-line) var(--font-sans); white-space: nowrap; }
+.ut-tabs { position: relative; display: flex; gap: var(--space-1); border-bottom: 1px solid var(--garis); overflow-x: auto; }
+.ut-tab { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--target-sentuh); padding: 0 var(--space-3); margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--teks-redup); text-decoration: none; font: 600 var(--isi-size)/var(--isi-line) var(--font-sans); text-align: center; }
 .ut-tab[aria-selected="true"] { color: var(--teks); border-bottom-color: var(--teks); }
 .ut-tab:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; border-radius: var(--radius-kontrol); }
 .ut-count { min-width: 1.5rem; padding: 0 var(--space-2); border-radius: 999px; background: var(--kuning); color: var(--teks-di-kuning); text-align: center; font: 700 var(--isi-kecil-size)/1.5rem var(--font-sans); font-variant-numeric: tabular-nums; }

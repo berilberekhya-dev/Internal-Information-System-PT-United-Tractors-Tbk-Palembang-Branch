@@ -63,7 +63,7 @@ test('queued preferences cannot apply to another account after logout',async({pa
 test('all page families reflow for three sizes both themes locales widths and short landscape',async({page})=>{
  test.setTimeout(1200000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await login(page,'superadmin.prepilot');let checks=0;
  // Record ids differ per disposable database: open the first real report instead of a fixed id.
- await page.goto('/feedback');const feedbackDetail=await page.locator('a[href^="/feedback/"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')??'').find(h=>/^\/feedback\/\d+$/.test(h)));expect(feedbackDetail,'a feedback report exists').toBeTruthy();
+ await page.goto('/feedback');await expect.poll(()=>page.locator('a[href^="/feedback/"]').evaluateAll(links=>links.some(a=>/^\/feedback\/\d+$/.test(a.getAttribute('href')??''))),{timeout:20000}).toBe(true);const feedbackDetail=await page.locator('a[href^="/feedback/"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')??'').find(h=>/^\/feedback\/\d+$/.test(h)));expect(feedbackDetail,'a feedback report exists').toBeTruthy();
  const paths=['/beranda','/layanan','/vehicles','/cases/create?kind=it','/aset?scope=manage','/aset/stock-opname','/aset/stock-opname/1','/information','/showcase','/showcase/create','/feedback','/feedback/create',feedbackDetail,'/profile','/kelola/akun','/kelola/kendaraan','/kelola/kesiapan-data','/pengaturan','/surat','/kotak-masuk','/kelola/pos','/kelola/email','/gate'];
  for(const font_size of ['small','medium','large'])for(const theme of ['light','dark'])for(const locale of ['id','en']){
   console.log('Layout matrix',font_size,theme,locale);await prefs(page,{font_size,theme,locale});
