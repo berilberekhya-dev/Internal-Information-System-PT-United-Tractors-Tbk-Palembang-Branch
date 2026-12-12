@@ -22,14 +22,15 @@ test('spacing adaptive register and family layouts preserve inset actions and wh
   const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await login(page,id);
   if(id==='secretary.demo'){
    const response=await page.request.post('/letters',{headers:await headers(page),data:{applicant_name:'Nama pemohon '.repeat(12),department:'OTHERS',recipient:'TujuanTanpaSpasi'.repeat(50),subject:'QA jarak '+Date.now(),on:'2026-10-22',letter_type:'LUT',submission_key:crypto.randomUUID()}});expect(response.ok()).toBe(true);
-   await page.goto('/surat');const href=await page.locator('.record-table-wrap a[href^="/letters/"]').first().getAttribute('href');expect(href).toBeTruthy();paths.push(href!);
+   await page.goto('/surat');const href=await page.locator('.record-table-wrap a[href^="/surat/"]').first().getAttribute('href');expect(href).toBeTruthy();paths.push(href!);
   }
   for(const font of ['small','medium','large'])for(const [theme,locale] of [['light','id'],['dark','en']]){
    await preferences(page,theme,locale,font);
    for(const path of paths){await page.goto(path);await page.waitForLoadState('networkidle');expect(await page.locator('main h1').count()).toBeGreaterThan(0);
     for(const width of [320,390,600,760,820,1024,1366,1920]){await reflow(page,width);await gaps(page);checks++;}
     if(id==='secretary.demo'&&path==='/surat'){
-     await page.setViewportSize({width:1920,height:844});const table=page.locator('.record-table-wrap table');expect(await table.evaluate(el=>getComputedStyle(el).tableLayout)).toBe('auto');
+     await page.setViewportSize({width:1920,height:500}); // short enough that one register row overflows, so the wheel has something to scroll
+     const table=page.locator('.record-table-wrap table');expect(await table.evaluate(el=>getComputedStyle(el).tableLayout)).toBe('auto');
      for(const cell of await page.locator('[data-size=text] .record-cell').all())expect((await cell.boundingBox())!.width).toBeLessThanOrEqual(320.5);
      await page.evaluate(()=>scrollTo(0,0));const rect=await table.boundingBox();await page.mouse.move(rect!.x+60,rect!.y+100);await page.mouse.wheel(0,400);await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(0);
     }
