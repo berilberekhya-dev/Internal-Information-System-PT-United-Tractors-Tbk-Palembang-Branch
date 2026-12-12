@@ -122,6 +122,12 @@ test('guest forms accept finding evidence and feedback, and open the shared vehi
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMBAU69oFcAAAAASUVORK5CYII=', 'base64'
     )});
     await expect(page.getByRole('button', {name:'Lihat foto bukti.png'})).toBeVisible();
+    await page.getByRole('button', {name:'Periksa jawaban'}).click();
+    await expect(page.getByRole('heading', {name:'Periksa jawaban'})).toBeFocused();
+    await expect(page.locator('.answer-review')).toContainText('Lantai gudang licin QA');
+    await page.getByRole('button', {name:'Ubah jawaban'}).click();
+    await expect(page.getByLabel('Judul')).toHaveValue('Lantai gudang licin QA');
+    await page.getByRole('button', {name:'Periksa jawaban'}).click();
     await page.getByRole('button', {name:'Kirim laporan'}).click();
     await expect(page).toHaveURL(/\/public\/requests\/finding\/\d+$/);
     await expect(page.getByRole('button', {name:'Lihat foto bukti.png'})).toBeVisible();
@@ -132,6 +138,8 @@ test('guest forms accept finding evidence and feedback, and open the shared vehi
     await page.getByLabel('Judul').fill('Ide untuk portal QA');
     await page.getByLabel('Halaman / modul').selectOption('/');
     await page.getByLabel('Uraian').fill('Tambahkan petunjuk untuk pengguna baru.');
+    await page.getByRole('button', {name:'Periksa jawaban'}).click();
+    await expect(page.locator('.answer-review')).toContainText('Ide untuk portal QA');
     await page.getByRole('button', {name:'Kirim feedback'}).click();
     await expect(page).toHaveURL(/\/public\/requests\/feedback\/\d+$/);
     await page.getByLabel('Komentar', {exact:true}).fill('Contoh komentar pemohon.');
@@ -152,6 +160,8 @@ test('guest sends an IT ticket, recovers it in another session and cannot enter 
     await page.getByLabel('Judul').fill('Komputer browser tidak menyala');
     await page.getByLabel('Deskripsi').fill('Perangkat QA tidak menyala setelah dinyalakan.');
     await page.getByLabel('Jenis Perangkat').selectOption('PC');
+    await page.getByRole('button', {name:'Periksa jawaban'}).click();
+    await expect(page.locator('.answer-review')).toContainText('PC');
     await page.getByRole('button', {name:'Kirim tiket IT'}).click();
     await expect(page).toHaveURL(/\/public\/requests\/it\/\d+$/);
     await expect(page.getByRole('status')).toContainText(/IT-\d+/);

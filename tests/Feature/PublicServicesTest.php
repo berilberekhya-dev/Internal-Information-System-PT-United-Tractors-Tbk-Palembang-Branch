@@ -166,4 +166,13 @@ class PublicServicesTest extends TestCase
         $this->get('/?tampilan=main')->assertInertia(fn ($page) => $page->component('Public/LandingPlay')->has('services', 5));
         $this->get('/?tampilan=lain')->assertInertia(fn ($page) => $page->component('Public/Landing'));
     }
+
+    public function test_the_public_addresses_hand_over_to_the_existing_pages(): void
+    {
+        foreach (['/ajukan/tiket-it' => '/public/services/it', '/ajukan/temuan' => '/public/services/finding', '/ajukan/pinjam-kendaraan' => '/public/services/vehicle',
+            '/ajukan/surat-tugas' => '/public/services/surat-tugas', '/ajukan/feedback' => '/public/services/feedback', '/lacak' => '/public/requests'] as $from => $to) {
+            $this->get($from)->assertRedirect($to);
+        }
+        $this->get('/ajukan/lain')->assertNotFound();
+    }
 }

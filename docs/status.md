@@ -15,7 +15,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Ditandai |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Ditandai |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Ditandai |
-| `gz-public` | Pintu publik dan Lacak pengajuan | Sebagian: halaman depan interaktif sebagai varian (DEC-080); formulir bertahap, Periksa jawaban, `/terkirim` dan `/lacak` belum. Belum ditandai |
+| `gz-public` | Pintu publik dan Lacak pengajuan | Ditandai (DEC-080 halaman depan interaktif, DEC-081 periksa jawaban, Lacak dan Bantuan) |
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Ditandai |
 | `gz-kelola` | Kelola di shell baru | Sebagian: lima halaman Kelola (akun, email, kendaraan, kesiapan data, pos) berada di bingkai baru, 200, tanpa luapan di 1440 dan 390 px, tanpa temuan axe serius setelah `role="group"` pada daftar responsif; isi tiap halaman belum dirancang ulang dan `/kelola` sendiri 404 (bukan tujuan menu). Belum ditandai |
 
@@ -24,6 +24,12 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Langkah 6 (`gz-public`) - pintu publik
+
+- Selesai: halaman depan carousel tetap bawaan dengan varian interaktif `/?tampilan=main` (DEC-080); Tiket IT, Temuan dan Feedback publik punya langkah "Periksa jawaban" sebelum kirim; "Lacak pengajuan" di kepala dan "Bantuan" di kaki setiap halaman publik; `/ajukan/{jenis}` dan `/lacak`; kalimat publik memakai "kamu" (DEC-081).
+- Tes: PHPUnit 238/238, Concurrency 16/16, `npm run check`; `public-services.spec.ts` (11 lulus, termasuk ketiga langkah periksa) dan `public-play.spec.ts`; axe dan luapan bersih pada halaman periksa jawaban di 390 px.
+- Penyimpangan jujur: tidak ada halaman `/terkirim` terpisah (konfirmasi di rincian pengajuan), nomor publik tetap format lama seperti di email, formulir pendek tidak dipecah per topik, daftar lima layanan polos dari rencana diganti keputusan Cryo (carousel tetap).
 
 ### Regresi browser penuh setelah `gz-pos` (12 Des 2026) - hasil jujur
 

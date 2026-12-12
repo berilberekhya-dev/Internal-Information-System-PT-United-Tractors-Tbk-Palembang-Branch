@@ -32,6 +32,11 @@ if (app()->environment(['local', 'testing'])) {
     Route::get('/dev/komponen', fn () => Inertia::render('Dev/Components'));
 }
 Route::get('/', [PublicServicesController::class, 'landing']);
+// The public addresses of plan 6.5; each hands over to the existing page, which asks for the email code when needed.
+foreach (['tiket-it' => 'it', 'temuan' => 'finding', 'pinjam-kendaraan' => 'vehicle', 'surat-tugas' => 'surat-tugas', 'feedback' => 'feedback'] as $jenis => $kind) {
+    Route::redirect('/ajukan/'.$jenis, '/public/services/'.$kind);
+}
+Route::redirect('/lacak', '/public/requests');
 Route::prefix('public')->group(function () {
     Route::controller(GuestIdentityController::class)->group(function () {
         Route::get('/identity', 'page');

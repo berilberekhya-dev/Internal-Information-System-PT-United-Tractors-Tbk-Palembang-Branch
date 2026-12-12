@@ -6,6 +6,7 @@ import {PageHeading,Panel,Field,Errors,BackToList} from '../components/UI';
 import {DraftStatus,PhotoUpload} from '../components/DraftControls';
 import {useDraft,type DraftRecord} from '../lib/drafts';
 import {uuid} from '../lib/uuid';
+import AnswerReview from '../components/AnswerReview';
 import type {Team} from '../types';
 
 const deviceTypes=['PC','Notebook','Printer','PDT','UPS','Monitor','Smartphone'] as const;
@@ -23,6 +24,8 @@ export default function CaseCreate({kind,teams,draft:initial,guest=false}:{kind:
  const target=guest?'/public/services/'+kind:'/cases';
  const form=useForm(draftFields(initial?.payload,kind));
  const [error,setError]=useState(''),[submitting,setSubmitting]=useState(false),[local,setLocal]=useState<Record<string,string>>({}),[blurred,setBlurred]=useState<Record<string,string>>({});
+ // The public door checks every answer on its own page before anything is sent; staff send straight from the form.
+ const [reviewing,setReviewing]=useState(false);
  const draft=useDraft({type:kind,publicDraft:guest,data:{...form.data,...(guest?{submission_key:submissionKey}:{})},initial,restore:p=>form.setData(draftFields(p,kind))});
  // DEC-068: each field reports its own problem when left; the summary at the top lists all of them on submit.
  const check=()=>{const e:Record<string,string>={};if(!form.data.title.trim())e.title=t('Isi judul.');if(!form.data.description.trim())e.description=t('Isi deskripsi.');if(kind==='it'&&!form.data.device_type)e.device_type=t('Pilih jenis perangkat.');if(kind==='it'&&form.data.device_type==='other'&&!form.data.device_type_other.trim())e.device_type_other=t('Tulis jenis perangkat.');if(kind==='finding'&&!draft.record?.photos.length)e.photos=t('Tambahkan minimal 1 foto temuan.');return e;};
@@ -30,24 +33,29 @@ export default function CaseCreate({kind,teams,draft:initial,guest=false}:{kind:
  const fieldError=(name:keyof typeof defaults)=>local[name]??blurred[name]??form.errors[name];
  const submit=async()=>{
   setError('');
-  const problems=check();setLocal(problems);setBlurred({});if(Object.keys(problems).length)return;
+  const problems=check();setLocal(problems);setBlurred({});if(Object.keys(problems).length){setReviewing(false);return;}
+  if(guest&&!reviewing){setReviewing(true);return;}
   setSubmitting(true);
   try{
    const reference=await draft.prepare(target);
    form.transform(data=>({...data,...reference,...(guest?{submission_key:submissionKey}:{})}));
-   form.post(target,{forceFormData:true,onSuccess:()=>draft.finish(),onFinish:()=>setSubmitting(false),onNetworkError:()=>setError(t('Koneksi terputus. Coba kirim lagi.'))});
+   form.post(target,{forceFormData:true,onSuccess:()=>draft.finish(),onError:()=>setReviewing(false),onFinish:()=>setSubmitting(false),onNetworkError:()=>setError(t('Koneksi terputus. Coba kirim lagi.'))});
   }catch(e){setError((e as Error).message);setSubmitting(false);}
  };
+ const answers:[string,string][]=[[t('Judul'),form.data.title],[t('Deskripsi'),form.data.description],[t('Lokasi'),form.data.location],
+  kind==='finding'?[t('Tim tujuan'),teams.find(team=>String(team.id)===form.data.team_id)?.name??'']:[t('Jenis Perangkat'),form.data.device_type==='other'?form.data.device_type_other:form.data.device_type],
+  [t('Foto'),t(':n foto',{n:(draft.record?.photos.length??0)+form.data.photos.length})]];
  return <>
   {guest?<Link className="text-link" href="/">← Layanan</Link>:<BackToList/>}<Head title={kind==='it'?t('Buat tiket IT'):t('Laporkan temuan')}/>
   <PageHeading eyebrow={t('Layanan bersama')} title={kind==='it'?t('Buat tiket IT'):t('Laporkan temuan')}
-   description={kind==='it'?t('Jelaskan kendala perangkat Anda. Tim IT akan menindaklanjuti dan meminta Anda memeriksa hasilnya.'):t('Sertakan lokasi dan foto yang jelas. Laporan tetap terbuka hingga Anda menerima hasil penyelesaian.')}/>
+   description={kind==='it'?t('Jelaskan kendala perangkat kamu. Tim IT akan menindaklanjuti dan meminta kamu memeriksa hasilnya.'):t('Sertakan lokasi dan foto yang jelas. Laporan tetap terbuka hingga kamu menerima hasil penyelesaian.')}/>
   <div className="journey-form"><DraftStatus draft={draft} guest={guest}/><Errors errors={{...form.errors,...local,...(error?{action:error}:{})}}/>
-   <Panel title={t(kind==='it'?'Kendala yang membutuhkan bantuan':'Temuan yang perlu ditindaklanjuti')}><form className="panel-body stack" onBlur={blur} onSubmit={e=>{e.preventDefault();void submit();}}>
+   {reviewing&&<AnswerReview items={answers} onBack={()=>setReviewing(false)} onSend={()=>void submit()} sending={submitting} send={t(kind==='it'?'Kirim tiket IT':'Kirim laporan')}/>}
+   <div hidden={reviewing}><Panel title={t(kind==='it'?'Kendala yang membutuhkan bantuan':'Temuan yang perlu ditindaklanjuti')}><form className="panel-body stack" onBlur={blur} onSubmit={e=>{e.preventDefault();void submit();}}>
     <Field name="title" error={fieldError('title')} label={t('Judul')} required>
      <input value={form.data.title} onChange={e=>form.setData('title',e.target.value)} maxLength={160}/>
     </Field>
-    <Field name="description" error={fieldError('description')} label={t('Deskripsi')} hint={t('Apa yang terjadi dan bantuan apa yang Anda butuhkan?')} required>
+    <Field name="description" error={fieldError('description')} label={t('Deskripsi')} hint={t('Apa yang terjadi dan bantuan apa yang kamu butuhkan?')} required>
      <textarea value={form.data.description} onChange={e=>form.setData('description',e.target.value)} maxLength={5000}/>
     </Field>
     <Field name="location" error={fieldError('location')} label={t('Lokasi')} required={guest&&kind==='finding'}>
@@ -70,8 +78,8 @@ export default function CaseCreate({kind,teams,draft:initial,guest=false}:{kind:
       </Field>}
      </>}
     <div id="field-photos" tabIndex={-1}><PhotoUpload guest={guest} draft={draft} label={kind==='it'?t('Foto (opsional)'):t('Foto (wajib)')}/>{local.photos&&<p className="field-error">{local.photos}</p>}</div>
-    <button className="button primary" disabled={submitting||draft.uploading||draft.status==='conflict'} type="submit" aria-busy={submitting}><Send size={18}/>{submitting?t('Mengirim…'):t(kind==='it'?'Kirim tiket IT':'Kirim laporan')}</button>
-   </form></Panel>
+    <button className="button primary" disabled={submitting||draft.uploading||draft.status==='conflict'} type="submit" aria-busy={submitting}><Send size={18}/>{submitting?t('Mengirim…'):t(guest?'Periksa jawaban':kind==='it'?'Kirim tiket IT':'Kirim laporan')}</button>
+   </form></Panel></div>
   </div>
  </>;
 }

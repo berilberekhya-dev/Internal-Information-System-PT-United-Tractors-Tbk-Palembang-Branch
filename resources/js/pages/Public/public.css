@@ -85,3 +85,6 @@
   .public-form > .text-link, .public-shell .back-link, .public-shell .public-content > .text-link { min-height: 44px; }
   .public-top > a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+.public-foot { flex:none; display:flex; justify-content:center; padding:4px max(12px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); border-top:1px solid var(--line); background:var(--background); }
+.public-help { min-height:44px; padding:0 12px; border:0; background:none; color:var(--accent-ink); font:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.answer-review .detail-list { padding:0; margin:0; }

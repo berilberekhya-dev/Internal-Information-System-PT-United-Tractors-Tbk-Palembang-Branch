@@ -62,7 +62,7 @@ class GuestIdentityController extends Controller
         $r->session()->forget('public_challenge');
         if (! $simulation) {
             try {
-                GuestNotices::mail($email, 'Kode verifikasi', "Kode verifikasi Anda: {$code}\n\nKode berlaku 10 menit. Abaikan jika Anda tidak memintanya.");
+                GuestNotices::mail($email, 'Kode verifikasi', "Kode verifikasi kamu: {$code}\n\nKode berlaku 10 menit. Abaikan jika kamu tidak memintanya.");
             } catch (\Throwable) {
                 throw ValidationException::withMessages(['email' => 'Kode belum dapat dikirim. Coba lagi beberapa saat.']);
             }
