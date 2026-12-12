@@ -17,7 +17,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Ditandai |
 | `gz-public` | Pintu publik dan Lacak pengajuan | Sebagian: halaman depan interaktif sebagai varian (DEC-080); formulir bertahap, Periksa jawaban, `/terkirim` dan `/lacak` belum. Belum ditandai |
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Ditandai |
-| `gz-kelola` | Kelola di shell baru | Belum (halaman Kelola sudah berada di bingkai baru sejak `gz-shell`; isi tiap halaman belum dirancang ulang) |
+| `gz-kelola` | Kelola di shell baru | Sebagian: lima halaman Kelola (akun, email, kendaraan, kesiapan data, pos) berada di bingkai baru, 200, tanpa luapan di 1440 dan 390 px, tanpa temuan axe serius setelah `role="group"` pada daftar responsif; isi tiap halaman belum dirancang ulang dan `/kelola` sendiri 404 (bukan tujuan menu). Belum ditandai |
 
 - Catatan `gz-home`: pada tag itu strip tab Kotak masuk melebar 6 px di layar 320 px; diperbaiki di commit `db48b55` setelah tag (tag tidak dipindah). Commit sesudah `gz-home` (sudut konsentris, tiga bagian `gz-st`, perbaikan tab) belum bertag; `gz-st` baru ditandai setelah bagian yang tersisa selesai.
 - Melihat keadaan sebelum redesign: `git checkout gz-base`. Kembali ke satu langkah: `git checkout gz-home` dan seterusnya. Kembali ke pekerjaan terbaru: `git switch ux-plan`.
