@@ -1792,5 +1792,17 @@
   "Tercatat masuk :time": "Entry recorded :time",
   "Penolakan tercatat :time": "Refusal recorded :time",
   "Koneksi ke server terputus. Coba lagi. Bila tetap gagal, ikuti SOP: telepon pemberi izin dan catat di buku pos.": "The connection to the server dropped. Try again. If it keeps failing, follow the SOP: call the approver and write it in the post book.",
-  "Tampilkan digit": "Show digits"
+  "Tampilkan digit": "Show digits",
+  "Lacak pengajuan": "Track a request",
+  "Apa yang ada di pikiranmu?": "What is on your mind?",
+  "Cocok untuk kamu: :name": "This fits: :name",
+  "Pilih yang paling mirip, atau langsung buka layanannya di bawah.": "Pick the closest one, or open a service below.",
+  "Buka :name": "Open :name",
+  "Kembali ke tampilan biasa": "Back to the usual page",
+  "Coba tampilan interaktif": "Try the interactive page",
+  "Laptop atau jaringan bermasalah": "My laptop or network has a problem",
+  "Mau pinjam kendaraan": "I want to borrow a vehicle",
+  "Dinas ke luar kota": "A business trip out of town",
+  "Ada temuan di area kerja": "I found something in the work area",
+  "Portal ini perlu diperbaiki": "This portal needs fixing"
 }

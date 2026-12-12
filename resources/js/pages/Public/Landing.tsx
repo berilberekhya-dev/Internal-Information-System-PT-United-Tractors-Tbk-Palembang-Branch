@@ -80,6 +80,7 @@ export default function Landing({services}: {services: Services}) {
         <footer className="landing-footer">
             <span className="landing-footer-line" aria-hidden="true"/>
             <span className="landing-wordmark">Moving as <b>one</b></span>
+            <a className="landing-play-link" href="/?tampilan=main">{t('Coba tampilan interaktif')}</a>
         </footer>
     </div>;
 }

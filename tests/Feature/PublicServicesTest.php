@@ -159,4 +159,11 @@ class PublicServicesTest extends TestCase
         $this->assertSame($request->guest_applicant_id, $vehicle->fresh()->guest_borrower_id);
         $this->assertNull($vehicle->fresh()->current_borrower_id);
     }
+
+    public function test_the_front_page_is_the_carousel_and_the_interactive_variant_shows_the_same_five_services(): void
+    {
+        $this->get('/')->assertInertia(fn ($page) => $page->component('Public/Landing')->has('services', 5));
+        $this->get('/?tampilan=main')->assertInertia(fn ($page) => $page->component('Public/LandingPlay')->has('services', 5));
+        $this->get('/?tampilan=lain')->assertInertia(fn ($page) => $page->component('Public/Landing'));
+    }
 }

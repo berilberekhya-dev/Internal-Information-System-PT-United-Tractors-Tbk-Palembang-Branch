@@ -1,0 +1,37 @@
+/* Halaman depan interaktif (DEC-080): its own look, sand and charcoal with UT yellow, built from the same tokens. */
+.play { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: color-mix(in oklab, var(--kuning) 9%, var(--kanvas)); color: var(--teks); }
+.play-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.play-bar > a { display: block; width: 11rem; }
+.play-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.play-link { display: inline-flex; align-items: center; min-height: var(--target-sentuh); color: var(--teks); font: var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
+.play-main { width: 100%; max-width: 64rem; margin-inline: auto; padding: var(--space-4); display: grid; gap: var(--space-6); align-content: start; }
+.play-title { font: 700 clamp(2rem, 6vw, 3.25rem)/1.1 var(--font-sans); letter-spacing: -0.02em; }
+.play-lead { margin-top: var(--space-2); max-width: 44ch; color: var(--teks-redup); font: var(--isi-weight) var(--isi-size)/var(--isi-line) var(--font-sans); }
+.play-question { font: var(--judul-bagian-weight) var(--judul-bagian-size)/var(--judul-bagian-line) var(--font-sans); margin-bottom: var(--space-3); }
+.play-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.play-chip { min-height: var(--target-sentuh); padding: 0 var(--space-4); background: var(--panel); border: 1px solid var(--garis-kontrol); border-radius: var(--radius-penuh); color: var(--teks); font: var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans); cursor: pointer; transition: transform 150ms ease-out; }
+.play-chip:hover { transform: translateY(-2px); }
+.play-chip[aria-pressed="true"] { background: var(--teks); color: var(--kanvas); border-color: var(--teks); }
+.play-answer { margin: var(--space-3) 0; min-height: 1.5rem; font: var(--isi-weight) var(--isi-size)/var(--isi-line) var(--font-sans); }
+.play-yard { display: grid; gap: var(--space-3); }
+.play-road { position: relative; height: 3.5rem; background: var(--bingkai); border-radius: var(--radius-panel); overflow: hidden; }
+.play-road::after { content: ""; position: absolute; inset-inline: var(--space-3); top: 70%; border-top: 3px dashed var(--kuning); }
+.play-truck { position: absolute; bottom: 0.9rem; left: calc((var(--at) + 0.5) * (100% / var(--stops)) - 1.75rem); width: 3.5rem; height: 1.75rem; transition: left 700ms ease-in-out; }
+.play-truck-body { position: absolute; inset: 0; background: var(--kuning); border-radius: 0.5rem 0.75rem 0.25rem 0.25rem; box-shadow: inset -1.1rem 0 0 color-mix(in oklab, var(--kuning) 70%, var(--teks)); animation: play-rumble 500ms ease-in-out infinite alternate; }
+.play-truck-body::before, .play-truck-body::after { content: ""; position: absolute; bottom: -0.4rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--kanvas); border: 3px solid var(--teks); }
+.play-truck-body::before { left: 0.4rem; }
+.play-truck-body::after { right: 0.5rem; }
+.play-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--space-3); perspective: 60rem; }
+.play-tile { --tx: 0; --ty: 0; display: grid; gap: var(--space-2); align-content: start; height: 100%; min-height: 12rem; padding: var(--space-4); background: var(--panel); border: 1px solid var(--garis); border-radius: var(--radius-panel); color: var(--teks); text-decoration: none; transform: rotateX(calc(var(--ty) * -7deg)) rotateY(calc(var(--tx) * 9deg)); transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+.play-tile:hover, .play-tile:focus-visible { box-shadow: var(--shadow-lapis); }
+.play-tile[data-hot="true"] { border-color: var(--teks); box-shadow: 0 0 0 4px var(--kuning); animation: play-hop 450ms ease-out 700ms 1; }
+.play-art, .play-glyph { display: grid; place-items: center; width: 4rem; height: 4rem; }
+.play-art img, .play-art picture { width: 100%; height: 100%; object-fit: contain; }
+.play-glyph svg { width: 2.5rem; height: 2.5rem; }
+.play-line { color: var(--teks-redup); font: var(--isi-kecil-weight) var(--isi-kecil-size)/var(--isi-kecil-line) var(--font-sans); }
+.play-foot { padding: var(--space-4); display: flex; justify-content: center; }
+@keyframes play-rumble { to { transform: translateY(-2px); } }
+@keyframes play-hop { 40% { transform: translateY(-0.75rem); } }
+@media (prefers-reduced-motion: reduce) {
+    .play-chip, .play-tile, .play-truck, .play-truck-body, .play-tile[data-hot="true"] { transition: none !important; animation: none !important; transform: none !important; }
+}

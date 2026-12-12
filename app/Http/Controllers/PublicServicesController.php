@@ -44,7 +44,8 @@ class PublicServicesController extends Controller
             return redirect('/beranda');
         }
 
-        return Inertia::render('Public/Landing', ['services' => self::SERVICES]);
+        // The carousel stays the front page; ?tampilan=main opens the same five services as a small playground (DEC-080).
+        return Inertia::render($r->query('tampilan') === 'main' ? 'Public/LandingPlay' : 'Public/Landing', ['services' => self::SERVICES]);
     }
 
     private function models(string $kind): array

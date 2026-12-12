@@ -372,3 +372,4 @@
 }
 /* DEC-069 P3.2: the logo link is a 44px target on phones. */
 @media (max-width: 759.98px) { .landing-header a[href="/"] { display: inline-flex; align-items: center; min-height: 44px; } }
+.landing-play-link { color: inherit; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; }
