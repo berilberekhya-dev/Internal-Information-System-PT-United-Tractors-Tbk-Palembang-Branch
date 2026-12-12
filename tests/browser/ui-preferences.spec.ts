@@ -23,14 +23,14 @@ test('saved P2H survives navigation through Personalization and device mode',asy
  await login(page,'warehouse');await page.goto('/vehicles/10/request');
  await page.getByLabel('Tujuan pemakaian').fill('Kunjungan gudang sore ini');
  await page.getByLabel('Kilometer saat pemeriksaan',{exact:true}).fill('2450');
- await expect.poll(async()=>((await(await page.request.get('/drafts')).json()).items as {payload:{purpose:string;inspection_metadata:{odometer:string}}}[]).some(d=>d.payload.purpose==='Kunjungan gudang sore ini'&&String(d.payload.inspection_metadata.odometer)==='2450')).toBe(true);
+ await expect.poll(async()=>((await(await page.request.get('/drafts')).json()).items as {payload:{purpose:string;inspection_metadata:{odometer:string}}}[]).some(d=>d.payload.purpose==='Kunjungan gudang sore ini'&&String(d.payload.inspection_metadata.odometer)==='2450'),{timeout:30000}).toBe(true);
  await openSettings(page);await page.waitForURL('**/pengaturan');
  await language(page,'en');await theme(page,'dark');await goNav(page,/^(Beranda|Home)/);await page.waitForURL('**/beranda');
  await page.locator('.draft-row').filter({hasText:'Kunjungan gudang sore ini'}).getByRole('link').click();
  await expect(page.getByLabel('Purpose of use')).toHaveValue('Kunjungan gudang sore ini');
  await expect(page.getByLabel('Odometer at inspection',{exact:true})).toHaveValue('2450');
  await expect(page.locator('.ut-rail-top img')).toHaveAttribute('src','/branding/ut-icon.png');
- await expect.poll(async()=>((await(await page.request.get('/drafts')).json()).items as {payload:{purpose:string;consent_locale:string}}[]).some(d=>d.payload.purpose==='Kunjungan gudang sore ini'&&d.payload.consent_locale==='en')).toBe(true);
+ await expect.poll(async()=>((await(await page.request.get('/drafts')).json()).items as {payload:{purpose:string;consent_locale:string}}[]).some(d=>d.payload.purpose==='Kunjungan gudang sore ini'&&d.payload.consent_locale==='en'),{timeout:30000}).toBe(true);
  await openSettings(page);await page.waitForURL('**/pengaturan');
  const save=page.waitForResponse(r=>r.url().endsWith('/preferences')&&r.request().method()==='PATCH');
  await page.getByLabel('Appearance',{exact:true}).selectOption('system');await save;

@@ -15,7 +15,7 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 | `gz-home` | Model baca Pekerjaan, Beranda, Kotak masuk | Ditandai |
 | `gz-st` | Formulir Surat Tugas, Detail, Setujui dan Tolak, pelacak | Ditandai |
 | `gz-cashier` | Tampilan Cashier dan dua konfirmasi | Ditandai |
-| `gz-public` | Pintu publik dan Lacak pengajuan | Belum (spesifikasi 04 ditulis, menunggu dua jawaban Cryo) |
+| `gz-public` | Pintu publik dan Lacak pengajuan | Sebagian: halaman depan interaktif sebagai varian (DEC-080); formulir bertahap, Periksa jawaban, `/terkirim` dan `/lacak` belum. Belum ditandai |
 | `gz-pos` | Pos, bukti 30 menit, kunci idempotensi, tiga alasan | Ditandai |
 | `gz-kelola` | Kelola di shell baru | Belum (halaman Kelola sudah berada di bingkai baru sejak `gz-shell`; isi tiap halaman belum dirancang ulang) |
 
@@ -24,6 +24,12 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Repo dimiliki pengguna Windows lain; bila git menolak dengan "dubious ownership", jalankan dengan `git -c safe.directory=D:/cryo_unitedtractors/untr-web-project ...`.
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
+
+### Regresi browser penuh setelah `gz-pos` (12 Des 2026) - hasil jujur
+
+- Satu putaran penuh Chromium atas seluruh `tests/browser` (2,2 jam di mesin yang sedang sibuk): 118 lulus, 1 dilewati, 16 gagal. Dijalankan ulang sendirian: 6 lulus (`it-device-type`, `phone-feedback`, `portal` temuan, `prepilot-adm` konflik, dan dua tes `responsive-showcase`). Dijalankan ulang dengan batas waktu 15 menit: `portal` P2H, `quality-drafts` revisi, `ui-preferences` (rencana staf dan tema/bahasa) lulus; `ui-preferences` P2H tersimpan lulus setelah polling draf dilebarkan ke 30 detik.
+- Masih merah dan belum saya selesaikan: (1) `prepilot-adm.spec.ts:27` alur manajer feedback, kolom alasan tidak kosong lagi setelah status disimpan, konsisten di tiga putaran, penyebab belum dipastikan dan halaman itu tidak saya sentuh; (2) `ux-visual.spec.ts:12` tautan dalam Kotak masuk, spesifikasi lama membaca `props.records.data` dan mengklik pusat notifikasi lama, jadi perlu diadaptasi ke Kotak masuk baru; (3) tiga matriks panjang (`adaptive-layout`, `prepilot-responsive`, `spacing-dashboard`) kehabisan waktu spesifikasinya sendiri pada mesin ini (mereka lulus 13 sampai 14 menit pada `gz-home`), jadi hasilnya belum diketahui, bukan gagal pada isi.
+- Tidak dijalankan: WebKit, ponsel gerbang nyata di luar ruangan, kamera sungguhan, `npm audit` (temuan vite dibiarkan), pembaruan artefak design system (ApprovalStep, ReasonDialog, aturan sudut konsentris, ScanResult dengan slot kecocokan).
 
 ### Langkah 5 (`gz-pos`) - bukti 30 menit, empat alasan dan layar Pos baru
 
