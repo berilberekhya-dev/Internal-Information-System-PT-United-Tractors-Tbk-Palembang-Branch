@@ -47,7 +47,7 @@ class GuestNotices
                 if (str_ends_with($email, '.test')) {
                     $state = 'simulation';
                 } else {
-                    self::mail($email, $notice->title, $notice->title."\n\nCek pengajuan Anda dengan kode verifikasi email:\n".rtrim(config('public_services.url'), '/').$notice->path);
+                    self::mail($email, $notice->title, $notice->title."\n\nCek pengajuan kamu dengan kode verifikasi email:\n".rtrim(config('public_services.url'), '/').$notice->path);
                     $state = 'accepted';
                     $sent++;
                 }

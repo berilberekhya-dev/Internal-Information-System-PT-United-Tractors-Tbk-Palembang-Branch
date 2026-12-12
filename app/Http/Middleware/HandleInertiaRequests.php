@@ -2,13 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\PortalNotification;
 use App\Models\Vehicle;
 use App\Services\St\Directory;
 use App\Services\WorkCounts;
 use App\Support\PortalNav;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware

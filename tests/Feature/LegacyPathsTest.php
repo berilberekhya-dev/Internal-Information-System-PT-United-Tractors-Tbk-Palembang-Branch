@@ -58,7 +58,7 @@ class LegacyPathsTest extends TestCase
 
     public function test_the_old_surat_tugas_form_address_answers_301_and_keeps_previous(): void
     {
-        $user = \App\Models\User::factory()->create();
+        $user = User::factory()->create();
         $this->actingAs($user)->get('/st/new?previous=3')->assertStatus(301)->assertRedirect('/layanan/surat-tugas/baru?previous=3');
         $this->actingAs($user)->get('/st/new')->assertStatus(301)->assertRedirect('/layanan/surat-tugas/baru');
     }

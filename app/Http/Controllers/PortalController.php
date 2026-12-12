@@ -61,7 +61,9 @@ class PortalController extends Controller
             ->merge(VehicleRequest::with(['vehicle.approver'])->where('user_id', $u->id)->whereIn('status', ['pending', 'stale'])->whereHas('vehicle', fn ($q) => $q->inPortal())->oldest()->limit(5)->get()
                 ->map(fn ($v) => $item('vr'.$v->id, 'Pengajuan kendaraan', $v->vehicle->plate.' · '.$v->vehicle->name, $v->status === 'stale' ? $u->name : $v->vehicle->approver?->name, '/vehicle-requests/'.$v->id, $v->created_at) + ['step' => $v->status]))
             ->merge(CaseRecord::with(['team', 'pic'])->where('reporter_id', $u->id)->where('status', 'open')->oldest()->limit(5)->get()
-                ->map(fn ($c) => $item('c'.$c->id, $c->kind === 'it' ? 'Tiket IT' : 'Temuan', $c->title, match ($c->stage) {'awaiting_verification' => $u->name, 'in_progress' => $c->pic?->name, default => $c->team?->name}, '/cases/'.$c->id, $c->created_at) + ['step' => $c->stage]))
+                ->map(fn ($c) => $item('c'.$c->id, $c->kind === 'it' ? 'Tiket IT' : 'Temuan', $c->title, match ($c->stage) {
+                    'awaiting_verification' => $u->name, 'in_progress' => $c->pic?->name, default => $c->team?->name
+                }, '/cases/'.$c->id, $c->created_at) + ['step' => $c->stage]))
             ->sortBy('since')->values()->take(6);
 
         return Inertia::render('Home', ['actions' => $actions, 'mine' => $mine, 'departments' => array_map(fn ($d) => ['name' => $d, 'allowed' => $u->canEnterDepartment($d)], Organization::DEPARTMENTS),

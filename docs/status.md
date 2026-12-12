@@ -25,6 +25,11 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
 
+### Langkah 7 (`gz-kelola`) - perapian Kelola, suara kamu, gaya kode
+
+- Selesai: perapian lima halaman Kelola (DEC-082), "Anda" tidak ada lagi di antarmuka, pesan server dan email, `pint --test` lulus.
+- Tes: PHPUnit 238/238, Concurrency 16/16, `npm run check`; lima halaman Kelola di 1440 dan 390 px tanpa luapan dan tanpa temuan axe serius.
+
 ### Langkah 6 (`gz-public`) - pintu publik
 
 - Selesai: halaman depan carousel tetap bawaan dengan varian interaktif `/?tampilan=main` (DEC-080); Tiket IT, Temuan dan Feedback publik punya langkah "Periksa jawaban" sebelum kirim; "Lacak pengajuan" di kepala dan "Bantuan" di kaki setiap halaman publik; `/ajukan/{jenis}` dan `/lacak`; kalimat publik memakai "kamu" (DEC-081).

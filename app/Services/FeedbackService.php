@@ -24,7 +24,7 @@ class FeedbackService
     private function revision(FeedbackReport $f, int $revision): void
     {
         if ($f->revision !== $revision) {
-            throw ValidationException::withMessages(['action' => UiText::translate('Laporan berubah. Muat ulang sebelum menyimpan; isian Anda tetap tersedia.')]);
+            throw ValidationException::withMessages(['action' => UiText::translate('Laporan berubah. Muat ulang sebelum menyimpan; isian kamu tetap tersedia.')]);
         }
     }
 
@@ -97,7 +97,7 @@ class FeedbackService
             $this->notifications->notify($u instanceof GuestApplicant ? User::where('active', true)->whereIn('role_code', ['SUPERADMIN', 'DEVELOPER'])->pluck('id')->all() : array_diff($this->participants($f), [$u->id]), 'feedback.comment:'.$c->id, 'Komentar feedback baru', $f->title, '/feedback/'.$f->id);
 
             if ($u instanceof User) {
-                GuestNotices::add($f->guest_applicant_id, 'feedback.comment:'.$c->id, 'Ada balasan untuk feedback Anda', '/public/requests/feedback/'.$f->id);
+                GuestNotices::add($f->guest_applicant_id, 'feedback.comment:'.$c->id, 'Ada balasan untuk feedback kamu', '/public/requests/feedback/'.$f->id);
             }
 
             return $c;

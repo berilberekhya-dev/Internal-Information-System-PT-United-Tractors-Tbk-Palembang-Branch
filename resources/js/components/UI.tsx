@@ -8,7 +8,7 @@ import type {SharedProps} from '../types';
 import {useEffect,useLayoutEffect,useRef,useId,useState,cloneElement,isValidElement,type ReactElement,type ReactNode} from 'react';
 import {Link,router} from '@inertiajs/react';
 import {createPortal} from 'react-dom';
-import {ArrowRight,CheckCircle2,Clock3,AlertCircle,X,ImageIcon} from 'lucide-react';
+import {ArrowRight,CheckCircle2,Clock3,AlertCircle,X,Inbox} from 'lucide-react';
 import {label} from '../lib/display';
 import type {Attachment,Pagination} from '../types';
 export function BackToList(){const page=usePage<SharedProps>(),user=page.props.auth.user;const record=page.props.record as {kind?:string;reporter_id?:number}|undefined;const path=new URL(page.url,location.origin).pathname;const rawKind=record?.kind??String(page.props.kind??new URL(page.url,location.origin).searchParams.get('kind')??'all');const kind=['it','finding','all'].includes(rawKind)?rawKind:'all';const fallback=path.startsWith('/cases/')?'/cases?kind='+kind+'&scope='+(record?.reporter_id===user?.id?'mine':user?.is_head?'all':user?.team_ids.length?'team':'mine'):path.startsWith('/vehicle-requests/')||path.startsWith('/vehicles/')?'/vehicles':path.startsWith('/aset/stock-opname/')?'/aset/stock-opname':path.startsWith('/surat/')?'/surat':path.startsWith('/showcase/')?'/showcase':path.startsWith('/feedback/')?'/feedback':'/beranda';const context=user?returnContext(user.id,page.url):null;return <button type="button" className="button back-to-list" onClick={()=>router.visit(context?.href??fallback,{onSuccess:()=>{if(context)requestAnimationFrame(()=>window.scrollTo(0,context.top));}})}>{t(context?.label??'Kembali ke daftar')}</button>;}
@@ -20,7 +20,7 @@ export function FullPageForm({title,children,footer,onClose,dirty,busy}:{title:s
 }
 export function PageHeading({eyebrow,title,description,action}:{eyebrow?:string;title:string;description?:string;action?:ReactNode}){return <div className="page-heading"><div>{eyebrow&&<span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{description&&<p>{description}</p>}</div>{action}</div>;}
 export function Badge({value,children}:{value:string;children?:ReactNode}){const good=['approved','close','normal','closed','inside'].includes(value);const bad=['held','rejected','problem','suboptimal','cancelled'].includes(value);const Icon=good?CheckCircle2:bad?AlertCircle:Clock3;return <span className={'badge '+(good?'good':bad?'bad':value==='in_progress'?'working':value==='awaiting_verification'?'verification':'neutral')}><Icon size={13}/>{children??label(value)}</span>;}
-export function Empty({title=t("Belum ada data"),body}:{title?:string;body?:string}){return <div className="empty"><div className="empty-icon"><ImageIcon size={25}/></div><h3>{title}</h3>{body&&<p>{body}</p>}</div>;}
+export function Empty({title=t("Belum ada data"),body}:{title?:string;body?:string}){return <div className="empty"><div className="empty-icon"><Inbox size={25}/></div><h3>{title}</h3>{body&&<p>{body}</p>}</div>;}
 export function Errors({errors}:{errors:Record<string,string|undefined>}){
  const ref=useRef<HTMLDivElement>(null),entries=Object.entries(errors).filter(([,v])=>v),key=entries.map(([k,v])=>k+v).join('|');
  useEffect(()=>{if(!key)return;const first=entries[0]?.[0];const field=first?Array.from(document.getElementsByName(first)).find(el=>el.getClientRects().length>0):null;if(field){field.focus();requestAnimationFrame(()=>field.scrollIntoView({block:'center',behavior:'instant'}));}else ref.current?.focus();},[key]);

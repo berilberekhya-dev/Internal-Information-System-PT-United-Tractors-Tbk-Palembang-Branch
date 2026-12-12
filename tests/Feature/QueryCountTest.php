@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
@@ -29,7 +30,7 @@ class QueryCountTest extends TestCase
         $this->app['env'] = 'testing';
         $routes = ['/beranda', '/dasbor', '/cases', '/cases?kind=it', '/vehicles', '/vehicle-requests', '/surat', '/kotak-masuk', '/layanan', '/cases/1', '/vehicle-requests/1'];
         // Lazy loading inside a request is an N+1; fail loudly instead of counting it.
-        \Illuminate\Database\Eloquent\Model::preventLazyLoading();
+        Model::preventLazyLoading();
         $budget = (int) (getenv('QUERY_BUDGET') ?: 35);
         $report = [];
         foreach (['adh.demo', 'ga_maintenance.demo', 'it_officer.demo'] as $login) {
@@ -40,8 +41,8 @@ class QueryCountTest extends TestCase
                 $response = $this->actingAs($user)->get($route);
                 $status = $response->status();
                 if ($status === 500) {
-                    fwrite(STDERR, "$route: ".substr((string) ($response->exception?->getMessage()), 0, 300)."
-");
+                    fwrite(STDERR, "$route: ".substr((string) ($response->exception?->getMessage()), 0, 300).'
+');
                 }
                 $count = count(DB::getQueryLog());
                 DB::disableQueryLog();

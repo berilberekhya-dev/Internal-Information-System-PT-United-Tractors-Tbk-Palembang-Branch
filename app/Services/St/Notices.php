@@ -8,6 +8,7 @@ use App\Models\StPerson;
 use App\Models\StRequest;
 use App\Models\StStep;
 use App\Services\GuestNotices;
+use App\Services\WorkReference;
 use Carbon\CarbonImmutable as Clock;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -269,7 +270,7 @@ class Notices
     {
         $today = $now->setTimezone(config('st.timezone'))->startOfDay();
         $months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-        $numbers = \App\Services\WorkReference::forMany(array_map(fn ($item) => ['kind' => 'surat-tugas', 'record_id' => $item[1]->id], $items));
+        $numbers = WorkReference::forMany(array_map(fn ($item) => ['kind' => 'surat-tugas', 'record_id' => $item[1]->id], $items));
         $lines = array_map(function ($item) use ($today, $months, $numbers) {
             $st = $item[1];
             $day = Clock::parse($st->departure, config('st.timezone'))->startOfDay();

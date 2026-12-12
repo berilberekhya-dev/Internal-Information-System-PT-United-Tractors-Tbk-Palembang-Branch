@@ -7,6 +7,8 @@ use App\Services\St\Directory;
 use App\Services\St\Identity;
 use App\Services\St\ReminderPolicy;
 use App\Services\St\Workflow;
+use App\Services\WorkItems;
+use App\Services\WorkReference;
 use Carbon\CarbonImmutable as Clock;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -120,7 +122,7 @@ class StTaskController extends Controller
         }
         $page = $q->with('steps')->orderBy('submitted_at', $sort === 'newest' ? 'desc' : 'asc')->orderBy('id')->paginate(20)->withQueryString();
         if (! $r->is('public/*')) {
-            $refs = \App\Services\WorkReference::forMany($page->getCollection()->map(fn ($m) => ['kind' => 'surat-tugas', 'record_id' => $m->id])->all());
+            $refs = WorkReference::forMany($page->getCollection()->map(fn ($m) => ['kind' => 'surat-tugas', 'record_id' => $m->id])->all());
             $page->getCollection()->each(fn ($m) => $m->setAttribute('nomor', $refs['surat-tugas:'.$m->id] ?? null));
         }
 
@@ -160,7 +162,7 @@ class StTaskController extends Controller
         $staff = $mode !== 'mine';
 
         return Inertia::render($r->is('public/*') ? 'Public/StDetail' : 'StDetail', [
-            'nomor' => \App\Services\WorkReference::for('surat-tugas', $st->id), 'record' => $st, 'mode' => $mode, 'actorId' => $staff ? $r->user()->id : null, 'events' => $events->get(['kind', 'actor_name', 'note', 'external_reference', 'created_at']),
+            'nomor' => WorkReference::for('surat-tugas', $st->id), 'record' => $st, 'mode' => $mode, 'actorId' => $staff ? $r->user()->id : null, 'events' => $events->get(['kind', 'actor_name', 'note', 'external_reference', 'created_at']),
             'monitor' => $staff ? ['days' => $policy->days($st->departure, $now), 'tier' => $st->approval === 'approved' ? 3 : $policy->tier($st->submitted_at, $st->departure, $now),
                 'interval' => $st->approval === 'approved' ? config('st.cashier_repeat_hours') : config('st.repeat_hours'),
                 'window' => $policy->window($st->submitted_at, $now), 'next' => $outstanding ? DB::table('st_streams')->where('request_id', $st->id)->where('kind', '!=', 'submission')->min('next_at') : null] : null,
@@ -173,7 +175,7 @@ class StTaskController extends Controller
         $data = $r->validate(['decision' => 'required|in:approved,rejected', 'step' => 'required|integer', 'decision_key' => 'nullable|uuid', 'note' => ($r->input('decision') === 'rejected' ? 'required|min:30' : 'nullable').'|string|max:500', 'confirmed' => 'accepted']);
         $workflow->decide($r->user(), $id, $data['step'], $data['decision'], $data['note'] ?? null, $data['decision_key'] ?? null);
 
-        return redirect(\App\Services\WorkItems::href('surat-tugas', $id, \App\Services\WorkReference::for('surat-tugas', $id)))->with('success', 'Keputusan persetujuan telah tercatat.');
+        return redirect(WorkItems::href('surat-tugas', $id, WorkReference::for('surat-tugas', $id)))->with('success', 'Keputusan persetujuan telah tercatat.');
     }
 
     public function checkpoint(Request $r, int $id, Workflow $workflow)
@@ -181,7 +183,7 @@ class StTaskController extends Controller
         $data = $r->validate(['kind' => 'required|in:processed,completed', 'confirmed' => 'accepted', 'external_reference' => 'nullable|string|max:160', 'note' => 'nullable|string|max:500']);
         $workflow->checkpoint($r->user(), $id, $data['kind'], $data['external_reference'] ?? null, $data['note'] ?? null);
 
-        return redirect(\App\Services\WorkItems::href('surat-tugas', $id, \App\Services\WorkReference::for('surat-tugas', $id)))->with('success', 'Konfirmasi Cashier telah tercatat.');
+        return redirect(WorkItems::href('surat-tugas', $id, WorkReference::for('surat-tugas', $id)))->with('success', 'Konfirmasi Cashier telah tercatat.');
     }
 
     public function pdf(Request $r, int $id, string $mode)

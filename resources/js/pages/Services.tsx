@@ -1,2 +1,2 @@
 import {Head} from '@inertiajs/react';import {PageHeading} from '../components/UI';import ServicesGrid from '../components/ServicesGrid';import {t} from '../lib/i18n';
-export default function Services(){return <><Head title={t('Layanan')}/><PageHeading title={t('Layanan untuk saya')} description={t('Pilih layanan sesuai kebutuhan Anda. Progresnya dapat dipantau dari menu layanan.')}/><ServicesGrid/></>;}
+export default function Services(){return <><Head title={t('Layanan')}/><PageHeading title={t('Layanan untuk saya')} description={t('Pilih layanan sesuai kebutuhan kamu. Progresnya dapat dipantau dari menu layanan.')}/><ServicesGrid/></>;}

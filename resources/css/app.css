@@ -832,3 +832,8 @@ td .row-link-target{display:block;min-height:0}
 }
 .row-link:has(.row-link-target:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
 :root[data-theme="dark"] .notification-toggle>span { color: #2a0a06; }
+
+/* Sentence case everywhere (copy rules): the small label above a heading is no longer a tracked uppercase tag. */
+.eyebrow{text-transform:none;letter-spacing:0}
+.readiness-ok{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.gate-admin-device{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}.gate-admin-device .field{flex:1 1 18rem}

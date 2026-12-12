@@ -1,12 +1,15 @@
 <?php
 
 use App\Models\CaseRecord;
+use App\Models\FeedbackReport;
 use App\Models\PortalNotification;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\CaseService;
+use App\Services\FeedbackService;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 
 chdir(dirname(__DIR__));
 require 'vendor/autoload.php';
@@ -34,7 +37,7 @@ if (! CaseRecord::where('reporter_id', $reporter->id)->where('title', $title)->e
     $cases->verify($reporter, $case->fresh(), true, null);
 }
 // The font size layout matrix opens a real feedback report, so a disposable database must hold one.
-if (! \App\Models\FeedbackReport::where('title', 'Demo E2E · feedback fixture')->exists()) {
-    app(\App\Services\FeedbackService::class)->create($reporter, ['type' => 'bug', 'title' => 'Demo E2E · feedback fixture', 'description' => 'Isolated browser feedback fixture only.', 'page' => '/vehicles', 'expected_result' => 'Detail laporan terbuka.', 'submission_key' => (string) \Illuminate\Support\Str::uuid()], []);
+if (! FeedbackReport::where('title', 'Demo E2E · feedback fixture')->exists()) {
+    app(FeedbackService::class)->create($reporter, ['type' => 'bug', 'title' => 'Demo E2E · feedback fixture', 'description' => 'Isolated browser feedback fixture only.', 'page' => '/vehicles', 'expected_result' => 'Detail laporan terbuka.', 'submission_key' => (string) Str::uuid()], []);
 }
 echo "Isolated pagination, session, navigation and feedback fixtures available.\n";

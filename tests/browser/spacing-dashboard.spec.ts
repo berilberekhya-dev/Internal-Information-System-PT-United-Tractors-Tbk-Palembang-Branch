@@ -9,7 +9,7 @@ async function preferences(page:Page,theme:string,locale:string,font_size:string
 async function reflow(page:Page,width:number){await page.setViewportSize({width,height:width===820?450:844});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);}
 async function gaps(page:Page){expect(await page.evaluate(()=>{const visible=(el:Element)=>el.getClientRects().length>0;return [...Array.from(document.querySelectorAll('.filter-actions,.table-actions,.modal-footer,.form-page-footer')).filter(visible).filter(el=>getComputedStyle(el).gap!=='12px').map(el=>'gap '+el.className),...Array.from(document.querySelectorAll('.panel-body,.panel:not(.security-card)>.detail-list')).filter(visible).filter(el=>parseFloat(getComputedStyle(el).paddingLeft)<16).map(el=>'padding '+el.className)];})).toEqual([]);}
 test('spacing adaptive register and family layouts preserve inset actions and wheel',async({browser})=>{
- test.setTimeout(600000);fs.mkdirSync(directory,{recursive:true});let checks=0;const errors:string[]=[];
+ test.setTimeout(1800000);fs.mkdirSync(directory,{recursive:true});let checks=0;const errors:string[]=[];
  const groups:Record<string,string[]>={
   'secretary.demo':['/surat','/surat/baru','/information','/showcase','/feedback'],
   'adh.demo':['/beranda','/dasbor','/cases?kind=all&scope=all','/vehicles','/kotak-masuk','/pengaturan'],

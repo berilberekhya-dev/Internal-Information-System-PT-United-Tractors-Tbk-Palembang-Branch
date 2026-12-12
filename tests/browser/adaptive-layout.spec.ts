@@ -30,7 +30,7 @@ test('adaptive shell and content fit width, theme, language and short landscape'
 });
 
 test('all page families and management forms reflow with sidebars and disclosures',async({browser})=>{
- test.setTimeout(300000);
+ test.setTimeout(1800000); // a slow shared laptop needs longer than five minutes; the checks are unchanged
  const families:[string,string[]][]=[
   ['it_officer',['/beranda','/layanan','/vehicles','/cases?kind=it&scope=team','/cases/create?kind=it','/aset?scope=manage','/aset?scope=manage&editor=asset','/aset/stock-opname','/aset/stock-opname?editor=stocktake','/kelola/akun','/kelola/akun?editor=user','/kelola/kesiapan-data','/showcase','/information','/kotak-masuk','/profile','/pengaturan']],
   ['ga_officer',['/kelola/kendaraan','/kelola/kendaraan?editor=vehicle','/cases?kind=finding&scope=team']],

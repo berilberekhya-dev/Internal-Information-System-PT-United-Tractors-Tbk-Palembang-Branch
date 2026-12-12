@@ -7,6 +7,6 @@ export const serviceLinks:PortalLink[]=[
  {href:'/vehicles?action=create',name:'Pinjam kendaraan',icon:CarFront,hint:'Pilih kendaraan bersama dan ajukan pemakaian.'},
  {href:'/cases/create?kind=it',name:'Bantuan IT',icon:Headphones,hint:'Sampaikan kendala perangkat atau aplikasi kepada tim IT.'},
  {href:'/cases/create?kind=finding',name:'Laporkan temuan',icon:ClipboardList,hint:'Kirim lokasi, foto, dan penjelasan untuk ditindaklanjuti.'},
- {href:'/aset?scope=mine',name:'Perangkat saya',icon:Laptop,hint:'Lihat dan cocokkan perangkat yang Anda gunakan.'},
+ {href:'/aset?scope=mine',name:'Perangkat saya',icon:Laptop,hint:'Lihat dan cocokkan perangkat yang kamu gunakan.'},
  {href:'/feedback',name:'Feedback & Bug',icon:MessageSquare,hint:'Bagikan kendala dan ide untuk perbaikan portal.'},
 ];

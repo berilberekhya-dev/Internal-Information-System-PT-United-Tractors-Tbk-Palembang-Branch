@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasWorkReference;
 use Illuminate\Database\Eloquent\Model;
 
 class StRequest extends Model
 {
-    use \App\Models\Concerns\HasWorkReference;
+    use HasWorkReference;
 
     public $timestamps = false;
 

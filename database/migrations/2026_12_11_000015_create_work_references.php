@@ -3,6 +3,7 @@
 use App\Services\WorkReference;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -42,7 +43,7 @@ return new class extends Migration
             if ($filter) {
                 $filter($query);
             }
-            $query->each(fn ($row) => WorkReference::issue($kind, $row->id, \Illuminate\Support\Carbon::parse($row->{$clock})));
+            $query->each(fn ($row) => WorkReference::issue($kind, $row->id, Carbon::parse($row->{$clock})));
         }
     }
 

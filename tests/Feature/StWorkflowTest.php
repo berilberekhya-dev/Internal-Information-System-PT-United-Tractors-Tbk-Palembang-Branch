@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\St\Directory;
 use App\Services\St\Notices;
 use App\Services\St\Workflow;
+use App\Services\WorkReference;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -193,21 +194,21 @@ class StWorkflowTest extends TestCase
         $st = $this->submit();
         $step = $st->steps()->where('status', 'pending')->firstOrFail();
         $actor = $this->staff[$step->role];
-        $key = (string) \Illuminate\Support\Str::uuid();
+        $key = (string) Str::uuid();
         $send = fn (string $k) => $this->actingAs($actor)->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => 'approved', 'confirmed' => true, 'decision_key' => $k]);
-        $home = '/pekerjaan/'.\App\Services\WorkReference::for('surat-tugas', $st->id);
+        $home = '/pekerjaan/'.WorkReference::for('surat-tugas', $st->id);
         $send($key)->assertRedirect($home)->assertSessionHas('success');
         $send($key)->assertRedirect($home)->assertSessionHas('success');   // the answer never arrived, the page sends it again
-        $this->assertSame(1, \Illuminate\Support\Facades\DB::table('st_events')->where('request_id', $st->id)->where('kind', 'approved')->count());
+        $this->assertSame(1, DB::table('st_events')->where('request_id', $st->id)->where('kind', 'approved')->count());
         $this->assertSame($key, $step->fresh()->decision_key);
-        $send((string) \Illuminate\Support\Str::uuid())->assertStatus(409);   // a different intent on a decided step is still refused
+        $send((string) Str::uuid())->assertStatus(409);   // a different intent on a decided step is still refused
         $this->actingAs($actor)->post('/st/tasks/'.$st->id.'/decision', ['step' => $step->id, 'decision' => 'approved', 'confirmed' => true, 'decision_key' => 'not-a-uuid'])->assertSessionHasErrors('decision_key');
     }
 
     public function test_the_canonical_address_opens_the_detail_in_place_for_those_who_may_see_it(): void
     {
         $st = $this->submit();
-        $nomor = \App\Services\WorkReference::for('surat-tugas', $st->id);
+        $nomor = WorkReference::for('surat-tugas', $st->id);
         $first = $st->steps()->where('status', 'pending')->firstOrFail();
         $this->actingAs($this->staff[$first->role])->get('/pekerjaan/'.$nomor)->assertOk()
             ->assertInertia(fn ($page) => $page->component('StDetail')->where('nomor', $nomor)->where('mode', 'approver')->where('record.id', $st->id));
@@ -254,7 +255,7 @@ class StWorkflowTest extends TestCase
         $this->assertSame([$recent->id], collect($page['records']['data'])->pluck('id')->all());
         $this->assertSame(1, $page['counts']['completed_week']);
         $this->assertSame(2, $page['counts']['completed'], 'the plain completed count still includes the older one');
-        $nomor = \App\Services\WorkReference::for('surat-tugas', $recent->id);
+        $nomor = WorkReference::for('surat-tugas', $recent->id);
         $this->assertMatchesRegularExpression('/^ST-\d{4}-\d{4,}$/', (string) $nomor);
         $found = $this->actingAs($this->staff['CASHIER'])->get('/st/tasks?q='.$nomor)->viewData('page')['props']['records']['data'];
         $this->assertSame([$recent->id], collect($found)->pluck('id')->all(), 'search finds a request by its short number, and the rows carry it');
@@ -297,7 +298,7 @@ class StWorkflowTest extends TestCase
             $delivery = DB::table('st_deliveries')->where('request_id', $st->id)->where('kind', 'execution')->first();
             $this->assertSame('test_transport', $delivery->state, 'each request keeps its own delivery row, settled by the one email');
             $this->assertSame(1, DB::table('st_mail_attempts')->where('delivery_id', $delivery->id)->count());
-            $items = \App\Models\PortalNotification::where('user_id', $this->staff['CASHIER']->id)->get()->filter(fn ($n) => ($n->payload['href'] ?? null) === '/st/tasks/'.$st->id);
+            $items = PortalNotification::where('user_id', $this->staff['CASHIER']->id)->get()->filter(fn ($n) => ($n->payload['href'] ?? null) === '/st/tasks/'.$st->id);
             $this->assertNotEmpty($items, 'and its own Kotak masuk item, not folded into the email');
         }
         $this->assertSame(3, DB::table('st_mail_attempts')->count());

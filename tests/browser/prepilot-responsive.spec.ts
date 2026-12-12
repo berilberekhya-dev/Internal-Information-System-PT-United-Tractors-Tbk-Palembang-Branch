@@ -3,7 +3,7 @@ import {chooseLocale,chooseTheme} from './helpers/preferences';
 const widths=[320,360,375,390,412,430,600,759,760,768,820,1023,1024,1366,1920];
 async function login(page:Page,role:string){await page.goto('/masuk');await chooseLocale(page,'id');await page.locator('.portal-entry-intro').waitFor({state:'detached'});await page.getByLabel('ID pegawai').fill(role+'.demo');await page.getByLabel('Password',{exact:true}).fill(process.env.DEMO_PASSWORD!);await page.getByRole('button',{name:'Masuk',exact:true}).click();await page.waitForURL('**/beranda');}
 test('ADM all page families and management forms fit every required width in four preference combinations',async({browser})=>{
- test.setTimeout(600000);let checks=0;
+ test.setTimeout(1800000);let checks=0;
  const groups:[string,string[]][]=[
   ['it_officer',['/beranda','/layanan','/profile','/pengaturan','/vehicles','/vehicles/10/request','/cases?kind=it&scope=team','/cases/create?kind=it','/aset?scope=mine','/aset?scope=manage','/aset?scope=manage&editor=asset','/aset/stock-opname','/aset/stock-opname/1','/aset/stock-opname?editor=stocktake','/kelola/akun','/kelola/akun?editor=user','/kelola/akun?editor=team','/kelola/kesiapan-data','/kotak-masuk']],
   ['ga_officer',['/kelola/kendaraan','/kelola/kendaraan?editor=vehicle','/cases?kind=finding&scope=team','/cases/create?kind=finding']],

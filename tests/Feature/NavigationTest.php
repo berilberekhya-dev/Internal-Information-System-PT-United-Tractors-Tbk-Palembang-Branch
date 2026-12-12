@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\WorkCounts;
 use App\Support\PortalNav;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -104,7 +105,7 @@ class NavigationTest extends TestCase
         foreach ([[$spv, 'SUPERVISOR'], [$cashier, 'CASHIER']] as [$user, $duty]) {
             StPerson::create(['user_id' => $user->id, 'name' => $user->name, 'email' => $user->employee_id.'@example.test', 'nrp' => $user->employee_id, 'branch' => 'QA', 'department' => 'Service', 'duty' => $duty]);
         }
-        $request = StRequest::create(['reference' => 'ST-TEST-1', 'person_id' => StPerson::first()->id, 'submission_key' => (string) \Illuminate\Support\Str::uuid(), 'branch' => 'QA', 'nrp' => 'X1', 'name' => 'Pemohon', 'email' => 'pemohon@example.test', 'department' => 'Service', 'classification' => 'Mekanik', 'destination' => 'Muara Enim', 'departure' => '2026-12-20', 'return_date' => '2026-12-21', 'purpose' => 'Uji', 'advance' => 0, 'rough' => false, 'expenses' => [], 'approval' => 'pending', 'execution' => 'not_ready', 'submitted_at' => now()]);
+        $request = StRequest::create(['reference' => 'ST-TEST-1', 'person_id' => StPerson::first()->id, 'submission_key' => (string) Str::uuid(), 'branch' => 'QA', 'nrp' => 'X1', 'name' => 'Pemohon', 'email' => 'pemohon@example.test', 'department' => 'Service', 'classification' => 'Mekanik', 'destination' => 'Muara Enim', 'departure' => '2026-12-20', 'return_date' => '2026-12-21', 'purpose' => 'Uji', 'advance' => 0, 'rough' => false, 'expenses' => [], 'approval' => 'pending', 'execution' => 'not_ready', 'submitted_at' => now()]);
         StStep::create(['request_id' => $request->id, 'sequence' => 1, 'role' => 'SUPERVISOR', 'user_id' => $spv->id, 'assigned_name' => $spv->name, 'status' => 'pending', 'activated_at' => now()]);
         $this->assertSame(1, WorkCounts::myTurn($spv));
         $this->assertSame(0, WorkCounts::myTurn($cashier), 'the Cashier has nothing to do before final approval');

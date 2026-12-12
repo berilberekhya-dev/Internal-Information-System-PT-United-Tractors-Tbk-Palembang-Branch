@@ -23,7 +23,7 @@ class GuestSession
 
             $request->session()->put('public_return', $request->getRequestUri());
             if ($grant) {
-                PublicSession::notice($request, 'Sesi pemohon berakhir', 'Verifikasi email berlaku 2 jam. Masukkan email Anda lagi untuk melanjutkan; pengajuan yang sudah dikirim tetap tersimpan.');
+                PublicSession::notice($request, 'Sesi pemohon berakhir', 'Verifikasi email berlaku 2 jam. Masukkan email kamu lagi untuk melanjutkan; pengajuan yang sudah dikirim tetap tersimpan.');
             }
 
             return redirect('/public/identity');

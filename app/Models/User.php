@@ -6,6 +6,7 @@ use App\Support\Organization;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 
 class User extends Authenticatable
 {
@@ -25,10 +26,10 @@ class User extends Authenticatable
         return $this->belongsToMany(Team::class);
     }
 
-    private ?\Illuminate\Support\Collection $teamRows = null;
+    private ?Collection $teamRows = null;
 
     /** The person's teams, read once per request: the frame, the counts and the pages all ask. */
-    public function teamRows(): \Illuminate\Support\Collection
+    public function teamRows(): Collection
     {
         return $this->teamRows ??= $this->teams()->get(['teams.id', 'teams.code']);
     }

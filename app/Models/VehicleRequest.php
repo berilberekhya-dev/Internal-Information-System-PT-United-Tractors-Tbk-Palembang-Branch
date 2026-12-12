@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasWorkReference;
 use Illuminate\Database\Eloquent\Model;
 
 class VehicleRequest extends Model
 {
-    use \App\Models\Concerns\HasWorkReference;
+    use HasWorkReference;
 
     protected $guarded = [];
 
