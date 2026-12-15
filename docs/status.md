@@ -1,3 +1,12 @@
+## Penyimpanan Bukti Transfer (cabang `bukti-transfer`) - 15 Desember 2026
+
+Modul untuk AR Officer sesuai [rencana 28](28-transfer-proof-plan.md) dan DEC-084. Titik pulih `bt-base`, selesai di `bt-selesai`. Lokal saja, belum digabung ke `ux-plan`.
+
+- Tes: PHPUnit 246/246, Concurrency 16/16, Pint, `npm run check`, `tokens:check`, Chromium 28/28 untuk berkas yang terdampak, axe tanpa temuan serius.
+- Belum diuji: WebKit, HP fisik, regresi browser penuh.
+- Menunggu: konfirmasi AR Officer atas tiga poin (Q-020).
+- Sebelum dipakai dengan data nyata: `scripts/prepilot-backup.mjs` memakai daftar tabel tetap yang belum memuat `transfer_proofs`.
+
 ## Redesign ground-zero (cabang `ux-plan`) - mulai 11 Desember 2026
 
 Atas permintaan pengguna, [rencana ground-zero](specs/00-ground-zero-plan.md) dijalankan langkah demi langkah di cabang `ux-plan` (DEC-070, DEC-071, DEC-072). Spesifikasi tiap langkah ada di `docs/specs/`; aturan untuk asisten AI ada di [CLAUDE.md](../CLAUDE.md). Tidak ada push, tidak ada merge ke `master`, dan tidak ada deploy.

@@ -66,6 +66,12 @@ class User extends Authenticatable
         return $this->isSystemRole();
     }
 
+    /** Penyimpanan Bukti Transfer belongs to the AR Officer alone (DEC-084); no head, admin or capability opens it. */
+    public function managesTransferProofs(): bool
+    {
+        return $this->role_code === 'AR_OFFICER';
+    }
+
     public function isHead(): bool
     {
         return in_array($this->role_code, ['BM', 'ADH', 'PDH', 'SDH'], true);

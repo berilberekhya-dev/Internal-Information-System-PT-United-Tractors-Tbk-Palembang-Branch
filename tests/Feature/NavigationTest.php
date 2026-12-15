@@ -49,6 +49,7 @@ class NavigationTest extends TestCase
         $this->assertSame(['beranda', 'pekerjaan', 'kendaraan', 'layanan', 'kotak'], $this->keys($this->person('GA_OFFICER', ['manage_vehicles'], ['GA'])));
         $this->assertSame(['beranda', 'pekerjaan', 'layanan', 'kotak', 'lainnya'], $this->keys($this->person('GA_MAINTENANCE', [], ['GA'])), 'Kendaraan only with the grant');
         $this->assertSame(['beranda', 'surat', 'pekerjaan', 'layanan', 'kotak'], $this->keys($this->person('SECRETARY')));
+        $this->assertSame(['beranda', 'bukti-transfer', 'pekerjaan', 'layanan', 'kotak'], $this->keys($this->person('AR_OFFICER')));
         $this->assertSame(['beranda', 'surat-tugas', 'pekerjaan', 'layanan', 'kotak'], $this->keys($this->person('CASHIER'), 'beranda', 'CASHIER'));
         $this->assertSame(['beranda', 'dasbor', 'pekerjaan', 'surat', 'kotak'], $this->keys($this->person('ADH')));
         $this->assertSame(['beranda', 'kelola', 'feedback', 'pekerjaan', 'kotak'], $this->keys($this->person('SUPERADMIN')));

@@ -6,7 +6,7 @@ type Kind = 'cards'|'form'|'detail'|'list';
 export function skeletonKind(href: string): Kind {
     const path = new URL(href, location.origin).pathname;
     if (/^\/(beranda|layanan|showcase|information|dasbor|departments\/[^/]+)$/.test(path)) return 'cards';
-    if (/^\/(pengaturan|profile|bantuan)$|\/(create|edit|new|baru|request|inspection)$/.test(path)) return 'form';
+    if (/^\/(pengaturan|profile|bantuan)$|\/(create|edit|new|baru|ubah|request|inspection)$/.test(path)) return 'form';
     if (/\/(\d+|ST-[\w-]+)$/.test(path)) return 'detail';
     return 'list';
 }

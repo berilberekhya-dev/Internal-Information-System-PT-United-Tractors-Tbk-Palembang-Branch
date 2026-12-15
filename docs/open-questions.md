@@ -41,3 +41,6 @@ Format, reset, pembatalan, dan akses surat ditetapkan dalam [rencana23](23-outgo
 
 ## Q-019 - Aktivasi ST-001
 Data sah kedua SPV Service, penugasan mekanik, SDH, PDH, BM, ADH, Cashier serta cabang dan email pemohon diperlukan sebelum pengisian master. Jam kerja aktual, hari libur, target H-2 dan H-1 pukul 16.00, SOP pemrosesan dan kas keluar, pengirim HTTPS, penerimaan email nyata dan UAT/cetak fisik perlu konfirmasi pemilik proses. [Panduan ST](26-pengajuan-surat-tugas.md)
+
+## Q-020 - Penyimpanan Bukti Transfer (DEC-084), 2026-12-15
+Perlu jawaban AR Officer: (1) apakah "dari yang ngasih" berarti pengirim dana, "bank tujuan" berarti bank rekening penerima, dan "rincian posting" berarti keterangan posting di bukti transfer; (2) daftar resmi bank dan rekening tujuan, agar kolom itu bisa menjadi pilihan tetap; (3) siapa yang boleh membaca saat AR Officer berhalangan. Sampai dijawab, portal memakai tafsiran di [rencana 28](28-transfer-proof-plan.md).

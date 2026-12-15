@@ -603,3 +603,7 @@ Langkah 5 (`gz-pos`): bukti gerbang 30 menit dari konfigurasi dan empat alasan p
 Langkah 6 (`gz-public`): Periksa jawaban di formulir publik IT, Temuan dan Feedback, Lacak pengajuan, Bantuan di kaki publik, `/ajukan/{jenis}` dan `/lacak`, kalimat publik memakai kamu (DEC-081). PHPUnit 238/238, Concurrency 16/16, `npm run check`, alur publik Chromium 11/11. Tag `gz-public`.
 
 15 Des 2026: regresi browser penuh selesai (136 tes; 5 gagal waktu lulus sendirian). Alternatif desain (DEC-083): kartu pegawai, loket layanan, surat hidup, daftar `/alternatif`; salinan tinjauan diperbaiki agar `ar_officer.demo` bisa mengajukan Surat Tugas.
+
+## 15 Desember 2026 - Penyimpanan Bukti Transfer (DEC-084)
+
+Cabang `bukti-transfer` dari `ux-plan` (`2532395`, tag `bt-base`). Dibuat: rencana 28, migrasi `2026_12_15_000019`, model, controller, tiga layar, navigasi dan blok Beranda AR Officer, terjemahan Inggris, tes. Temuan selama uji: nama aksesibel tombol foto bukti bersama (`Evidence`) tidak memuat teks yang terlihat (WCAG 2.5.3), diperbaiki di komponen bersama; petunjuk "Terisi hari ini" muncul di layar ubah, dihapus; foto menjorok di dalam blok, diratakan. Tes: PHPUnit 246/246, Concurrency 16/16, Pint, `npm run check`, `tokens:check`, Chromium `transfer-proofs`, `quality-drafts`, `workspace-home` dan `outgoing-letters` 28/28; axe tanpa temuan serius di terang, gelap dan tiga ukuran teks. PHPUnit penuh dijalankan sebelum perapian tampilan terakhir (hanya TSX, CSS dan terjemahan). Belum diuji: WebKit, HP fisik, regresi browser penuh. Tidak ada push.

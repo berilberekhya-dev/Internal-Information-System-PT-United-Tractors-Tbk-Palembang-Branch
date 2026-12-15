@@ -257,6 +257,7 @@ class PortalController extends Controller
             'showcase' => ($rec = EmployeeAchievement::find($attachment->owner_id)) && ($rec->published || $r->user()->hasCapability('manage_information')),
             'feedback' => ($rec = FeedbackReport::find($attachment->owner_id)) && $rec->visibleTo($r->user()),
             'feedback_comment' => ($rec = FeedbackComment::find($attachment->owner_id)) && $rec->report && $rec->report->visibleTo($r->user()),
+            'transfer_proof' => $r->user()->managesTransferProofs() && $attachment->phase !== 'removed',
             default => false
         };
         abort_unless($allowed, 403);

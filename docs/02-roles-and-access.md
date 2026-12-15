@@ -76,3 +76,6 @@ Capability manage_letters diberikan eksplisit kepada Secretary pada prepilot, ti
 
 ## Pengecualian akses register surat keluar — DEC-057
 Semua login aktif membuat dan membaca register milik akun submit sendiri. Secretary membaca seluruh serta koreksi/batal; ADH membaca seluruh tanpa mutasi. BM/PDH/SDH/Superadmin/Developer dan capability manage_letters tidak memperluas akses di modul ini. Ini menggantikan aturan head/capability surat DEC-053, tanpa memperluas perubahan ke modul lain. Nama pemohon bebas bukan otorisasi. [Rencana](23-outgoing-letter-register-plan.md).
+
+## Penyimpanan Bukti Transfer - DEC-084
+Hanya jabatan AR_OFFICER yang membuka, menyimpan, mengubah dan mengunduh lampiran. Head, Superadmin, Developer dan capability lain tidak memperluas akses di modul ini. [Rencana](28-transfer-proof-plan.md).

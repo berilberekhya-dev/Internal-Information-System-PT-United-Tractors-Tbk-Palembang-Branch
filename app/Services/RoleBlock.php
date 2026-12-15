@@ -9,6 +9,7 @@ use App\Models\Letter;
 use App\Models\NotificationDelivery;
 use App\Models\StPerson;
 use App\Models\StRequest;
+use App\Models\TransferProof;
 use App\Models\User;
 use App\Services\St\Directory;
 use App\Support\Organization;
@@ -32,6 +33,7 @@ final class RoleBlock
             $staff?->duty === 'CASHIER' => self::cashier($staff),
             $user->role_code === 'ADH' => self::branch(),
             $user->role_code === 'SECRETARY' => self::secretary(),
+            $user->managesTransferProofs() => self::transferProofs(),
             $user->teams()->exists() => self::team($user),
             default => null,
         };
@@ -72,6 +74,15 @@ final class RoleBlock
         return self::block('Nomor surat hari ini', [
             ['label' => 'Nomor terbit hari ini', 'count' => Letter::where('created_at', '>=', $today)->whereNull('voided_at')->count(), 'href' => '/surat'],
         ], null, ['label' => 'Daftarkan nomor surat', 'href' => '/surat/baru']);
+    }
+
+    private static function transferProofs(): array
+    {
+        $today = Carbon::now('Asia/Jakarta')->startOfDay()->utc();
+
+        return self::block('Bukti transfer', [
+            ['label' => 'Disimpan hari ini', 'count' => TransferProof::where('created_at', '>=', $today)->count(), 'href' => '/bukti-transfer'],
+        ], null, ['label' => 'Simpan bukti transfer', 'href' => '/bukti-transfer/baru']);
     }
 
     private static function team(User $user): array
