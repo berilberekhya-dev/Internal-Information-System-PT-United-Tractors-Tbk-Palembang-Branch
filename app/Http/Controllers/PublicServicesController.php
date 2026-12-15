@@ -40,7 +40,8 @@ class PublicServicesController extends Controller
     {
         // A staff login in another tab must not hijack an applicant tab that returns to the public home.
         $fromPublic = str_starts_with((string) parse_url((string) $r->headers->get('referer'), PHP_URL_PATH), '/public/');
-        if ($r->user() && ! PublicSession::active($r) && ! $fromPublic) {
+        // Asking for a named front page (?tampilan=) is a deliberate look, so a signed-in person gets it too (DEC-083).
+        if ($r->user() && ! PublicSession::active($r) && ! $fromPublic && ! $r->filled('tampilan')) {
             return redirect('/beranda');
         }
 

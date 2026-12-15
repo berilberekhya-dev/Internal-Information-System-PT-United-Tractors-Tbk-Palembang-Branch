@@ -165,6 +165,10 @@ class PublicServicesTest extends TestCase
         $this->get('/')->assertInertia(fn ($page) => $page->component('Public/Landing')->has('services', 5));
         $this->get('/?tampilan=main')->assertInertia(fn ($page) => $page->component('Public/LandingPlay')->has('services', 5));
         $this->get('/?tampilan=lain')->assertInertia(fn ($page) => $page->component('Public/Landing'));
+        // A signed-in person goes home from /, but can still look at a named front page.
+        $this->actingAs(User::factory()->create())->get('/')->assertRedirect('/beranda');
+        $this->get('/?tampilan=biasa')->assertInertia(fn ($page) => $page->component('Public/Landing'));
+        $this->get('/?tampilan=loket')->assertInertia(fn ($page) => $page->component('Public/Landing'));
     }
 
     public function test_the_public_addresses_hand_over_to_the_existing_pages(): void

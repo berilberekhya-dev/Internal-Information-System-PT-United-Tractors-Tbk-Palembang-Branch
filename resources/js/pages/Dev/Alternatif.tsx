@@ -2,8 +2,8 @@ import {Head, Link} from '@inertiajs/react';
 
 const items: {title: string; idea: string; alternative: string; current: string; account: string}[] = [
   {title: 'Masuk: kartu pegawai', idea: 'ID kamu muncul di kartu saat diketik, lalu kartu ditempelkan ke pembaca.', alternative: '/masuk?tampilan=kartu', current: '/masuk?tampilan=biasa', account: 'ID demo apa saja (keluar dulu bila sudah masuk)'},
-  {title: 'Halaman depan: loket layanan', idea: 'Tombol bernomor mencetak tiket panduan: yang perlu disiapkan dan alurnya, lalu ke formulir.', alternative: '/?tampilan=loket', current: '/', account: 'Tanpa masuk'},
-  {title: 'Halaman depan: truk pengantar', idea: 'Pilih masalahmu, truk mengantar ke layanan yang cocok.', alternative: '/?tampilan=main', current: '/', account: 'Tanpa masuk'},
+  {title: 'Halaman depan: loket layanan', idea: 'Tombol bernomor mencetak tiket panduan: yang perlu disiapkan dan alurnya, lalu ke formulir.', alternative: '/?tampilan=loket', current: '/?tampilan=biasa', account: 'Tanpa masuk, atau sudah masuk'},
+  {title: 'Halaman depan: truk pengantar', idea: 'Pilih masalahmu, truk mengantar ke layanan yang cocok.', alternative: '/?tampilan=main', current: '/?tampilan=biasa', account: 'Tanpa masuk, atau sudah masuk'},
   {title: 'Surat Tugas: surat hidup (ajukan)', idea: 'Formulirnya adalah suratnya: isi di garis surat, periksa, lalu stempel Diajukan.', alternative: '/layanan/surat-tugas/baru?tampilan=surat', current: '/layanan/surat-tugas/baru?tampilan=biasa', account: 'ar_officer.demo'},
   {title: 'Surat Tugas: surat hidup (setujui dan lacak)', idea: 'Kemajuan adalah stempel dan tanda tangan di surat yang sama; penyetuju membubuhkannya di surat.', alternative: '/st/tasks/1?tampilan=surat', current: '/st/tasks/1?tampilan=biasa', account: 'adh.demo atau cashier.demo'},
 ];
