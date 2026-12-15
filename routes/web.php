@@ -30,6 +30,8 @@ Route::patch('/preferences', [PreferenceController::class, 'update'])->middlewar
 if (app()->environment(['local', 'testing'])) {
     // Component gallery for design QA (plan 14.5); it does not exist in production.
     Route::get('/dev/komponen', fn () => Inertia::render('Dev/Components'));
+    // The alternative designs side by side with the current screens (DEC-083), local only.
+    Route::get('/alternatif', fn () => Inertia::render('Dev/Alternatif'));
 }
 Route::get('/', [PublicServicesController::class, 'landing']);
 // The public addresses of plan 6.5; each hands over to the existing page, which asks for the email code when needed.

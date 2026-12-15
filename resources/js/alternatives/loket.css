@@ -1,0 +1,34 @@
+/* Alternative front page: a service counter with numbered buttons and a ticket printer. */
+.loket { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: var(--kanvas); color: var(--teks); }
+.loket-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--garis); }
+.loket-bar > a { display: block; width: 11rem; }
+.loket-bar div { display: flex; gap: var(--space-4); }
+.loket-bar div a, .loket-foot a { display: inline-flex; align-items: center; min-height: var(--target-sentuh); color: var(--teks); font: var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
+.loket-main { width: 100%; max-width: 62rem; margin-inline: auto; padding: var(--space-4); display: grid; gap: var(--space-5); align-content: start; }
+.loket-window { position: relative; padding: var(--space-5) var(--space-5) var(--space-6); border-radius: 1.25rem 1.25rem 0 0; background: var(--bingkai); color: var(--bingkai-teks); border-bottom: 0.75rem solid var(--kuning); }
+.loket-window h1 { font: 700 clamp(1.8rem, 6vw, 2.75rem)/1.1 var(--font-sans); letter-spacing: -0.02em; }
+.loket-bubble { position: relative; margin: var(--space-3) 0 0; display: inline-block; max-width: 34rem; padding: var(--space-3) var(--space-4); border-radius: 1rem 1rem 1rem 0.25rem; background: var(--panel); color: var(--teks); font: var(--isi-weight) var(--isi-size)/var(--isi-line) var(--font-sans); }
+.loket-counter { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .loket-counter { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); } }
+.loket-buttons { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.loket-buttons button { display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: 5rem; padding: var(--space-3) var(--space-4); text-align: left; background: var(--panel); color: var(--teks); border: 2px solid var(--garis-kontrol); border-radius: 1rem; box-shadow: 0 0.35rem 0 var(--garis-kontrol); cursor: pointer; transition: transform 120ms ease-out, box-shadow 120ms ease-out; font: inherit; }
+.loket-buttons button:active, .loket-buttons button[aria-pressed="true"] { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 var(--teks); border-color: var(--teks); }
+.loket-buttons button span:last-child { display: grid; gap: 2px; }
+.loket-buttons strong { font: 700 var(--judul-item-size)/var(--judul-item-line) var(--font-sans); }
+.loket-buttons button span span { color: var(--teks-redup); font: var(--isi-kecil-weight) var(--isi-kecil-size)/var(--isi-kecil-line) var(--font-sans); }
+.loket-number { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: var(--cekung); font: 700 1.25rem/1 var(--font-sans); }
+.loket-buttons button[aria-pressed="true"] .loket-number { background: var(--kuning); color: var(--teks-di-kuning); }
+.loket-printer { position: relative; }
+.loket-slot { display: block; height: 0.9rem; border-radius: 999px; background: var(--bingkai); margin-bottom: -0.45rem; position: relative; z-index: 1; }
+.loket-ticket { margin-inline: var(--space-3); padding: var(--space-5) var(--space-4) var(--space-6); background: var(--panel); border: 1px solid var(--garis); border-top: 0; font: var(--isi-weight) var(--isi-size)/var(--isi-line) var(--font-sans); animation: loket-print 650ms steps(14, end); -webkit-mask: radial-gradient(0.5rem at 50% 100%, transparent 98%, #000) 50% 100% / 1.25rem 100% repeat-x; mask: radial-gradient(0.5rem at 50% 100%, transparent 98%, #000) 50% 100% / 1.25rem 100% repeat-x; }
+.loket-ticket h2 { font: 700 1.5rem/1.2 var(--font-sans); margin: var(--space-1) 0 var(--space-3); }
+.loket-ticket h3 { font: var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans); color: var(--teks-redup); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 2px dashed var(--garis); }
+.loket-ticket ul, .loket-ticket ol { margin: var(--space-2) 0 0; padding-left: 1.25rem; }
+.loket-ticket-head { margin: 0; color: var(--teks-redup); font: var(--isi-kecil-weight) var(--isi-kecil-size)/var(--isi-kecil-line) var(--font-sans); }
+.loket-ticket-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.loket-empty { margin: var(--space-3); padding: var(--space-6) var(--space-4); border: 2px dashed var(--garis); border-radius: 0.75rem; text-align: center; color: var(--teks-redup); }
+.loket-foot { display: flex; justify-content: center; padding: var(--space-4); }
+@keyframes loket-print { from { clip-path: inset(0 0 100% 0); transform: translateY(-1rem); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .loket-buttons button, .loket-ticket { transition: none !important; animation: none !important; }
+}

@@ -234,7 +234,7 @@ test('empat rute Surat Tugas selesai melalui browser lokal, dengan otorisasi, PD
                 if (code === 'ADM') {
                     const tracking = await newPage();
                     await tracking.goto('/public/services/surat-tugas');
-                    await tracking.getByRole('link', {name: 'Lacak Pengajuan'}).click();
+                    await tracking.getByRole('link', {name: 'Lacak Pengajuan', exact: true}).click(); // the button; the header link (Lacak pengajuan) leads to the same list
                     await verifyIdentity(tracking, employee, false);
                     await expectPage(tracking, 'Riwayat pengajuan saya');
                     await tracking.locator(`a[href="/public/st/history/${record.id}"]`).first().click();

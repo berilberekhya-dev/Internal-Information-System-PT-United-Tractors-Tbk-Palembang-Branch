@@ -5,12 +5,14 @@ import {ApiError, jsonApi} from '../lib/json-api';
 import {uuid} from '../lib/uuid';
 import {date, days, money, role, today} from '../lib/st';
 import {t} from '../lib/i18n';
+import {LetterForm} from '../alternatives/StLetter';
+import {useAlternative} from '../alternatives/useAlternative';
 
 // Ajukan Surat Tugas (spec 03): one page with two groups, Perjalanan and Biaya, then Periksa jawaban before Kirim. The same page serves the
 // signed-in employee and the verified guest; answers stay in memory for the visit and are never written to browser storage.
 type Props = {identity: {name: string; nrp: string; department: string; email: string}; route: {role: string; assigned_name: string}[]; categories: string[]; routeToken: string; issue: string | null; previous: number | null; guest?: boolean};
 
-export default function StForm({identity, route, categories, routeToken, issue, previous, guest = false}: Props) {
+function StFormClassic({identity, route, categories, routeToken, issue, previous, guest = false}: Props) {
   const [review, setReview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [key] = useState(uuid);
@@ -136,4 +138,9 @@ export default function StForm({identity, route, categories, routeToken, issue, 
       </form>
     </div>
   );
+}
+
+// ?tampilan=surat shows the alternative: the letter itself is the form. Same server contract.
+export default function StForm(props: Props) {
+  return useAlternative('surat', true) ? <LetterForm {...props} /> : <StFormClassic {...props} />;
 }

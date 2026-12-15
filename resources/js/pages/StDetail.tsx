@@ -7,6 +7,8 @@ import {date,hours,label,money,role,scope,time,days,type Mode,type StRecord} fro
 import {t} from '../lib/i18n';
 import {wibDateTime} from '../lib/format';
 import {ApprovalRoute,Button,Field,ReasonDialog,type ApprovalStep,type StepState} from '../components/portal';
+import {LetterView} from '../alternatives/StLetter';
+import {useAlternative} from '../alternatives/useAlternative';
 
 type Event={kind:string;actor_name:string|null;note:string|null;external_reference:string|null;created_at:string};
 type Delivery={title:string;state:string;attempts:number;created_at:string;attempted_at:string|null;delivered_at:string|null};
@@ -37,6 +39,7 @@ export default function StDetail({nomor,record:r,mode,actorId,events,deliveries,
     const base=scope(guest,mode), task='/st/tasks/'+r.id;
     const active=r.steps.find(s=>s.status==='pending'),cashier=mode==='cashier',mine=mode==='mine';
     usePoll(15000,{only:['record','events','deliveries','monitor']});
+    const letter=useAlternative('surat',true);
     // Setujui and Tolak open a sheet (spec 03): the consequence first, then the optional note or the written reason. One key per intent, so a
     // decision sent again after a missed answer is recorded once (DEC-076).
     const [sheet,setSheet]=useState<'approved'|'rejected'|null>(null);
@@ -65,6 +68,32 @@ export default function StDetail({nomor,record:r,mode,actorId,events,deliveries,
             onFinish:()=>setSaving(null)});
     };
     const state=(e?:Event)=>e?t('Tercatat :time oleh :name',{time:wibDateTime(e.created_at),name:e.actor_name??t('Sistem')}):t('Belum');
+    const dialogs=active&&<>
+            <ReasonDialog open={sheet==='approved'} title={t('Setujui pengajuan :ref?',{ref})} consequence={next?t('Setelah disetujui, lanjut ke :name (:role).',{name:next.assigned_name??'—',role:role(next.role)}):t('Setelah disetujui, pengajuan siap diproses Cashier.')}
+                confirmLabel={t('Setujui pengajuan')} confirmVariant="primary" minLength={0} optional fieldLabel={t('Catatan')} hint={t(':name akan membaca catatan ini.',{name:r.name})} onConfirm={note=>send('approved',note)} onCancel={()=>setSheet(null)}/>
+            <ReasonDialog open={sheet==='rejected'} title={t('Tolak pengajuan :ref?',{ref})} consequence={t('Pengajuan berhenti di sini dan tidak diteruskan ke :next. :name menerima alasan kamu lewat email dan bisa membuat pengajuan baru.',{next:nextLabel,name:r.name})}
+                confirmLabel={t('Tolak pengajuan')} confirmVariant="danger" fieldLabel={t('Alasan penolakan')} hint={t('Jelaskan hal yang perlu diperbaiki dalam 30 sampai 500 karakter. Contoh: Mohon lengkapi tujuan kunjungan dengan lokasi dan nama pelanggan.')} onConfirm={note=>send('rejected',note)} onCancel={()=>setSheet(null)}/>
+        </>;
+    const cashierPanel=cashier&&r.approval==='approved'&&<Panel title={t('Langkah berikutnya')}><div className="panel-body stack" id="st-cashier">
+            <p>{t('Catat dua hal sebelum keberangkatan, berurutan.')}</p>
+            <div className="actions"><Button variant="secondary" href={task+'/pdf/download'} external>{t('Unduh PDF')}</Button><Button variant="secondary" href={task+'/pdf/print'} external>{t('Cetak formulir ST')}</Button></div>
+            {cashError&&<p className="inline-warning" role="alert">{cashError}</p>}
+            <section className="stack" aria-labelledby="cd-1"><h3 id="cd-1">{t('1. ST diproses di aplikasi internal')}</h3><p className="muted">{state(processedEvent)}</p>
+                {r.execution==='ready'&&<>
+                    <Field label={t('Nomor ST resmi (opsional)')}><input maxLength={160} value={fields.processed.reference} onChange={e=>edit('processed','reference',e.target.value)}/></Field>
+                    <Field label={t('Catatan (opsional)')}><textarea maxLength={500} value={fields.processed.note} onChange={e=>edit('processed','note',e.target.value)}/></Field>
+                    <p>{t('Konfirmasi hanya setelah ST benar-benar diproses di aplikasi internal. Portal ini tidak menerbitkan ST.')}</p>
+                    <div><Button variant="primary" busy={saving==='processed'} busyLabel={t('Menyimpan…')} onClick={()=>record('processed')}>{t('Konfirmasi ST diproses')}</Button></div></>}</section>
+            <section className="stack" aria-labelledby="cd-2"><h3 id="cd-2">{t('2. Kas keluar')}</h3>
+                {r.execution==='awaiting_cashout'?<>
+                    <Field label={t('Nomor referensi (opsional)')}><input maxLength={160} value={fields.completed.reference} onChange={e=>edit('completed','reference',e.target.value)}/></Field>
+                    <Field label={t('Catatan (opsional)')}><textarea maxLength={500} value={fields.completed.note} onChange={e=>edit('completed','note',e.target.value)}/></Field>
+                    <p>{t('Catat hanya setelah kas benar-benar keluar. Portal ini tidak memindahkan uang.')}</p>
+                    <div><Button variant="primary" busy={saving==='completed'} busyLabel={t('Menyimpan…')} onClick={()=>record('completed')}>{t('Catat kas keluar')}</Button></div></>
+                  :r.execution==='completed'?<p className="muted">{state(completedEvent)}</p>
+                  :<p className="muted" aria-disabled="true">{t('Terkunci')}. {t('Bisa dicatat setelah ST diproses.')}</p>}</section>
+            {r.execution==='completed'&&<p>{t('Administrasi selesai. Pengingat berhenti :time.',{time:completedEvent?wibDateTime(completedEvent.created_at):'—'})}</p>}</div></Panel>;
+    if(letter)return <LetterView nomor={ref} record={r} mode={mode} actorId={actorId} events={events} onDecide={setSheet} cashier={cashierPanel} dialogs={dialogs} back={base}/>;
     return <div className="stack st-detail"><Head title={t('Pengajuan :ref',{ref:r.reference})}/><Link className="text-link" href={base}>{t('Kembali ke daftar pengajuan')}</Link>
         <PageHeading title={t('Detail pengajuan Surat Tugas')} description={r.reference}/>
         <RecordSummary next={r.approval==='rejected'?t(mine?'Buat pengajuan perbaikan bila perjalanan tetap diperlukan.':'Pengajuan ditolak; tidak ada tindakan lanjutan.'):active?(active.user_id===actorId&&mode==='approver'?t('Periksa rincian perjalanan lalu setujui atau tolak dengan alasan.'):t('Menunggu keputusan :role.',{role:role(active.role)})):t(r.execution==='completed'?'Administrasi selesai.':cashier?'Konfirmasi pemrosesan dan kas keluar setelah dilaksanakan.':'Menunggu pemrosesan Cashier.')}
@@ -84,31 +113,8 @@ export default function StDetail({nomor,record:r,mode,actorId,events,deliveries,
         {!mine&&active?.user_id===actorId&&mode==='approver'&&<Panel title={t('Langkah berikutnya')}><div className="panel-body stack" id="st-decision">
             <p>{next?t('Setelah disetujui, lanjut ke :name (:role).',{name:next.assigned_name??'—',role:role(next.role)}):t('Setelah disetujui, pengajuan siap diproses Cashier.')}</p>
             <div className="actions"><Button variant="primary" onClick={()=>setSheet('approved')}>{t('Setujui')}</Button><Button variant="secondary" onClick={()=>setSheet('rejected')}>{t('Tolak dengan alasan')}</Button></div></div></Panel>}
-        {active&&<>
-            <ReasonDialog open={sheet==='approved'} title={t('Setujui pengajuan :ref?',{ref})} consequence={next?t('Setelah disetujui, lanjut ke :name (:role).',{name:next.assigned_name??'—',role:role(next.role)}):t('Setelah disetujui, pengajuan siap diproses Cashier.')}
-                confirmLabel={t('Setujui pengajuan')} confirmVariant="primary" minLength={0} optional fieldLabel={t('Catatan')} hint={t(':name akan membaca catatan ini.',{name:r.name})} onConfirm={note=>send('approved',note)} onCancel={()=>setSheet(null)}/>
-            <ReasonDialog open={sheet==='rejected'} title={t('Tolak pengajuan :ref?',{ref})} consequence={t('Pengajuan berhenti di sini dan tidak diteruskan ke :next. :name menerima alasan kamu lewat email dan bisa membuat pengajuan baru.',{next:nextLabel,name:r.name})}
-                confirmLabel={t('Tolak pengajuan')} confirmVariant="danger" fieldLabel={t('Alasan penolakan')} hint={t('Jelaskan hal yang perlu diperbaiki dalam 30 sampai 500 karakter. Contoh: Mohon lengkapi tujuan kunjungan dengan lokasi dan nama pelanggan.')} onConfirm={note=>send('rejected',note)} onCancel={()=>setSheet(null)}/>
-        </>}
-        {cashier&&r.approval==='approved'&&<Panel title={t('Langkah berikutnya')}><div className="panel-body stack" id="st-cashier">
-            <p>{t('Catat dua hal sebelum keberangkatan, berurutan.')}</p>
-            <div className="actions"><Button variant="secondary" href={task+'/pdf/download'} external>{t('Unduh PDF')}</Button><Button variant="secondary" href={task+'/pdf/print'} external>{t('Cetak formulir ST')}</Button></div>
-            {cashError&&<p className="inline-warning" role="alert">{cashError}</p>}
-            <section className="stack" aria-labelledby="cd-1"><h3 id="cd-1">{t('1. ST diproses di aplikasi internal')}</h3><p className="muted">{state(processedEvent)}</p>
-                {r.execution==='ready'&&<>
-                    <Field label={t('Nomor ST resmi (opsional)')}><input maxLength={160} value={fields.processed.reference} onChange={e=>edit('processed','reference',e.target.value)}/></Field>
-                    <Field label={t('Catatan (opsional)')}><textarea maxLength={500} value={fields.processed.note} onChange={e=>edit('processed','note',e.target.value)}/></Field>
-                    <p>{t('Konfirmasi hanya setelah ST benar-benar diproses di aplikasi internal. Portal ini tidak menerbitkan ST.')}</p>
-                    <div><Button variant="primary" busy={saving==='processed'} busyLabel={t('Menyimpan…')} onClick={()=>record('processed')}>{t('Konfirmasi ST diproses')}</Button></div></>}</section>
-            <section className="stack" aria-labelledby="cd-2"><h3 id="cd-2">{t('2. Kas keluar')}</h3>
-                {r.execution==='awaiting_cashout'?<>
-                    <Field label={t('Nomor referensi (opsional)')}><input maxLength={160} value={fields.completed.reference} onChange={e=>edit('completed','reference',e.target.value)}/></Field>
-                    <Field label={t('Catatan (opsional)')}><textarea maxLength={500} value={fields.completed.note} onChange={e=>edit('completed','note',e.target.value)}/></Field>
-                    <p>{t('Catat hanya setelah kas benar-benar keluar. Portal ini tidak memindahkan uang.')}</p>
-                    <div><Button variant="primary" busy={saving==='completed'} busyLabel={t('Menyimpan…')} onClick={()=>record('completed')}>{t('Catat kas keluar')}</Button></div></>
-                  :r.execution==='completed'?<p className="muted">{state(completedEvent)}</p>
-                  :<p className="muted" aria-disabled="true">{t('Terkunci')}. {t('Bisa dicatat setelah ST diproses.')}</p>}</section>
-            {r.execution==='completed'&&<p>{t('Administrasi selesai. Pengingat berhenti :time.',{time:completedEvent?wibDateTime(completedEvent.created_at):'—'})}</p>}</div></Panel>}
+        {dialogs}
+        {cashierPanel}
         {cashier&&<><Panel title={t('Riwayat pengiriman')}><ul className="panel-body stack">{deliveries.map((d,i)=><li key={i}>{time(d.created_at)} · {d.title} · {d.state==='pending'?t('Dalam antrean'):label(d.state)}{d.attempts>0&&' · '+t(':n percobaan',{n:d.attempts})+' · '+time(d.attempted_at)}</li>)}</ul></Panel>
             <Panel title={t('Riwayat tindakan')}><ol className="panel-body">{events.map((e,i)=><li key={i}>{time(e.created_at)} · {label(e.kind)} · {e.actor_name||(e.kind==='submitted'?r.name:t('Sistem'))}</li>)}</ol></Panel></>}
         {mine&&r.approval==='rejected'&&<Link className="button" href={(guest?'/public/st/new':'/layanan/surat-tugas/baru')+'?previous='+r.id}>{t('Buat pengajuan perbaikan')}</Link>}

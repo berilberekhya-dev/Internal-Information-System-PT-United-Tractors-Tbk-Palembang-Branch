@@ -25,6 +25,12 @@ Setiap langkah punya tag sendiri dan setiap tag adalah portal yang berjalan. Tit
 - Setelah berpindah tag, jalankan `npm run build` agar `public/build` (diabaikan Git) cocok dengan kode.
 - Tes: PHPUnit hanya di `ut_portal_test`; tes browser hanya di runtime QA `127.0.0.1:8090`. Jangan pernah memuat `.runtime/prepilot-adm/environment.json` sebelum menjalankan tes (APP_CONFIG_CACHE akan mengalahkan `phpunit.xml`).
 
+### Alternatif desain (DEC-083) - 15 Des 2026
+
+- Tiga alternatif yang berbeda bentuk dan cara pakainya, berdampingan dengan layar sekarang: kartu pegawai (masuk), loket layanan (halaman depan), surat hidup (Surat Tugas: ajukan, lacak, setujui dengan stempel). Daftar di `/alternatif`.
+- Tes: `alternatives.spec.ts` (kartu dan loket, axe bersih), halaman depan dan publik lulus (14); surat hidup ditelusuri manual di runtime uji (isi, periksa, kirim, stempel, setujui; axe bersih, tanpa luapan) karena data Surat Tugas tidak ada di benih QA.
+- Perbaikan yang ditemukan: akun `ar_officer.demo` di data tinjauan tidak terhubung ke direktori Surat Tugas (NRP harus sama dengan ID masuk), sudah diperbaiki di salinan tinjauan.
+
 ### Langkah 7 (`gz-kelola`) - perapian Kelola, suara kamu, gaya kode
 
 - Selesai: perapian lima halaman Kelola (DEC-082), "Anda" tidak ada lagi di antarmuka, pesan server dan email, `pint --test` lulus.

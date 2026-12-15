@@ -601,3 +601,5 @@ Langkah 5 (`gz-pos`): bukti gerbang 30 menit dari konfigurasi dan empat alasan p
 12 Des 2026: halaman depan interaktif sebagai varian (`/?tampilan=main`, DEC-080) dengan carousel tetap bawaan; regresi browser penuh setelah `gz-pos` (118 lulus, 16 gagal pada putaran pertama, 10 setelah ulang sendirian, 6 setelah batas waktu panjang, rincian di status); spesifikasi 04 pintu publik ditulis. PHPUnit dan Concurrency dijalankan ulang di akhir sesi.
 
 Langkah 6 (`gz-public`): Periksa jawaban di formulir publik IT, Temuan dan Feedback, Lacak pengajuan, Bantuan di kaki publik, `/ajukan/{jenis}` dan `/lacak`, kalimat publik memakai kamu (DEC-081). PHPUnit 238/238, Concurrency 16/16, `npm run check`, alur publik Chromium 11/11. Tag `gz-public`.
+
+15 Des 2026: regresi browser penuh selesai (136 tes; 5 gagal waktu lulus sendirian). Alternatif desain (DEC-083): kartu pegawai, loket layanan, surat hidup, daftar `/alternatif`; salinan tinjauan diperbaiki agar `ar_officer.demo` bisa mengajukan Surat Tugas.

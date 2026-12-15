@@ -5,6 +5,8 @@ import BrandLogo from '../../components/BrandLogo';
 import ImageWithFallback from '../../components/ImageWithFallback';
 import {SignInLink} from '../../components/PortalEntry';
 import {t} from '../../lib/i18n';
+import Loket from '../../alternatives/Loket';
+import {useAlternative} from '../../alternatives/useAlternative';
 import ServiceCarousel from './ServiceCarousel';
 import ServiceHoneycomb from './ServiceHoneycomb';
 import {publicScene} from './scene';
@@ -13,7 +15,7 @@ import './landing.css';
 
 export type Services = Record<string, [string, string, string]>;
 
-export default function Landing({services}: {services: Services}) {
+function LandingClassic({services}: {services: Services}) {
     const [mobile, setMobile] = useState(() => matchMedia('(max-width: 759px)').matches);
     const [search, setSearch] = useState('');
     const [searchOpen, setSearchOpen] = useState(false);
@@ -83,4 +85,9 @@ export default function Landing({services}: {services: Services}) {
             <a className="landing-play-link" href="/?tampilan=main">{t('Coba tampilan interaktif')}</a>
         </footer>
     </div>;
+}
+
+// ?tampilan=loket shows the alternative front page (a service counter); the carousel stays the default.
+export default function Landing(props: {services: Services}) {
+    return useAlternative('loket') ? <Loket {...props}/> : <LandingClassic {...props}/>;
 }
